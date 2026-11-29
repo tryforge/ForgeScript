@@ -9,13 +9,15 @@ import { IApplicationCommandData, RegistrationType } from "../../managers/Applic
 import { ErrorType, ForgeError } from "../forge/ForgeError"
 
 export class ApplicationCommand {
-    compiled: IExtendedCompilationResult
+    #compiled?: IExtendedCompilationResult
 
     public constructor(public readonly options: IApplicationCommandData) {
         if (options.code !== undefined && typeof options.code !== "string")
             throw new ForgeError(null, ErrorType.InvalidPropertyType, "code", "string", this.path)
+    }
 
-        this.compiled = Compiler.compile(options.code, options.path)
+    public get compiled() {
+        return this.#compiled ??= Compiler.compile(this.options.code, this.options.path)
     }
 
     public get name() {

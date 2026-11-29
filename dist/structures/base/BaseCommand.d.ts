@@ -92,10 +92,11 @@ export interface ICompiledCommand {
     code: IExtendedCompilationResult;
 }
 export declare class BaseCommand<T> {
+    #private;
     readonly data: IBaseCommand<T>;
-    readonly compiled: ICompiledCommand;
     readonly id: number;
     constructor(data: IBaseCommand<T>);
+    get compiled(): ICompiledCommand;
     setPath(p: string): this;
     validate(): void;
     static from(code: string): BaseCommand<null>;

@@ -41,7 +41,7 @@ var PrefixMode;
 let id = 0;
 class BaseCommand {
     data;
-    compiled;
+    #compiled;
     id = ++id;
     constructor(data) {
         this.data = data;
@@ -49,9 +49,11 @@ class BaseCommand {
             throw new ForgeError_1.ForgeError(null, ForgeError_1.ErrorType.MissingCommandCode, this.path);
         this._validateType("name", data.name, "string");
         this._validateType("code", data.code, "string");
-        this.compiled = {
-            name: core_1.Compiler.compile(data.name, this.data.path),
-            code: core_1.Compiler.compile(data.code, this.data.path),
+    }
+    get compiled() {
+        return this.#compiled ??= {
+            name: core_1.Compiler.compile(this.data.name, this.data.path),
+            code: core_1.Compiler.compile(this.data.code, this.data.path),
         };
     }
     setPath(p) {

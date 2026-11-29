@@ -192,6 +192,12 @@ export class ApplicationCommandManager {
         }
     }
 
+    public toArray(): ApplicationCommand[] {
+        const flat = (x: ApplicationCommand | Collection<string, ApplicationCommand | Collection<string, ApplicationCommand>>): ApplicationCommand[] =>
+            x instanceof ApplicationCommand ? [x] : [...x.values()].flatMap(flat)
+        return [...this.commands.values()].flatMap(flat)
+    }
+
     private loadOne(reqPath: string) {
         if (!reqPath.endsWith(".js")) return null
         delete require.cache[require.resolve(reqPath)]
@@ -222,6 +228,8 @@ export class ApplicationCommandManager {
     public resolve(value: ApplicationCommand | IApplicationCommandData, path: string | null) {
         const v = value instanceof ApplicationCommand ? value : new ApplicationCommand({ ...value, path })
         this.validate(v, path)
+
+        if (this.client.isReady()) v.compiled
         return v
     }
 

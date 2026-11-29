@@ -72,6 +72,8 @@ class BaseCommandManager extends tiny_typed_emitter_1.TypedEmitter {
             if (path)
                 cmd.setPath(path);
             cmd.validate();
+            if (this.client.isReady())
+                cmd.compiled;
             if (this.handlerName && !this.client.events.has(this.handlerName, cmd.type)) {
                 structures_1.Logger.warn(`Command is using the following listener: ${cmd.type} but the client is not listening to it. (${cmd.data.path ?? "index file"})`);
             }

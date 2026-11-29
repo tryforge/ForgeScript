@@ -151,6 +151,10 @@ class ApplicationCommandManager {
             this.commands.set(resolved.name, resolved);
         }
     }
+    toArray() {
+        const flat = (x) => x instanceof ApplicationCommand_1.ApplicationCommand ? [x] : [...x.values()].flatMap(flat);
+        return [...this.commands.values()].flatMap(flat);
+    }
     loadOne(reqPath) {
         if (!reqPath.endsWith(".js"))
             return null;
@@ -173,6 +177,8 @@ class ApplicationCommandManager {
     resolve(value, path) {
         const v = value instanceof ApplicationCommand_1.ApplicationCommand ? value : new ApplicationCommand_1.ApplicationCommand({ ...value, path });
         this.validate(v, path);
+        if (this.client.isReady())
+            v.compiled;
         return v;
     }
     toJSON(type) {
