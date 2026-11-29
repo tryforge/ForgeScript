@@ -10,12 +10,14 @@ const ApplicationCommandManager_1 = require("../../managers/ApplicationCommandMa
 const ForgeError_1 = require("../forge/ForgeError");
 class ApplicationCommand {
     options;
-    compiled;
+    #compiled;
     constructor(options) {
         this.options = options;
         if (options.code !== undefined && typeof options.code !== "string")
             throw new ForgeError_1.ForgeError(null, ForgeError_1.ErrorType.InvalidPropertyType, "code", "string", this.path);
-        this.compiled = core_1.Compiler.compile(options.code, options.path);
+    }
+    get compiled() {
+        return this.#compiled ??= core_1.Compiler.compile(this.options.code, this.options.path);
     }
     get name() {
         return this.options.data.name;
