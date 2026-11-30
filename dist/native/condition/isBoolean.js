@@ -16,7 +16,7 @@ exports.default = new structures_1.NativeFunction({
     args: [
         {
             name: "value",
-            description: "Value to check if its a valid bool",
+            description: "Value to check if it's a valid bool",
             rest: false,
             required: true,
             type: structures_1.ArgType.String,

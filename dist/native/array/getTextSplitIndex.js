@@ -9,10 +9,11 @@ const textSplit_1 = require("./textSplit");
 exports.default = new structures_1.NativeFunction({
     name: "$getTextSplitIndex",
     version: "2.5.0",
-    description: "Gets the index of a textSplit element",
+    description: "Returns the index of an element in the current text split, -1 if not found",
     aliases: ["$getSplitTextIndex"],
     brackets: true,
     unwrap: true,
+    output: structures_1.ArgType.Number,
     args: [
         {
             name: "element",

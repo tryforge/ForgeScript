@@ -1,1 +1,1 @@
-{"version":3,"file":"threadIsArchived.d.ts","sourceRoot":"","sources":["../../../src/native/channel/threadIsArchived.ts"],"names":[],"mappings":"AAKA,OAAO,EAAE,WAAW,EAAiB,MAAM,YAAY,CAAA;AACvD,OAAO,EAAE,OAAO,EAAE,cAAc,EAAU,MAAM,kBAAkB,CAAA;;;;;;;eAoB3C,WAAW;;AAlBlC,wBAyBE"}
+{"version":3,"file":"threadIsArchived.d.ts","sourceRoot":"","sources":["../../../src/native/channel/threadIsArchived.ts"],"names":[],"mappings":"AAKA,OAAO,EAAE,WAAW,EAAiB,MAAM,YAAY,CAAA;AACvD,OAAO,EAAE,OAAO,EAAE,cAAc,EAAE,MAAM,kBAAkB,CAAA;;;;;;;eAoBnC,WAAW;;AAlBlC,wBAyBE"}

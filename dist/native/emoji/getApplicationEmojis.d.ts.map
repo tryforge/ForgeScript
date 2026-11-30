@@ -1,1 +1,1 @@
-{"version":3,"file":"getApplicationEmojis.d.ts","sourceRoot":"","sources":["../../../src/native/emoji/getApplicationEmojis.ts"],"names":[],"mappings":"AAMA,OAAO,EAA8B,wBAAwB,EAAE,MAAM,mCAAmC,CAAA;AACxG,OAAO,EAAE,OAAO,EAAE,cAAc,EAAU,MAAM,kBAAkB,CAAA;;;;;;;;;;;;;AAElE,wBA8BE"}
+{"version":3,"file":"getApplicationEmojis.d.ts","sourceRoot":"","sources":["../../../src/native/emoji/getApplicationEmojis.ts"],"names":[],"mappings":"AAMA,OAAO,EAA8B,wBAAwB,EAAE,MAAM,mCAAmC,CAAA;AACxG,OAAO,EAAE,OAAO,EAAE,cAAc,EAAE,MAAM,kBAAkB,CAAA;;;;;;;;;;;;;AAE1D,wBA8BE"}

@@ -3,7 +3,7 @@
 * Copyright © 2026 BotForge
 */
 
-import { ArgType, NativeFunction, Return } from "../../structures"
+import { ArgType, NativeFunction } from "../../structures"
 
 export default new NativeFunction({
     name: "$isBoolean",
@@ -16,7 +16,7 @@ export default new NativeFunction({
     args: [
         {
             name: "value",
-            description: "Value to check if its a valid bool",
+            description: "Value to check if it's a valid bool",
             rest: false,
             required: true,
             type: ArgType.String,

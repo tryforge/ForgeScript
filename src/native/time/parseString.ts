@@ -4,7 +4,7 @@
 */
 
 import { TimeParser } from "../../constants"
-import { ArgType, NativeFunction, Return } from "../../structures"
+import { ArgType, NativeFunction } from "../../structures"
 
 export default new NativeFunction({
     name: "$parseString",

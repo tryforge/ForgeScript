@@ -9,13 +9,13 @@ const separateNumber_1 = require("./separateNumber");
 exports.default = new structures_1.NativeFunction({
     name: "$separateBigint",
     version: "1.3.0",
-    description: "Separates thousands in the number",
+    description: "Separates thousands in the bigint",
     unwrap: true,
     output: structures_1.ArgType.String,
     args: [
         {
             name: "number",
-            description: "The number to separate",
+            description: "The bigint to separate",
             rest: false,
             type: structures_1.ArgType.BigInt,
             required: true,

@@ -8,13 +8,13 @@ const structures_1 = require("../../structures");
 exports.default = new structures_1.NativeFunction({
     name: "$onlyForGuilds",
     version: "1.1.0",
-    description: "Only executes code if given ids match the guild",
+    description: "Stops execution if the current guild is not one of the given guilds",
     brackets: true,
     unwrap: false,
     args: [
         {
             name: "code",
-            description: "The code to execute if guild is not whitelisted",
+            description: "The code to execute and send if the guild is not whitelisted",
             rest: false,
             required: true,
             type: structures_1.ArgType.String

@@ -4,7 +4,7 @@
 */
 
 import { BaseChannel, ThreadOnlyChannel } from "discord.js"
-import { ArgType, NativeFunction, Return } from "../../structures"
+import { ArgType, NativeFunction } from "../../structures"
 import { parseSingleEmoji } from "../../functions/parseSingleEmoji"
 
 export default new NativeFunction({

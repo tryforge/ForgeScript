@@ -3,7 +3,7 @@
 * Copyright © 2026 BotForge
 */
 
-import { ArgType, NativeFunction, Return } from "../../structures"
+import { ArgType, NativeFunction } from "../../structures"
 import { AutomodRuleActionProperty, AutomodRuleActionProperties } from "../../properties/automodRule"
 import array from "../../functions/array"
 

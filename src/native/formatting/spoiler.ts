@@ -3,7 +3,7 @@
 * Copyright © 2026 BotForge
 */
 
-import { bold, spoiler } from "discord.js"
+import { spoiler } from "discord.js"
 import { ArgType, NativeFunction } from "../../structures"
 
 export const SpoilerEscapeRegex = /(\|)/gim

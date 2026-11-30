@@ -4,7 +4,7 @@
 */
 
 import { int2hex } from "../../functions/hex"
-import { ArgType, NativeFunction, Return } from "../../structures"
+import { ArgType, NativeFunction } from "../../structures"
 
 export enum RoleColor {
     Primary = "primaryColor",

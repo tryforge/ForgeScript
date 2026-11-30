@@ -3,19 +3,19 @@
 * Copyright © 2026 BotForge
 */
 
-import { ArgType, NativeFunction, Return } from "../../structures"
+import { ArgType, NativeFunction } from "../../structures"
 import { NoNumberRegex } from "./separateNumber"
 
 export default new NativeFunction({
     name: "$separateBigint",
     version: "1.3.0",
-    description: "Separates thousands in the number",
+    description: "Separates thousands in the bigint",
     unwrap: true,
     output: ArgType.String,
     args: [
         {
             name: "number",
-            description: "The number to separate",
+            description: "The bigint to separate",
             rest: false,
             type: ArgType.BigInt,
             required: true,

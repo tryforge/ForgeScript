@@ -3,7 +3,7 @@
 * Copyright © 2026 BotForge
 */
 
-import { ArgType, NativeFunction, Return } from "../../structures"
+import { ArgType, NativeFunction } from "../../structures"
 
 export const Numbers = "0123456789"
 export const LowercaseLetters = "qwertyuiopasdfghjklzxcvbnm"

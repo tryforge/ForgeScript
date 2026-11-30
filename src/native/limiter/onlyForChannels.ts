@@ -3,18 +3,18 @@
 * Copyright © 2026 BotForge
 */
 
-import { ArgType, IExtendedCompiledFunctionField, NativeFunction, Return } from "../../structures"
+import { ArgType, IExtendedCompiledFunctionField, NativeFunction } from "../../structures"
 
 export default new NativeFunction({
     name: "$onlyForChannels",
     version: "1.5.0",
-    description: "Only executes code if given ids match the current channel",
+    description: "Stops execution if the current channel is not one of the given channels",
     brackets: true,
     unwrap: false,
     args: [
         {
             name: "code",
-            description: "The code to execute if channel is not whitelisted",
+            description: "The code to execute and send if the channel is not whitelisted",
             rest: false,
             required: true,
             type: ArgType.String

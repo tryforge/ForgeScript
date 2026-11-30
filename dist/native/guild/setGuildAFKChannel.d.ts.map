@@ -1,1 +1,1 @@
-{"version":3,"file":"setGuildAFKChannel.d.ts","sourceRoot":"","sources":["../../../src/native/guild/setGuildAFKChannel.ts"],"names":[],"mappings":"AAKA,OAAO,EAAE,WAAW,EAA6B,MAAM,YAAY,CAAA;AACnE,OAAO,EAAE,OAAO,EAAE,cAAc,EAAU,MAAM,kBAAkB,CAAA;;;;;;;;;;;;eAwB3C,WAAW;;;;;;;;AAtBlC,wBAoCE"}
+{"version":3,"file":"setGuildAFKChannel.d.ts","sourceRoot":"","sources":["../../../src/native/guild/setGuildAFKChannel.ts"],"names":[],"mappings":"AAKA,OAAO,EAAE,WAAW,EAA6B,MAAM,YAAY,CAAA;AACnE,OAAO,EAAE,OAAO,EAAE,cAAc,EAAE,MAAM,kBAAkB,CAAA;;;;;;;;;;;;eAwBnC,WAAW;;;;;;;;AAtBlC,wBAoCE"}

@@ -4,7 +4,7 @@
 */
 
 import { GuildPreviewProperties, GuildPreviewProperty } from "../../properties/guild"
-import { ArgType, NativeFunction, Return } from "../../structures"
+import { ArgType, NativeFunction } from "../../structures"
 
 export default new NativeFunction({
     name: "$getGuildPreview",

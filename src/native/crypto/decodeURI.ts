@@ -3,12 +3,12 @@
 * Copyright © 2026 BotForge
 */
 
-import { ArgType, NativeFunction, Return } from "../../structures"
+import { ArgType, NativeFunction } from "../../structures"
 
 export default new NativeFunction({
     name: "$decodeURI",
     version: "1.0.0",
-    description: "Decodes text from a url",
+    description: "Decodes a full url encoded with $encodeURI, keeping escaped url syntax characters such as %2F as is",
     brackets: true,
     unwrap: true,
     output: ArgType.String,

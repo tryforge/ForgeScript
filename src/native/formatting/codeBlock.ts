@@ -3,7 +3,7 @@
 * Copyright © 2026 BotForge
 */
 
-import { bold, codeBlock } from "discord.js"
+import { codeBlock } from "discord.js"
 import { ArgType, NativeFunction } from "../../structures"
 import { MarkdownEscapeRegex } from "./inlineCode"
 

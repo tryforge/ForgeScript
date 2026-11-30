@@ -31,7 +31,7 @@ exports.default = new structures_1.NativeFunction({
         },
         {
             name: "user ID",
-            description: "The member id return its platform",
+            description: "The member to return its platforms",
             rest: false,
             type: structures_1.ArgType.Member,
             pointer: 0,

@@ -1,1 +1,1 @@
-{"version":3,"file":"botCustomInvite.d.ts","sourceRoot":"","sources":["../../../src/native/bot/botCustomInvite.ts"],"names":[],"mappings":"AAKA,OAAO,EAAE,OAAO,EAAE,cAAc,EAAU,MAAM,kBAAkB,CAAA;;AAElE,wBAYE"}
+{"version":3,"file":"botCustomInvite.d.ts","sourceRoot":"","sources":["../../../src/native/bot/botCustomInvite.ts"],"names":[],"mappings":"AAKA,OAAO,EAAE,OAAO,EAAE,cAAc,EAAE,MAAM,kBAAkB,CAAA;;AAE1D,wBAYE"}

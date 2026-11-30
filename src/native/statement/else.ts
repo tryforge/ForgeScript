@@ -5,10 +5,7 @@
 
 import {
     ArgType,
-    IExtendedCompiledFunctionConditionField,
-    IExtendedCompiledFunctionField,
     NativeFunction,
-    Return,
 } from "../../structures"
 
 export default new NativeFunction({

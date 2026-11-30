@@ -1,1 +1,1 @@
-{"version":3,"file":"editAutomodRule.d.ts","sourceRoot":"","sources":["../../../src/native/automod/editAutomodRule.ts"],"names":[],"mappings":"AAKA,OAAO,EAAE,2BAA2B,EAAE,MAAM,YAAY,CAAA;AACxD,OAAO,EAAE,OAAO,EAAE,cAAc,EAAU,MAAM,kBAAkB,CAAA;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;AAElE,wBAmEE"}
+{"version":3,"file":"editAutomodRule.d.ts","sourceRoot":"","sources":["../../../src/native/automod/editAutomodRule.ts"],"names":[],"mappings":"AAKA,OAAO,EAAE,2BAA2B,EAAE,MAAM,YAAY,CAAA;AACxD,OAAO,EAAE,OAAO,EAAE,cAAc,EAAE,MAAM,kBAAkB,CAAA;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;AAE1D,wBAmEE"}
