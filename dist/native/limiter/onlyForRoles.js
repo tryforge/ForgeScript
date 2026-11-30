@@ -14,7 +14,7 @@ exports.default = new structures_1.NativeFunction({
     args: [
         {
             name: "code",
-            description: "The code to execute and send if the member has none of the given roles",
+            description: "The code to execute and send its result if the member has none of the given roles",
             rest: false,
             required: true,
             type: structures_1.ArgType.String

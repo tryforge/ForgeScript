@@ -14,7 +14,7 @@ export default new NativeFunction({
     args: [
         {
             name: "code",
-            description: "The code to execute and send if the member has none of the given roles",
+            description: "The code to execute and send its result if the member has none of the given roles",
             rest: false,
             required: true,
             type: ArgType.String

@@ -22,7 +22,7 @@ exports.default = new structures_1.NativeFunction({
         },
         {
             name: "code",
-            description: "The code to execute and send if the condition is not matched",
+            description: "The code to execute and send its result if the condition is not matched",
             rest: false,
             type: structures_1.ArgType.String,
         },

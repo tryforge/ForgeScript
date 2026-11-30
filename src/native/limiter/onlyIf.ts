@@ -27,7 +27,7 @@ export default new NativeFunction({
         },
         {
             name: "code",
-            description: "The code to execute and send if the condition is not matched",
+            description: "The code to execute and send its result if the condition is not matched",
             rest: false,
             type: ArgType.String,
         },

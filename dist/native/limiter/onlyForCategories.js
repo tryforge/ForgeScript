@@ -15,7 +15,7 @@ exports.default = new structures_1.NativeFunction({
     args: [
         {
             name: "code",
-            description: "The code to execute and send if the category is not whitelisted",
+            description: "The code to execute and send its result if the category is not whitelisted",
             rest: false,
             required: true,
             type: structures_1.ArgType.String

@@ -14,7 +14,7 @@ export default new NativeFunction({
     args: [
         {
             name: "code",
-            description: "The code to execute and send if the user is not whitelisted",
+            description: "The code to execute and send its result if the user is not whitelisted",
             rest: false,
             required: true,
             type: ArgType.String
