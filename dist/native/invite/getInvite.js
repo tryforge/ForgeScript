@@ -14,7 +14,7 @@ exports.default = new structures_1.NativeFunction({
     unwrap: true,
     args: [
         {
-            name: "code",
+            name: "invite",
             description: "The invite code",
             rest: false,
             required: true,

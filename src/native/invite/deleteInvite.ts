@@ -14,7 +14,7 @@ export default new NativeFunction({
     output: ArgType.Boolean,
     args: [
         {
-            name: "code",
+            name: "invite",
             description: "The invite code",
             rest: false,
             required: true,

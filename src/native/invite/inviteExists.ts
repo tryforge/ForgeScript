@@ -14,14 +14,14 @@ export default new NativeFunction({
     output: ArgType.Boolean,
     args: [
         {
-            name: "code",
-            description: "The invite to check",
+            name: "invite",
+            description: "The invite code to check",
             rest: false,
             required: true,
             type: ArgType.String,
         },
     ],
-    async execute(ctx, [id]) {
-        return this.success((await ctx.client.fetchInvite(id).catch(() => false)) !== false)
+    async execute(ctx, [code]) {
+        return this.success((await ctx.client.fetchInvite(code).catch(() => false)) !== false)
     },
 })

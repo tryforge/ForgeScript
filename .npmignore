@@ -9,6 +9,7 @@ metadata/
 CONTRIBUTING.md
 EXTENSIONS.md
 .env
+typedoc.json
 tsconfig.json
 tsconfig.build.json
 eslint.config.js
