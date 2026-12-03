@@ -16,7 +16,7 @@ export default new NativeFunction({
     args: [
         {
             name: "value",
-            description: "Value to check if it's a valid bool",
+            description: "The value to check if it's a valid boolean",
             rest: false,
             required: true,
             type: ArgType.String,

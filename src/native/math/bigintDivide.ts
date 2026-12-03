@@ -8,14 +8,14 @@ import { ArgType, NativeFunction } from "../../structures"
 export default new NativeFunction({
     name: "$bigintDivide",
     version: "1.3.0",
-    description: "Divides multiple bigints, the result is rounded towards zero",
+    description: "Divides multiple bigints, result is rounded towards zero",
     brackets: true,
     unwrap: true,
     output: ArgType.BigInt,
     args: [
         {
             name: "numbers",
-            description: "Bigints to divide",
+            description: "The bigints to divide",
             rest: true,
             type: ArgType.BigInt,
             required: true,

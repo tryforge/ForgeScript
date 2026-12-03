@@ -8,13 +8,13 @@ import { ArgType, IExtendedCompiledFunctionField, NativeFunction } from "../../s
 export default new NativeFunction({
     name: "$onlyForGuilds",
     version: "1.1.0",
-    description: "Stops execution if the current guild is not one of the given guilds",
+    description: "Stops execution if current guild does not match one of the given guilds",
     brackets: true,
     unwrap: false,
     args: [
         {
             name: "code",
-            description: "The code to execute and send its result if the guild is not whitelisted",
+            description: "The code to execute if current guild is not whitelisted",
             rest: false,
             required: true,
             type: ArgType.String

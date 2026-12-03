@@ -21,7 +21,7 @@ export default new NativeFunction({
         },
         {
             name: "variable",
-            description: "The variable that holds the accumulated value, starts as the default value and is updated by every $return",
+            description: "The variable to load the accumulated value to",
             rest: false,
             required: true,
             type: ArgType.String,
@@ -35,14 +35,14 @@ export default new NativeFunction({
         },
         {
             name: "code",
-            description: "The code to execute for every element, use $return to set the new accumulated value",
+            description: "The code to execute for every element, use $return to update the accumulated value",
             rest: false,
             required: true,
             type: ArgType.String,
         },
         {
             name: "default value",
-            description: "The starting accumulated value",
+            description: "The initial accumulated value",
             rest: false,
             type: ArgType.Number,
         },

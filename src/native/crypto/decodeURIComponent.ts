@@ -8,7 +8,7 @@ import { ArgType, NativeFunction } from "../../structures"
 export default new NativeFunction({
     name: "$decodeURIComponent",
     version: "1.0.0",
-    description: "Decodes a url part encoded with $encodeURIComponent, including escaped / ? & = #",
+    description: "Decodes a url part",
     brackets: true,
     unwrap: true,
     output: ArgType.String,

@@ -9,13 +9,13 @@ const structures_1 = require("../../structures");
 exports.default = new structures_1.NativeFunction({
     name: "$onlyForCategories",
     version: "1.5.0",
-    description: "Stops execution if the current channel is not in any of the given categories",
+    description: "Stops execution if current channel is not in any of the given categories",
     brackets: true,
     unwrap: false,
     args: [
         {
             name: "code",
-            description: "The code to execute and send its result if the category is not whitelisted",
+            description: "The code to execute if current category is not whitelisted",
             rest: false,
             required: true,
             type: structures_1.ArgType.String

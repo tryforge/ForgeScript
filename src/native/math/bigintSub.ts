@@ -15,7 +15,7 @@ export default new NativeFunction({
     args: [
         {
             name: "numbers",
-            description: "Bigints to subtract",
+            description: "The bigints to subtract",
             rest: true,
             type: ArgType.BigInt,
             required: true,

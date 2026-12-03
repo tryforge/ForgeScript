@@ -14,7 +14,7 @@ export default new NativeFunction({
     unwrap: true,
     args: [
         {
-            name: "code",
+            name: "invite",
             description: "The invite code",
             rest: false,
             required: true,

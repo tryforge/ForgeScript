@@ -15,7 +15,7 @@ export default new NativeFunction({
     args: [
         {
             name: "numbers",
-            description: "Bigints to multiply",
+            description: "The bigints to multiply",
             rest: true,
             type: ArgType.BigInt,
             required: true,

@@ -31,6 +31,8 @@ export default new NativeFunction({
     ],
     output: ArgType.Invite,
     execute(ctx, [guild, user]) {
-        return this.success(InviteTracker.Inviters.get(guild?.id ?? ctx.guild?.id)?.get(user?.id ?? ctx.user?.id)?.code)
+        return this.success(
+            InviteTracker.Inviters.get(guild?.id ?? ctx.guild?.id)?.get(user?.id ?? ctx.user?.id)?.code
+        )
     },
 })

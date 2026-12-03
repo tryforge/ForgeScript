@@ -3,22 +3,16 @@
 * Copyright © 2026 BotForge
 */
 
-import { APIInteractionGuildMember, GuildMember } from "discord.js"
+import { GuildMember } from "discord.js"
 import { ArgType, NativeFunction } from "../../structures"
 
 export default new NativeFunction({
-    name: "$memberTimeoutDuration",
+    name: "$memberTimedOutUntil",
     version: "1.5.0",
-    aliases: [
-        "$timeoutDuration",
-        "$getTimeoutDuration",
-        "$timedOutUntil",
-        "$memberTimedOutUntil"
-    ],
-    description: "Returns the timeout duration of a member",
+    description: "Returns the timestamp until a member is timed out",
+    aliases: ["$timedOutUntil"],
     unwrap: true,
     brackets: false,
-    output: ArgType.Number,
     args: [
         {
             name: "guild ID",
@@ -29,19 +23,26 @@ export default new NativeFunction({
         },
         {
             name: "user ID",
-            description: "The member to get duration for",
+            description: "The member to get timeout timestamp for",
             rest: false,
             type: ArgType.Member,
             pointer: 0,
             required: true,
         },
     ],
+    output: ArgType.Number,
     execute(ctx, [, user]) {
-        const member = user ?? ctx.member ?? ctx.interaction?.member
+        const member = user ?? ctx.member
+        const intMember = ctx.interaction?.member
+
         return this.success(
             member instanceof GuildMember
-                ? member?.communicationDisabledUntil?.getTime() ?? 0
-                : ("communication_disabled_until" in (ctx.interaction?.member ?? {}) ? new Date((ctx.interaction?.member as APIInteractionGuildMember).communication_disabled_until!).getTime() : 0)
+                ? member.communicationDisabledUntil?.getTime() ?? 0
+                : (
+                    (!(intMember instanceof GuildMember) && intMember?.communication_disabled_until)
+                        ? new Date(intMember.communication_disabled_until).getTime()
+                        : 0
+                )
         )
     },
 })

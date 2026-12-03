@@ -8,13 +8,13 @@ import { ArgType, IExtendedCompiledFunctionField, NativeFunction } from "../../s
 export default new NativeFunction({
     name: "$onlyForUsers",
     version: "1.1.0",
-    description: "Stops execution if the current user is not one of the given users",
+    description: "Stops execution if current user does not match one of the given users",
     brackets: true,
     unwrap: false,
     args: [
         {
             name: "code",
-            description: "The code to execute and send its result if the user is not whitelisted",
+            description: "The code to execute if current user is not whitelisted",
             rest: false,
             required: true,
             type: ArgType.String

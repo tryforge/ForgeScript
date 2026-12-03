@@ -15,7 +15,7 @@ exports.default = new structures_1.NativeFunction({
     args: [
         {
             name: "numbers",
-            description: "Bigints to subtract",
+            description: "The bigints to subtract",
             rest: true,
             type: structures_1.ArgType.BigInt,
             required: true,

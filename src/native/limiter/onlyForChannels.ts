@@ -8,13 +8,13 @@ import { ArgType, IExtendedCompiledFunctionField, NativeFunction } from "../../s
 export default new NativeFunction({
     name: "$onlyForChannels",
     version: "1.5.0",
-    description: "Stops execution if the current channel is not one of the given channels",
+    description: "Stops execution if current channel does not match one of the given channels",
     brackets: true,
     unwrap: false,
     args: [
         {
             name: "code",
-            description: "The code to execute and send its result if the channel is not whitelisted",
+            description: "The code to execute if current channel is not whitelisted",
             rest: false,
             required: true,
             type: ArgType.String
