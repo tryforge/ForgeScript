@@ -1,1 +1,1 @@
-{"version":3,"file":"toTitleCase.d.ts","sourceRoot":"","sources":["../../../src/native/string/toTitleCase.ts"],"names":[],"mappings":"AAKA,OAAO,EAAE,OAAO,EAAE,cAAc,EAAU,MAAM,kBAAkB,CAAA;;;;;;;;AAGlE,wBAwBE"}
+{"version":3,"file":"toTitleCase.d.ts","sourceRoot":"","sources":["../../../src/native/string/toTitleCase.ts"],"names":[],"mappings":"AAKA,OAAO,EAAE,OAAO,EAAE,cAAc,EAAE,MAAM,kBAAkB,CAAA;;;;;;;;AAG1D,wBAwBE"}

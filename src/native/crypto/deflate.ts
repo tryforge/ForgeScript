@@ -3,8 +3,8 @@
 * Copyright © 2026 BotForge
 */
 
-import { deflateSync, inflateSync } from "zlib"
-import { ArgType, NativeFunction, Return } from "../../structures"
+import { deflateSync } from "zlib"
+import { ArgType, NativeFunction } from "../../structures"
 
 export default new NativeFunction({
     name: "$deflate",

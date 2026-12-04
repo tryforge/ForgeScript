@@ -4,7 +4,7 @@
 */
 
 import { Team } from "discord.js"
-import { ArgType, NativeFunction, Return } from "../../structures"
+import { ArgType, NativeFunction } from "../../structures"
 import { TeamMemberProperties, TeamMemberProperty } from "../../properties/teamMember"
 import array from "../../functions/array"
 

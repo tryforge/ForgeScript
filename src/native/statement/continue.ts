@@ -3,7 +3,7 @@
 * Copyright © 2026 BotForge
 */
 
-import { NativeFunction, Return } from "../../structures"
+import { NativeFunction } from "../../structures"
 
 export default new NativeFunction({
     name: "$continue",

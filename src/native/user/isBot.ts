@@ -3,7 +3,7 @@
 * Copyright © 2026 BotForge
 */
 
-import { ArgType, NativeFunction, Return } from "../../structures"
+import { ArgType, NativeFunction } from "../../structures"
 
 export default new NativeFunction({
     name: "$isBot",
@@ -14,7 +14,7 @@ export default new NativeFunction({
     args: [
         {
             name: "user ID",
-            description: "The user to check whether its a bot",
+            description: "The user to check whether it's a bot",
             required: true,
             rest: false,
             type: ArgType.User,

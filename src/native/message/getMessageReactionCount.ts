@@ -4,7 +4,7 @@
 */
 
 import { TextBasedChannel } from "discord.js"
-import { ArgType, NativeFunction, Return } from "../../structures"
+import { ArgType, NativeFunction } from "../../structures"
 
 export enum ReactionType {
     normal = "normal",

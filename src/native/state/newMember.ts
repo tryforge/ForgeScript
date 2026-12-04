@@ -4,7 +4,7 @@
 */
 
 import { MemberProperties, MemberProperty } from "../../properties/member"
-import { ArgType, NativeFunction, Return } from "../../structures"
+import { ArgType, NativeFunction } from "../../structures"
 
 export default new NativeFunction({
     name: "$newMember",

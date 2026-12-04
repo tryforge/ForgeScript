@@ -4,7 +4,7 @@
 */
 
 import { BaseChannel, VoiceChannel } from "discord.js"
-import { ArgType, NativeFunction, Return } from "../../structures"
+import { ArgType, NativeFunction } from "../../structures"
 import { VoiceRegionType } from "./setVoiceRegion"
 
 export default new NativeFunction({

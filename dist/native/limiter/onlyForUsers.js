@@ -8,13 +8,13 @@ const structures_1 = require("../../structures");
 exports.default = new structures_1.NativeFunction({
     name: "$onlyForUsers",
     version: "1.1.0",
-    description: "Only executes code if given ids match the author",
+    description: "Stops execution if current user does not match one of the given users",
     brackets: true,
     unwrap: false,
     args: [
         {
             name: "code",
-            description: "The code to execute if user is not whitelisted",
+            description: "The code to execute if current user is not whitelisted",
             rest: false,
             required: true,
             type: structures_1.ArgType.String

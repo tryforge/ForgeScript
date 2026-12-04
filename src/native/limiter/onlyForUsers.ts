@@ -3,18 +3,18 @@
 * Copyright © 2026 BotForge
 */
 
-import { ArgType, IExtendedCompiledFunctionField, NativeFunction, Return } from "../../structures"
+import { ArgType, IExtendedCompiledFunctionField, NativeFunction } from "../../structures"
 
 export default new NativeFunction({
     name: "$onlyForUsers",
     version: "1.1.0",
-    description: "Only executes code if given ids match the author",
+    description: "Stops execution if current user does not match one of the given users",
     brackets: true,
     unwrap: false,
     args: [
         {
             name: "code",
-            description: "The code to execute if user is not whitelisted",
+            description: "The code to execute if current user is not whitelisted",
             rest: false,
             required: true,
             type: ArgType.String

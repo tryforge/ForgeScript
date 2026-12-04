@@ -1,1 +1,1 @@
-{"version":3,"file":"channelMembers.d.ts","sourceRoot":"","sources":["../../../src/native/channel/channelMembers.ts"],"names":[],"mappings":"AAKA,OAAO,EAAE,OAAO,EAAE,cAAc,EAAU,MAAM,kBAAkB,CAAA;;;;;;;;;;;;;AAIlE,wBA0BE"}
+{"version":3,"file":"channelMembers.d.ts","sourceRoot":"","sources":["../../../src/native/channel/channelMembers.ts"],"names":[],"mappings":"AAKA,OAAO,EAAE,OAAO,EAAE,cAAc,EAAE,MAAM,kBAAkB,CAAA;;;;;;;;;;;;;AAI1D,wBA0BE"}

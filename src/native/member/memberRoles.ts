@@ -5,7 +5,7 @@
 
 import { APIInteractionGuildMember, GuildMember } from "discord.js"
 import array from "../../functions/array"
-import { ArgType, NativeFunction, Return } from "../../structures"
+import { ArgType, NativeFunction } from "../../structures"
 
 export default new NativeFunction({
     name: "$memberRoles",

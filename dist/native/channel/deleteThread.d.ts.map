@@ -1,1 +1,1 @@
-{"version":3,"file":"deleteThread.d.ts","sourceRoot":"","sources":["../../../src/native/channel/deleteThread.ts"],"names":[],"mappings":"AAKA,OAAO,EAAE,WAAW,EAAiB,MAAM,YAAY,CAAA;AACvD,OAAO,EAAE,OAAO,EAAE,cAAc,EAAU,MAAM,kBAAkB,CAAA;;;;;;;eAgB3C,WAAW;;;;;;;AAdlC,wBA6BE"}
+{"version":3,"file":"deleteThread.d.ts","sourceRoot":"","sources":["../../../src/native/channel/deleteThread.ts"],"names":[],"mappings":"AAKA,OAAO,EAAE,WAAW,EAAiB,MAAM,YAAY,CAAA;AACvD,OAAO,EAAE,OAAO,EAAE,cAAc,EAAE,MAAM,kBAAkB,CAAA;;;;;;;eAgBnC,WAAW;;;;;;;AAdlC,wBA6BE"}

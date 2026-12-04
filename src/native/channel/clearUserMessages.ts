@@ -4,9 +4,8 @@
 */
 
 import { BaseChannel, TextChannel } from "discord.js"
-import { ArgType, NativeFunction, Return } from "../../structures"
+import { ArgType, NativeFunction } from "../../structures"
 import splitNumber from "../../functions/splitNumber"
-import noop from "../../functions/noop"
 
 export default new NativeFunction({
     name: "$clearUserMessages",

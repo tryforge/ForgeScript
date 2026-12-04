@@ -3,18 +3,18 @@
 * Copyright © 2026 BotForge
 */
 
-import { ArgType, IExtendedCompiledFunctionField, NativeFunction, Return } from "../../structures"
+import { ArgType, IExtendedCompiledFunctionField, NativeFunction } from "../../structures"
 
 export default new NativeFunction({
     name: "$onlyForGuilds",
     version: "1.1.0",
-    description: "Only executes code if given ids match the guild",
+    description: "Stops execution if current guild does not match one of the given guilds",
     brackets: true,
     unwrap: false,
     args: [
         {
             name: "code",
-            description: "The code to execute if guild is not whitelisted",
+            description: "The code to execute if current guild is not whitelisted",
             rest: false,
             required: true,
             type: ArgType.String

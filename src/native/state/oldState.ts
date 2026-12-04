@@ -4,7 +4,7 @@
 */
 
 import { VoiceStateProperties, VoiceStateProperty } from "../../properties/voiceState"
-import { ArgType, NativeFunction, Return } from "../../structures"
+import { ArgType, NativeFunction } from "../../structures"
 
 export default new NativeFunction({
     name: "$oldState",

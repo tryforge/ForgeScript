@@ -4,7 +4,7 @@
 */
 
 import { VoiceEffectProperties, VoiceEffectProperty } from "../../properties/voiceEffect"
-import { ArgType, NativeFunction, Return } from "../../structures"
+import { ArgType, NativeFunction } from "../../structures"
 
 export default new NativeFunction({
     name: "$effect",

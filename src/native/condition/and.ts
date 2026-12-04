@@ -3,7 +3,7 @@
 * Copyright © 2026 BotForge
 */
 
-import { ArgType, IExtendedCompiledFunctionConditionField, NativeFunction, Return } from "../../structures"
+import { ArgType, IExtendedCompiledFunctionConditionField, NativeFunction } from "../../structures"
 
 export default new NativeFunction({
     name: "$and",

@@ -1,1 +1,1 @@
-{"version":3,"file":"setGuildInvitesDisabled.d.ts","sourceRoot":"","sources":["../../../src/native/guild/setGuildInvitesDisabled.ts"],"names":[],"mappings":"AAKA,OAAO,EAAE,OAAO,EAAE,cAAc,EAAU,MAAM,kBAAkB,CAAA;;;;;;;;;;;;;AAElE,wBA6BE"}
+{"version":3,"file":"setGuildInvitesDisabled.d.ts","sourceRoot":"","sources":["../../../src/native/guild/setGuildInvitesDisabled.ts"],"names":[],"mappings":"AAKA,OAAO,EAAE,OAAO,EAAE,cAAc,EAAE,MAAM,kBAAkB,CAAA;;;;;;;;;;;;;AAE1D,wBA6BE"}

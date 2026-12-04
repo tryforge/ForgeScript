@@ -3,12 +3,12 @@
 * Copyright © 2026 BotForge
 */
 
-import { ArgType, NativeFunction, Return } from "../../structures"
+import { ArgType, NativeFunction } from "../../structures"
 
 export default new NativeFunction({
     name: "$arrayPushJSON",
     version: "1.3.0",
-    description: "Appends an element to an array",
+    description: "Appends JSON values to the end of an array",
     unwrap: true,
     args: [
         {
@@ -20,7 +20,7 @@ export default new NativeFunction({
         },
         {
             name: "values",
-            description: "The values to append at the end of the array",
+            description: "The JSON values to append at the end of the array",
             rest: true,
             required: true,
             type: ArgType.Json,

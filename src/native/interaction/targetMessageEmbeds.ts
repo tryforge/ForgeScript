@@ -5,7 +5,7 @@
 
 import { Embed, EmbedBuilder } from "discord.js"
 import { EmbedProperties, EmbedProperty } from "../../properties/embed"
-import { ArgType, NativeFunction, Return } from "../../structures"
+import { ArgType, NativeFunction } from "../../structures"
 
 export default new NativeFunction({
     name: "$targetMessageEmbeds",

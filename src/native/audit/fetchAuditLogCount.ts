@@ -5,8 +5,6 @@
 
 import { AuditLogEvent } from "discord.js"
 import { ArgType, NativeFunction } from "../../structures"
-import noop from "../../functions/noop"
-import { AuditProperties, AuditProperty } from "../../properties/audit"
 
 export default new NativeFunction({
     name: "$fetchAuditLogCount",

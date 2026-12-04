@@ -8,13 +8,12 @@ import {
     IExtendedCompiledFunctionConditionField,
     IExtendedCompiledFunctionField,
     NativeFunction,
-    Return,
 } from "../../structures"
 
 export default new NativeFunction({
     name: "$onlyIf",
     version: "1.0.0",
-    description: "Stop execution if condition is not matched",
+    description: "Stops execution if the condition is not matched",
     unwrap: false,
     brackets: true,
     args: [
@@ -28,7 +27,7 @@ export default new NativeFunction({
         },
         {
             name: "code",
-            description: "The code to execute if error",
+            description: "The code to execute if the condition is falsy",
             rest: false,
             type: ArgType.String,
         },

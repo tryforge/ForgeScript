@@ -1,1 +1,1 @@
-{"version":3,"file":"modifyPostTags.d.ts","sourceRoot":"","sources":["../../../src/native/channel/modifyPostTags.ts"],"names":[],"mappings":"AAKA,OAAO,EAAE,WAAW,EAAiB,MAAM,YAAY,CAAA;AACvD,OAAO,EAAE,OAAO,EAAE,cAAc,EAAU,MAAM,kBAAkB,CAAA;;;;;;eAe3C,WAAW;;;;;;;;;;;;;;AAblC,wBAmCE"}
+{"version":3,"file":"modifyPostTags.d.ts","sourceRoot":"","sources":["../../../src/native/channel/modifyPostTags.ts"],"names":[],"mappings":"AAKA,OAAO,EAAE,WAAW,EAAiB,MAAM,YAAY,CAAA;AACvD,OAAO,EAAE,OAAO,EAAE,cAAc,EAAE,MAAM,kBAAkB,CAAA;;;;;;eAenC,WAAW;;;;;;;;;;;;;;AAblC,wBAmCE"}

@@ -4,7 +4,7 @@
 */
 
 import { BaseChannel } from "discord.js"
-import { ArgType, NativeFunction, Return } from "../../structures"
+import { ArgType, NativeFunction } from "../../structures"
 import { PollProperties, PollProperty } from "../../properties/poll"
 
 export default new NativeFunction({

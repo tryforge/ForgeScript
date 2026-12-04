@@ -3,18 +3,18 @@
 * Copyright © 2026 BotForge
 */
 
-import { ArgType, IExtendedCompiledFunctionField, NativeFunction, Return } from "../../structures"
+import { ArgType, IExtendedCompiledFunctionField, NativeFunction } from "../../structures"
 
 export default new NativeFunction({
     name: "$onlyForRoles",
     version: "1.1.0",
-    description: "Only executes code if user has given roles",
+    description: "Stops execution if current member has none of the given roles",
     brackets: true,
     unwrap: false,
     args: [
         {
             name: "code",
-            description: "The code to execute if user does not meet the roles",
+            description: "The code to execute if current member does not meet role requirement",
             rest: false,
             required: true,
             type: ArgType.String

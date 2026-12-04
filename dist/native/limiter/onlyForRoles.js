@@ -8,13 +8,13 @@ const structures_1 = require("../../structures");
 exports.default = new structures_1.NativeFunction({
     name: "$onlyForRoles",
     version: "1.1.0",
-    description: "Only executes code if user has given roles",
+    description: "Stops execution if current member has none of the given roles",
     brackets: true,
     unwrap: false,
     args: [
         {
             name: "code",
-            description: "The code to execute if user does not meet the roles",
+            description: "The code to execute if current member does not meet role requirement",
             rest: false,
             required: true,
             type: structures_1.ArgType.String

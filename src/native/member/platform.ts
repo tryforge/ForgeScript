@@ -4,7 +4,7 @@
 */
 
 import array from "../../functions/array"
-import { ArgType, NativeFunction, Return } from "../../structures"
+import { ArgType, NativeFunction } from "../../structures"
 
 export default new NativeFunction({
     name: "$platform",
@@ -28,7 +28,7 @@ export default new NativeFunction({
         },
         {
             name: "user ID",
-            description: "The member id return its platform",
+            description: "The member to return its platforms",
             rest: false,
             type: ArgType.Member,
             pointer: 0,

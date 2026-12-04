@@ -8,14 +8,14 @@ const structures_1 = require("../../structures");
 exports.default = new structures_1.NativeFunction({
     name: "$bigintSub",
     version: "1.3.0",
-    description: "Subtracts multiple numbers",
+    description: "Subtracts multiple bigints",
     brackets: true,
     unwrap: true,
     output: structures_1.ArgType.BigInt,
     args: [
         {
             name: "numbers",
-            description: "Numbers to sub",
+            description: "The bigints to subtract",
             rest: true,
             type: structures_1.ArgType.BigInt,
             required: true,

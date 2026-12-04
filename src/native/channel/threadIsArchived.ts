@@ -4,7 +4,7 @@
 */
 
 import { BaseChannel, ThreadChannel } from "discord.js"
-import { ArgType, NativeFunction, Return } from "../../structures"
+import { ArgType, NativeFunction } from "../../structures"
 
 export default new NativeFunction({
     name: "$threadIsArchived",
@@ -20,7 +20,7 @@ export default new NativeFunction({
     args: [
         {
             name: "channel ID",
-            description: "The thread to check if its archived",
+            description: "The thread to check if it's archived",
             rest: false,
             required: true,
             type: ArgType.Channel,

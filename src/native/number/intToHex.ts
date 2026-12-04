@@ -3,8 +3,8 @@
 * Copyright © 2026 BotForge
 */
 
-import { hex2int, int2hex } from "../../functions/hex"
-import { ArgType, NativeFunction, Return } from "../../structures"
+import { int2hex } from "../../functions/hex"
+import { ArgType, NativeFunction } from "../../structures"
 
 export default new NativeFunction({
     name: "$intToHex",

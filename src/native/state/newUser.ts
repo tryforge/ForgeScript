@@ -4,7 +4,7 @@
 */
 
 import { UserProperties, UserProperty } from "../../properties/user"
-import { ArgType, NativeFunction, Return } from "../../structures"
+import { ArgType, NativeFunction } from "../../structures"
 
 export default new NativeFunction({
     name: "$newUser",

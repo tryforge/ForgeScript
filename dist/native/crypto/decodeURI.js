@@ -8,7 +8,7 @@ const structures_1 = require("../../structures");
 exports.default = new structures_1.NativeFunction({
     name: "$decodeURI",
     version: "1.0.0",
-    description: "Decodes text from a url",
+    description: "Decodes a full url",
     brackets: true,
     unwrap: true,
     output: structures_1.ArgType.String,

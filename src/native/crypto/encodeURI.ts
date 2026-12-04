@@ -3,12 +3,12 @@
 * Copyright © 2026 BotForge
 */
 
-import { ArgType, NativeFunction, Return } from "../../structures"
+import { ArgType, NativeFunction } from "../../structures"
 
 export default new NativeFunction({
     name: "$encodeURI",
     version: "1.0.0",
-    description: "Encodes text for a url",
+    description: "Encodes a full url",
     brackets: true,
     unwrap: true,
     output: ArgType.String,

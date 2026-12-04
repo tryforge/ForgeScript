@@ -1,1 +1,1 @@
-{"version":3,"file":"memberCustomStatus.d.ts","sourceRoot":"","sources":["../../../src/native/member/memberCustomStatus.ts"],"names":[],"mappings":"AAMA,OAAO,EAAE,OAAO,EAAE,cAAc,EAAU,MAAM,kBAAkB,CAAA;AAElE,oBAAY,gBAAgB;IACxB,KAAK,UAAU;IACf,KAAK,UAAU;CAClB;;;;;;;;;;;;;;;;;;;;AAED,wBAuCE"}
+{"version":3,"file":"memberCustomStatus.d.ts","sourceRoot":"","sources":["../../../src/native/member/memberCustomStatus.ts"],"names":[],"mappings":"AAMA,OAAO,EAAE,OAAO,EAAE,cAAc,EAAE,MAAM,kBAAkB,CAAA;AAE1D,oBAAY,gBAAgB;IACxB,KAAK,UAAU;IACf,KAAK,UAAU;CAClB;;;;;;;;;;;;;;;;;;;;AAED,wBAuCE"}

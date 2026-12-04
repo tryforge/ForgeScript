@@ -3,19 +3,19 @@
 * Copyright © 2026 BotForge
 */
 
-import { ArgType, NativeFunction, Return } from "../../structures"
+import { ArgType, NativeFunction } from "../../structures"
 
 export default new NativeFunction({
     name: "$bigintMulti",
     version: "1.3.0",
-    description: "Multiplies multiple numbers",
+    description: "Multiplies multiple bigints",
     brackets: true,
     unwrap: true,
     output: ArgType.BigInt,
     args: [
         {
             name: "numbers",
-            description: "Numbers to multiply",
+            description: "The bigints to multiply",
             rest: true,
             type: ArgType.BigInt,
             required: true,

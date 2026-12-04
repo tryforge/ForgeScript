@@ -3,7 +3,7 @@
 * Copyright © 2026 BotForge
 */
 
-import { bold, strikethrough } from "discord.js"
+import { strikethrough } from "discord.js"
 import { ArgType, NativeFunction } from "../../structures"
 
 export const StrikeThroughEscapeRegex = /(~)/gim

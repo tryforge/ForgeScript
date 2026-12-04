@@ -1,1 +1,1 @@
-{"version":3,"file":"pruneMembers.d.ts","sourceRoot":"","sources":["../../../src/native/member/pruneMembers.ts"],"names":[],"mappings":"AAKA,OAAO,EAAE,OAAO,EAAE,cAAc,EAAU,MAAM,kBAAkB,CAAA;;;;;;;;;;;;;;;;;;;;;;;;;;;;AAElE,wBAwDE"}
+{"version":3,"file":"pruneMembers.d.ts","sourceRoot":"","sources":["../../../src/native/member/pruneMembers.ts"],"names":[],"mappings":"AAKA,OAAO,EAAE,OAAO,EAAE,cAAc,EAAE,MAAM,kBAAkB,CAAA;;;;;;;;;;;;;;;;;;;;;;;;;;;;AAE1D,wBAwDE"}
