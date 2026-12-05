@@ -39,12 +39,15 @@ export default new NativeFunction({
             name: "separator",
             description: "The separator to use for every overwrite",
             rest: false,
-            type: ArgType.String
+            type: ArgType.String,
+            default: ", "
         }
     ],
     output: array<ArgType.Unknown>(),
-    execute(ctx, [ ch, prop, sep ]) {
+    execute(ctx, [ch, prop, sep]) {
         const chan = (ch ?? ctx.channel) as GuildChannel
-        return this.successJSON(chan.permissionOverwrites.cache.map(perm => PermissionOverwritesProperties[prop](perm, sep)).join(sep ?? ", "))
+        return this.successJSON(
+            chan.permissionOverwrites.cache.map((perm) => PermissionOverwritesProperties[prop](perm, sep)).join(sep ?? ", ")
+        )
     },
 })

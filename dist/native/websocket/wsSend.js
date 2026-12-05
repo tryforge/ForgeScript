@@ -9,9 +9,7 @@ exports.default = new structures_1.NativeFunction({
     name: "$wsSend",
     version: "1.5.0",
     description: "Sends a websocket message",
-    aliases: [
-        "$websocketSend"
-    ],
+    aliases: ["$websocketSend"],
     brackets: true,
     unwrap: false,
     args: [
@@ -31,13 +29,13 @@ exports.default = new structures_1.NativeFunction({
         },
         {
             name: "callback",
-            description: "Code to execute on completion of request",
+            description: "The code to execute on completion of request",
             rest: false,
             type: structures_1.ArgType.String
         },
         {
             name: "variable name",
-            description: "Variable to store error on if callback was called for an error",
+            description: "The variable to store error on if callback was called for an error",
             rest: false,
             required: false,
             type: structures_1.ArgType.String

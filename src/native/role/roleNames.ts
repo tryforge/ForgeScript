@@ -11,7 +11,7 @@ export default new NativeFunction({
     version: "1.0.0",
     description: "Returns the role names of a guild",
     brackets: false,
-    output: array<ArgType.String>(),
+    unwrap: true,
     args: [
         {
             name: "guild ID",
@@ -26,15 +26,16 @@ export default new NativeFunction({
             rest: false,
             required: true,
             type: ArgType.String,
+            default: ", "
         },
     ],
-    unwrap: true,
+    output: array<ArgType.String>(),
     execute(ctx, [guild, sep]) {
         return this.success(
             (guild ?? ctx.guild)?.roles.cache
-                .filter((x) => x.guild.id !== x.id)
+                .filter((r) => r.guild.id !== r.id)
                 .map((x) => x.name)
-                .join(sep || ", ")
+                .join(sep ?? ", ")
         )
     },
 })

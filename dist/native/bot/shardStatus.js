@@ -26,6 +26,7 @@ exports.default = new structures_1.NativeFunction({
             description: "The separator to use for every status",
             rest: false,
             type: structures_1.ArgType.String,
+            default: ", "
         },
     ],
     output: (0, array_1.default)(discord_js_1.Status),

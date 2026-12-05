@@ -29,13 +29,13 @@ export default new NativeFunction({
         }
     ],
     async execute(ctx) {
-        const code = this.data.fields![0] as IExtendedCompiledFunctionField
+        const code = this.data.fields[0] as IExtendedCompiledFunctionField
         let ok = false
 
         if (ctx.guild) {
             const { args, return: rt } = await this["resolveMultipleArgs"](ctx, 1)
             if (!this["isValidReturnType"](rt)) return rt
-            ok = ctx.member?.roles.cache.hasAny(...args[0].map(x => x.id)) ?? false
+            ok = ctx.member?.roles.cache.hasAny(...args[0].map((x) => x.id)) ?? false
         }
 
         if (!ok)

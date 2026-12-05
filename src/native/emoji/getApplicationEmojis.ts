@@ -10,7 +10,7 @@ import { ArgType, NativeFunction } from "../../structures"
 export default new NativeFunction({
     name: "$getApplicationEmojis",
     version: "1.5.0",
-    description: "Gets all application emojis",
+    description: "Returns all application emojis",
     brackets: false,
     unwrap: true,
     args: [
@@ -26,6 +26,7 @@ export default new NativeFunction({
             description: "The separator to use for every emoji property",
             rest: false,
             type: ArgType.String,
+            default: ", "
         },
     ],
     output: [
@@ -35,6 +36,6 @@ export default new NativeFunction({
     async execute(ctx, [prop, sep]) {
         const emojis = await ctx.fetchApplicationEmojis(true)
         if (!prop) return this.successJSON(emojis)
-        return this.success(emojis ? emojis.map(emoji => ApplicationEmojiProperties[prop](emoji)).join(sep ?? ", ") : null)
+        return this.success(emojis ? emojis.map((x) => ApplicationEmojiProperties[prop](x)).join(sep ?? ", ") : null)
     },
 })

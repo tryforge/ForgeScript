@@ -16,11 +16,10 @@ exports.default = new structures_1.NativeFunction({
     description: "Returns the flags of a message",
     brackets: false,
     unwrap: true,
-    output: (0, array_1.default)(discord_js_1.MessageFlags),
     args: [
         {
             name: "channel ID",
-            description: "The channel to get the message from",
+            description: "The channel to pull message from",
             rest: false,
             type: structures_1.ArgType.Channel,
             required: true,
@@ -39,10 +38,12 @@ exports.default = new structures_1.NativeFunction({
             type: structures_1.ArgType.String,
             required: false,
             rest: false,
+            default: ", "
         },
     ],
+    output: (0, array_1.default)(discord_js_1.MessageFlags),
     execute(ctx, [, msg, sep]) {
-        return this.success((msg ?? ctx.message)?.flags.toArray().join(sep || ", "));
+        return this.success((msg ?? ctx.message)?.flags.toArray().join(sep ?? ", "));
     },
 });
 //# sourceMappingURL=messageFlags.js.map

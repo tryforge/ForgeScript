@@ -27,12 +27,13 @@ export default new NativeFunction({
             description: "The separator to use for every member",
             rest: false,
             type: ArgType.String,
+            default: ", "
         },
     ],
     output: array<ArgType.Member>(),
     unwrap: true,
     async execute(ctx, [guild, sep]) {
         guild ??= ctx.guild!
-        return this.success(guild?.roles.premiumSubscriberRole?.members.map(member => member.id).join(sep ?? ", "))
+        return this.success(guild?.roles.premiumSubscriberRole?.members.map((x) => x.id).join(sep ?? ", "))
     },
 })

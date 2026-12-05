@@ -26,11 +26,11 @@ exports.default = new structures_1.NativeFunction({
         },
         {
             name: "user ID",
-            pointer: 0,
-            description: "The user to get its flags",
+            description: "The member to get its flags",
             rest: false,
-            type: structures_1.ArgType.Member,
             required: true,
+            type: structures_1.ArgType.Member,
+            pointer: 0,
         },
         {
             name: "separator",
@@ -38,6 +38,7 @@ exports.default = new structures_1.NativeFunction({
             type: structures_1.ArgType.String,
             required: false,
             rest: false,
+            default: ", "
         },
     ],
     output: (0, array_1.default)(discord_js_1.GuildMemberFlags),

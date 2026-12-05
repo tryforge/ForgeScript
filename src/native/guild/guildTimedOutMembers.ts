@@ -10,11 +10,9 @@ export default new NativeFunction({
     name: "$guildTimedOutMembers",
     version: "1.5.0",
     description: "Returns all current timed out members of a guild",
+    aliases: ["$serverTimedOutMembers"],
     unwrap: true,
     brackets: false,
-    aliases: [
-        "$serverTimedOutMembers"
-    ],
     args: [
         {
             name: "guild ID",
@@ -28,10 +26,16 @@ export default new NativeFunction({
             description: "The separator to use for every member",
             rest: false,
             type: ArgType.String,
+            default: ", "
         },
     ],
     output: array<ArgType.Member>(),
     async execute(ctx, [guild, sep]) {
-        return this.success((guild ?? ctx.guild)?.members.cache.filter(m => m.isCommunicationDisabled()).map(member => member.id).join(sep ?? ", "))
+        return this.success(
+            (guild ?? ctx.guild)?.members.cache
+                .filter((m) => m.isCommunicationDisabled())
+                .map((x) => x.id)
+                .join(sep ?? ", ")
+        )
     },
 })

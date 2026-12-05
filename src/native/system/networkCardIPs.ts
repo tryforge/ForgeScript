@@ -20,10 +20,15 @@ export default new NativeFunction({
             description: "The separator to use",
             rest: false,
             required: true,
-            type: ArgType.String
+            type: ArgType.String,
+            default: ", "
         }
     ],
-    execute(ctx, [ sep ]) {
-        return this.success(Object.values(networkInterfaces()).map(x => x?.map(x => x.address).filter(Boolean).join(sep ?? ", ")).join(sep ?? ", "))
+    execute(ctx, [sep]) {
+        return this.success(
+            Object.values(networkInterfaces())
+                .map((n) => n?.map((x) => x.address).filter(Boolean).join(sep ?? ", "))
+                .join(sep ?? ", ")
+        )
     }
 })

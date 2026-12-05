@@ -12,31 +12,30 @@ const structures_1 = require("../../structures");
 exports.default = new structures_1.NativeFunction({
     name: "$guildEmojis",
     version: "1.3.0",
-    unwrap: true,
-    aliases: [
-        "$serverEmojis"
-    ],
-    output: (0, array_1.default)(),
-    brackets: false,
     description: "Returns every emoji of the guild",
+    aliases: ["$serverEmojis"],
+    unwrap: true,
+    brackets: false,
     args: [
         {
             name: "guild ID",
+            description: "The guild to get emojis from",
             rest: false,
             required: true,
             type: structures_1.ArgType.Guild,
-            description: "The guild to get emoji from"
         },
         {
             name: "separator",
             description: "The separator to use for every emoji",
             rest: false,
-            type: structures_1.ArgType.String
+            type: structures_1.ArgType.String,
+            default: ", "
         }
     ],
+    output: (0, array_1.default)(),
     execute(ctx, [guild, sep]) {
         guild ??= ctx.guild;
-        return this.success(guild?.emojis.cache.map(x => x.toString()).join(sep ?? ", "));
+        return this.success(guild?.emojis.cache.map((x) => x.toString()).join(sep ?? ", "));
     },
 });
 //# sourceMappingURL=guildEmojis.js.map

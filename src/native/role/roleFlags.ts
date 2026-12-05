@@ -10,10 +10,9 @@ import array from "../../functions/array"
 export default new NativeFunction({
     name: "$roleFlags",
     version: "1.3.0",
-    description: "Returns the role flags",
+    description: "Returns the flags of a role",
     brackets: false,
     unwrap: true,
-    output: array(RoleFlags),
     args: [
         {
             name: "guild ID",
@@ -36,9 +35,11 @@ export default new NativeFunction({
             type: ArgType.String,
             required: false,
             rest: false,
+            default: ", "
         },
     ],
+    output: array(RoleFlags),
     execute(ctx, [, role, sep]) {
-        return this.success((role ?? ctx.role)?.flags.toArray().join(sep || ", "))
+        return this.success((role ?? ctx.role)?.flags.toArray().join(sep ?? ", "))
     },
 })

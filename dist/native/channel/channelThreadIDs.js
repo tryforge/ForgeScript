@@ -29,12 +29,15 @@ exports.default = new structures_1.NativeFunction({
             description: "The separator to use for every thread",
             rest: false,
             type: structures_1.ArgType.String,
+            default: ", "
         },
     ],
     output: (0, array_1.default)(),
     execute(ctx, [channel, sep]) {
         const chan = channel ?? ctx.channel;
-        return this.success("threads" in chan ? chan.threads.cache.map((x) => x.id).join(sep ?? ", ") : null);
+        return this.success("threads" in chan
+            ? chan.threads.cache.map((x) => x.id).join(sep ?? ", ")
+            : null);
     },
 });
 //# sourceMappingURL=channelThreadIDs.js.map

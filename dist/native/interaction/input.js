@@ -25,6 +25,7 @@ exports.default = new structures_1.NativeFunction({
             description: "The separator to use in case of array",
             rest: false,
             type: structures_1.ArgType.String,
+            default: ", "
         },
     ],
     output: structures_1.ArgType.String,

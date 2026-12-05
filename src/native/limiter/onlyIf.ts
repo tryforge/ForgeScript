@@ -7,7 +7,7 @@ import {
     ArgType,
     IExtendedCompiledFunctionConditionField,
     IExtendedCompiledFunctionField,
-    NativeFunction,
+    NativeFunction
 } from "../../structures"
 
 export default new NativeFunction({
@@ -33,12 +33,13 @@ export default new NativeFunction({
         },
     ],
     async execute(ctx) {
-        const [condition, code] = this.data.fields! as [
+        const [condition, code] = this.data.fields as [
             IExtendedCompiledFunctionConditionField,
-            IExtendedCompiledFunctionField,
+            IExtendedCompiledFunctionField | undefined
         ]
         const res = await this["resolveCondition"](ctx, condition)
-        if (!this["isValidReturnType"](res) || res.value) return res.success ? this.success() : res
+        if (!this["isValidReturnType"](res) || res.value)
+            return res.success ? this.success() : res
 
         if (code) {
             const resolved = await this["resolveCode"](ctx, code)

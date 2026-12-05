@@ -1,1 +1,1 @@
-{"version":3,"file":"guildRoleIDs.d.ts","sourceRoot":"","sources":["../../../src/native/guild/guildRoleIDs.ts"],"names":[],"mappings":"AAMA,OAAO,EAAE,OAAO,EAAE,cAAc,EAAE,MAAM,kBAAkB,CAAA;;;;;;;;;;;;;;;;;;AAE1D,wBAwCE"}
+{"version":3,"file":"guildRoleIDs.d.ts","sourceRoot":"","sources":["../../../src/native/guild/guildRoleIDs.ts"],"names":[],"mappings":"AAMA,OAAO,EAAE,OAAO,EAAE,cAAc,EAAE,MAAM,kBAAkB,CAAA;;;;;;;;;;;;;;;;;;;AAE1D,wBAyCE"}

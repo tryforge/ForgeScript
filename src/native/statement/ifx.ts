@@ -35,7 +35,8 @@ export default new NativeFunction({
         for (let i = 0, len = elseIfStatements.length; i < len; i++) {
             const statement = elseIfStatements[i]
             const statementRun = await statement.execute(ctx)
-            if (!this["isValidReturnType"](statementRun) || statementRun.value !== null) return statementRun
+            if (!this["isValidReturnType"](statementRun) || statementRun.value !== null)
+                return statementRun
         }
 
         return elseStatement?.execute(ctx) ?? this.success()

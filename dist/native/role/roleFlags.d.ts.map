@@ -1,1 +1,1 @@
-{"version":3,"file":"roleFlags.d.ts","sourceRoot":"","sources":["../../../src/native/role/roleFlags.ts"],"names":[],"mappings":"AAMA,OAAO,EAAE,OAAO,EAAE,cAAc,EAAE,MAAM,kBAAkB,CAAA;;;;;;;;;;;;;;;;;;;;;AAG1D,wBAkCE"}
+{"version":3,"file":"roleFlags.d.ts","sourceRoot":"","sources":["../../../src/native/role/roleFlags.ts"],"names":[],"mappings":"AAMA,OAAO,EAAE,OAAO,EAAE,cAAc,EAAE,MAAM,kBAAkB,CAAA;;;;;;;;;;;;;;;;;;;;;;AAG1D,wBAmCE"}

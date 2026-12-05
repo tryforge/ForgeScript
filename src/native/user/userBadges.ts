@@ -13,7 +13,7 @@ export default new NativeFunction({
     description: "Returns the public badges of a user",
     aliases: ["$userFlags"],
     unwrap: true,
-    output: array(UserFlags),
+    brackets: false,
     args: [
         {
             name: "user ID",
@@ -27,9 +27,10 @@ export default new NativeFunction({
             description: "The separator to use for every badge",
             rest: false,
             type: ArgType.String,
+            default: ", "
         },
     ],
-    brackets: false,
+    output: array(UserFlags),
     async execute(ctx, [user, sep]) {
         return this.success((user ?? ctx.user)?.flags?.toArray().join(sep ?? ", "))
     },

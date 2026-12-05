@@ -12,36 +12,37 @@ const array_1 = __importDefault(require("../../functions/array"));
 exports.default = new structures_1.NativeFunction({
     name: "$messageAttachments",
     version: "1.4.0",
-    output: (0, array_1.default)(),
-    description: "Retrieves all attachments of this message",
+    description: "Retrieves all attachments of a message",
     brackets: false,
     unwrap: true,
     args: [
         {
             name: "channel ID",
+            description: "The channel to pull message from",
             rest: false,
             required: true,
-            description: "The channel to pull message from",
             type: structures_1.ArgType.Channel,
             check: (i) => i.isTextBased(),
         },
         {
             name: "message ID",
-            pointer: 0,
             description: "The message to get its attachments",
             rest: false,
             required: true,
             type: structures_1.ArgType.Message,
+            pointer: 0,
         },
         {
             name: "separator",
             rest: false,
             description: "The separator to use for every attachment",
             type: structures_1.ArgType.String,
+            default: ", "
         }
     ],
+    output: (0, array_1.default)(),
     execute(ctx, [, message, sep]) {
-        return this.success((message ?? ctx.message)?.attachments.map(x => x.url).join(sep ?? ", "));
+        return this.success((message ?? ctx.message)?.attachments.map((x) => x.url).join(sep ?? ", "));
     },
 });
 //# sourceMappingURL=messageAttachments.js.map

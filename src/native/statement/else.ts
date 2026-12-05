@@ -21,7 +21,7 @@ export default new NativeFunction({
         }
     ],
     brackets: true,
-    async execute(ctx, [ arg ]) {
+    async execute(ctx, [arg]) {
         return this.success(arg)
     },
 })

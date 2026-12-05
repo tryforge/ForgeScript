@@ -47,7 +47,8 @@ exports.default = new structures_1.NativeFunction({
         if (!this["isValidReturnType"](rt))
             return rt;
         const [color, spoiler] = args;
-        comp.setAccentColor(color || undefined);
+        if (color)
+            comp.setAccentColor(color);
         comp.setSpoiler(spoiler || false);
         (0, components_1.addActionRow)(ctx);
         ctx.container.inside.pop();

@@ -13,7 +13,6 @@ export default new NativeFunction({
     aliases: ["$channelTranscript", "$createTranscript"],
     description: "Creates a channel transcript",
     brackets: true,
-    output: array<ArgType.String>(),
     unwrap: false,
     args: [
         {
@@ -42,6 +41,7 @@ export default new NativeFunction({
             description: "The separator to use for every result",
             rest: false,
             type: ArgType.String,
+            default: ", "
         },
         {
             name: "full",
@@ -51,12 +51,13 @@ export default new NativeFunction({
             type: ArgType.Boolean,
         },
     ],
+    output: array<ArgType.String>(),
     async execute(ctx) {
         const { args, return: rt } = await this["resolveMultipleArgs"](ctx, 0, 1, 3, 4)
         if (!this["isValidReturnType"](rt)) return rt
 
         const [channel, varName, sep, full] = args
-        const code = this.data.fields![2] as IExtendedCompiledFunctionField
+        const code = this.data.fields[2] as IExtendedCompiledFunctionField
 
         const msgs = await fetchAllMessages(channel)
         const results = new Array<string>()

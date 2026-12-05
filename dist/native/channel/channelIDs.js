@@ -21,11 +21,12 @@ exports.default = new structures_1.NativeFunction({
             name: "separator",
             description: "The separator to use for every channel",
             rest: false,
-            type: structures_1.ArgType.String
+            type: structures_1.ArgType.String,
+            default: ", "
         }
     ],
     execute(ctx, [sep]) {
-        return this.success(ctx.client.channels.cache.map(x => x.id).join(sep ?? ", "));
+        return this.success(ctx.client.channels.cache.map((x) => x.id).join(sep ?? ", "));
     },
 });
 //# sourceMappingURL=channelIDs.js.map

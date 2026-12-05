@@ -10,7 +10,7 @@ import array from "../../functions/array"
 export default new NativeFunction({
     name: "$getInviteTargetUsers",
     version: "2.9.0",
-    description: "Gets the target users of an invite",
+    description: "Returns the target users of an invite",
     unwrap: true,
     brackets: true,
     args: [
@@ -25,7 +25,8 @@ export default new NativeFunction({
             name: "separator",
             description: "The separator to use for every id",
             rest: false,
-            type: ArgType.String
+            type: ArgType.String,
+            default: ", "
         }
     ],
     output: array<ArgType.User>(),

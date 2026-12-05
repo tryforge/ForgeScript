@@ -10,11 +10,9 @@ export default new NativeFunction({
     name: "$guildNames",
     version: "1.0.0",
     description: "Returns the server names of the bot",
+    aliases: ["$serverNames"],
     brackets: false,
-    aliases: [
-        "$serverNames"
-    ],
-    output: array<ArgType.String>(),
+    unwrap: true,
     args: [
         {
             name: "separator",
@@ -22,10 +20,11 @@ export default new NativeFunction({
             rest: false,
             required: true,
             type: ArgType.String,
+            default: ", "
         },
     ],
-    unwrap: true,
+    output: array<ArgType.String>(),
     execute(ctx, [sep]) {
-        return this.success(ctx.client.guilds.cache.map((x) => x.name).join(sep || ", "))
+        return this.success(ctx.client.guilds.cache.map((x) => x.name).join(sep ?? ", "))
     },
 })

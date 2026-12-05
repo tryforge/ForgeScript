@@ -16,24 +16,24 @@ export default new NativeFunction({
     args: [
         {
             name: "channel ID",
+            description: "The channel to pull message from",
             rest: false,
             required: true,
-            description: "The channel to pull message from",
             type: ArgType.Channel,
             check: (i: BaseChannel) => i.isTextBased(),
         },
         {
             name: "message ID",
-            pointer: 0,
             description: "The message to get its attachment flags",
             rest: false,
             required: true,
             type: ArgType.Message,
+            pointer: 0,
         },
         {
             name: "index",
-            rest: false,
             description: "The index of the attachment",
+            rest: false,
             type: ArgType.Number,
             required: true
         },
@@ -43,6 +43,7 @@ export default new NativeFunction({
             type: ArgType.String,
             required: false,
             rest: false,
+            default: ", "
         },
     ],
     output: array(AttachmentFlags),

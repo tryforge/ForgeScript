@@ -17,11 +17,12 @@ export default new NativeFunction({
             name: "separator",
             description: "The separator to use for every id",
             rest: false,
-            type: ArgType.String
+            type: ArgType.String,
+            default: ", "
         }
     ],
     output: array<ArgType.User>(),
-    execute(ctx, [ sep ]) {
-        return this.success(ctx.states?.poll?.new?.fetchVoters().then(x => x.map(x => x.id).join(sep ?? ", ")))
+    execute(ctx, [sep]) {
+        return this.success(ctx.states?.poll?.new?.fetchVoters().then((x) => x.map(x => x.id).join(sep ?? ", ")))
     },
 })

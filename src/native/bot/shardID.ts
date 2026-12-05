@@ -21,6 +21,7 @@ export default new NativeFunction({
             description: "The separator to use for every id",
             rest: false,
             type: ArgType.String,
+            default: ", "
         },
     ],
     output: ArgType.Number,

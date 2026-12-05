@@ -13,11 +13,10 @@ export default new NativeFunction({
     description: "Returns the flags of a message",
     brackets: false,
     unwrap: true,
-    output: array(MessageFlags),
     args: [
         {
             name: "channel ID",
-            description: "The channel to get the message from",
+            description: "The channel to pull message from",
             rest: false,
             type: ArgType.Channel,
             required: true,
@@ -36,9 +35,11 @@ export default new NativeFunction({
             type: ArgType.String,
             required: false,
             rest: false,
+            default: ", "
         },
     ],
+    output: array(MessageFlags),
     execute(ctx, [, msg, sep]) {
-        return this.success((msg ?? ctx.message)?.flags.toArray().join(sep || ", "))
+        return this.success((msg ?? ctx.message)?.flags.toArray().join(sep ?? ", "))
     },
 })

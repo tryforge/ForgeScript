@@ -27,11 +27,16 @@ export default new NativeFunction({
             description: "The separator to use for every thread",
             rest: false,
             type: ArgType.String,
+            default: ", "
         },
     ],
     output: array<ArgType.Channel>(),
     execute(ctx, [channel, sep]) {
         const chan = channel ?? ctx.channel
-        return this.success("threads" in chan ? (chan.threads as ThreadManager).cache.map((x) => x.id).join(sep ?? ", ") : null)
+        return this.success(
+            "threads" in chan
+                ? (chan.threads as ThreadManager).cache.map((x) => x.id).join(sep ?? ", ")
+                : null
+        )
     },
 })

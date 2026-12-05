@@ -3,8 +3,13 @@
 * Copyright © 2026 BotForge
 */
 
-import { BaseChannel } from "discord.js"
-import { ArgType, IExtendedCompiledFunctionConditionField, IExtendedCompiledFunctionField, NativeFunction, Return } from "../../structures"
+import type { BaseChannel } from "discord.js"
+import {
+    ArgType,
+    IExtendedCompiledFunctionConditionField,
+    IExtendedCompiledFunctionField,
+    NativeFunction
+} from "../../structures"
 import isTrue from "../../functions/isTrue"
 
 export default new NativeFunction({
@@ -25,11 +30,11 @@ export default new NativeFunction({
         },
         {
             name: "message ID",
+            description: "The message to await component on",
             rest: false,
             required: true,
             type: ArgType.Message,
             pointer: 0,
-            description: "The message to await component on"
         },
         {
             name: "filter",
@@ -48,14 +53,14 @@ export default new NativeFunction({
         },
         {
             name: "time",
+            description: "The max time to wait for a component",
             rest: false,
             required: true,
             type: ArgType.Time,
-            description: "The max time to wait for a component"
         }
     ],
-    async execute(ctx): Promise<Return> {
-        const filter = this.data.fields![2] as IExtendedCompiledFunctionConditionField
+    async execute(ctx) {
+        const filter = this.data.fields[2] as IExtendedCompiledFunctionConditionField
 
         const { args, return: rt } = await this["resolveMultipleArgs"](ctx, 0, 1, 4)
         if (!this["isValidReturnType"](rt)) return rt
@@ -74,7 +79,7 @@ export default new NativeFunction({
         if (int) {
             const rt = await this["resolveCode"](
                 ctx.clone({ obj: int }),
-                this.data.fields![3] as IExtendedCompiledFunctionField
+                this.data.fields[3] as IExtendedCompiledFunctionField
             )
             if (!this["isValidReturnType"](rt))
                 return rt

@@ -1,4 +1,4 @@
-import { BaseChannel, TextChannel } from "discord.js";
+import type { BaseChannel, TextChannel } from "discord.js";
 import { ArgType, NativeFunction } from "../../structures";
 declare const _default: NativeFunction<[{
     name: string;
@@ -22,10 +22,10 @@ declare const _default: NativeFunction<[{
     type: ArgType.String;
 }, {
     name: string;
+    description: string;
     rest: false;
     required: true;
     type: ArgType.Time;
-    description: string;
 }], false, true>;
 export default _default;
 //# sourceMappingURL=awaitMessage.d.ts.map

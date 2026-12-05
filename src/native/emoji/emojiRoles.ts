@@ -12,7 +12,6 @@ export default new NativeFunction({
     description: "Returns the role ids that can use this emote",
     brackets: false,
     unwrap: true,
-    output: array<ArgType.Role>(),
     args: [
         {
             name: "emoji ID",
@@ -26,10 +25,12 @@ export default new NativeFunction({
             description: "The separator to use for every role",
             rest: false,
             type: ArgType.String,
+            default: ", "
         },
     ],
+    output: array<ArgType.Role>(),
     execute(ctx, [em, sep]) {
         const emoji = em ?? ctx.emoji
-        return this.success(emoji && "roles" in emoji ? emoji.roles.cache.map((x) => x.id).join(sep || ", ") : undefined)
+        return this.success(emoji && "roles" in emoji ? emoji.roles.cache.map((x) => x.id).join(sep ?? ", ") : undefined)
     },
 })

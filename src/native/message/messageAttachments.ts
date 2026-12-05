@@ -10,35 +10,36 @@ import array from "../../functions/array"
 export default new NativeFunction({
     name: "$messageAttachments",
     version: "1.4.0",
-    output: array<ArgType.Attachment>(),
-    description: "Retrieves all attachments of this message",
+    description: "Retrieves all attachments of a message",
     brackets: false,
     unwrap: true,
     args: [
         {
             name: "channel ID",
+            description: "The channel to pull message from",
             rest: false,
             required: true,
-            description: "The channel to pull message from",
             type: ArgType.Channel,
             check: (i: BaseChannel) => i.isTextBased(),
         },
         {
             name: "message ID",
-            pointer: 0,
             description: "The message to get its attachments",
             rest: false,
             required: true,
             type: ArgType.Message,
+            pointer: 0,
         },
         {
             name: "separator",
             rest: false,
             description: "The separator to use for every attachment",
             type: ArgType.String,
+            default: ", "
         }
     ],
+    output: array<ArgType.Attachment>(),
     execute(ctx, [, message, sep]) {
-        return this.success((message ?? ctx.message)?.attachments.map(x => x.url).join(sep ?? ", "))
+        return this.success((message ?? ctx.message)?.attachments.map((x) => x.url).join(sep ?? ", "))
     },
 })

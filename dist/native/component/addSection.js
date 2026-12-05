@@ -5,8 +5,8 @@
 */
 Object.defineProperty(exports, "__esModule", { value: true });
 const structures_1 = require("../../structures");
-const components_1 = require("../../functions/components");
 const discord_js_1 = require("discord.js");
+const components_1 = require("../../functions/components");
 exports.default = new structures_1.NativeFunction({
     name: "$addSection",
     version: "2.4.0",

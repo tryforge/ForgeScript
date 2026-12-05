@@ -8,15 +8,14 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
 };
 Object.defineProperty(exports, "__esModule", { value: true });
 const discord_js_1 = require("discord.js");
-const array_1 = __importDefault(require("../../functions/array"));
 const structures_1 = require("../../structures");
+const array_1 = __importDefault(require("../../functions/array"));
 exports.default = new structures_1.NativeFunction({
     name: "$rolePerms",
     version: "1.0.0",
     description: "Returns the role perms",
     brackets: false,
     unwrap: true,
-    output: (0, array_1.default)(discord_js_1.PermissionFlagsBits),
     args: [
         {
             name: "guild ID",
@@ -39,6 +38,7 @@ exports.default = new structures_1.NativeFunction({
             type: structures_1.ArgType.String,
             required: false,
             rest: false,
+            default: ", "
         },
         {
             name: "return int",
@@ -47,6 +47,7 @@ exports.default = new structures_1.NativeFunction({
             rest: false,
         },
     ],
+    output: (0, array_1.default)(discord_js_1.PermissionFlagsBits),
     execute(ctx, [, role, sep, int]) {
         const perms = (role ?? ctx.role)?.permissions;
         return this.success(int ? perms?.bitfield : perms?.toArray().join(sep ?? ", "));

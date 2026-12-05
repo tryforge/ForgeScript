@@ -13,10 +13,8 @@ exports.default = new structures_1.NativeFunction({
     name: "$wsOn",
     version: "1.5.0",
     description: "Attach a listener to a websocket",
+    aliases: ["$websocketOn"],
     unwrap: false,
-    aliases: [
-        "$websocketOn"
-    ],
     brackets: true,
     args: [
         {

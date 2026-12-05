@@ -4,8 +4,8 @@
 */
 
 import { APIInteractionGuildMember, GuildMember } from "discord.js"
-import array from "../../functions/array"
 import { ArgType, NativeFunction } from "../../structures"
+import array from "../../functions/array"
 
 export default new NativeFunction({
     name: "$memberRoles",
@@ -13,7 +13,6 @@ export default new NativeFunction({
     description: "Returns the role ids of a member",
     unwrap: true,
     brackets: false,
-    output: array<ArgType.Role>(),
     args: [
         {
             name: "guild ID",
@@ -24,7 +23,7 @@ export default new NativeFunction({
         },
         {
             name: "user ID",
-            description: "The user to get roles from",
+            description: "The member to get roles from",
             rest: false,
             pointer: 0,
             type: ArgType.Member,
@@ -35,15 +34,17 @@ export default new NativeFunction({
             description: "The separator to use for each role",
             rest: false,
             type: ArgType.String,
+            default: ", "
         },
     ],
+    output: array<ArgType.Role>(),
     execute(ctx, [, user, sep]) {
         const member = user ?? ctx.member ?? ctx.interaction?.member
         return this.success(
             (member instanceof GuildMember
-                ? member?.roles.cache.filter((x) => x.id !== x.guild.id).map((x) => x.id)
+                ? member?.roles.cache.filter((r) => r.id !== r.guild.id).map((x) => x.id)
                 : (ctx.interaction?.member as APIInteractionGuildMember)?.roles
-            )?.join(sep || ", ")
+            )?.join(sep ?? ", ")
         )
     },
 })

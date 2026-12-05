@@ -13,7 +13,7 @@ const array_1 = __importDefault(require("../../functions/array"));
 exports.default = new structures_1.NativeFunction({
     name: "$getInviteTargetUsers",
     version: "2.9.0",
-    description: "Gets the target users of an invite",
+    description: "Returns the target users of an invite",
     unwrap: true,
     brackets: true,
     args: [
@@ -28,7 +28,8 @@ exports.default = new structures_1.NativeFunction({
             name: "separator",
             description: "The separator to use for every id",
             rest: false,
-            type: structures_1.ArgType.String
+            type: structures_1.ArgType.String,
+            default: ", "
         }
     ],
     output: (0, array_1.default)(),

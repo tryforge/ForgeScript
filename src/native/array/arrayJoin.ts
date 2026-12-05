@@ -25,6 +25,7 @@ export default new NativeFunction({
             description: "The separator to use for every element",
             rest: false,
             type: ArgType.String,
+            default: ", "
         },
     ],
     brackets: true,

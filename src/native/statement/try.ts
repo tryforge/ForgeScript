@@ -3,7 +3,7 @@
 * Copyright © 2026 BotForge
 */
 
-import { ArgType, ForgeError, IExtendedCompiledFunctionField, NativeFunction, Return } from "../../structures"
+import { ArgType, ForgeError, IExtendedCompiledFunctionField, NativeFunction } from "../../structures"
 
 export default new NativeFunction({
     name: "$try",
@@ -14,10 +14,10 @@ export default new NativeFunction({
     args: [
         {
             name: "code",
+            description: "The code to safely execute",
             rest: false,
             type: ArgType.String,
             required: true,
-            description: "The code to safely execute",
         },
         {
             name: "catch code",
@@ -27,16 +27,16 @@ export default new NativeFunction({
         },
         {
             name: "variable",
-            description: "Variable to load the error message to",
+            description: "The variable to load the error message to",
             rest: false,
             type: ArgType.String,
         },
     ],
     brackets: true,
     async execute(ctx) {
-        const [tryCode, catchCode, varName] = this.data.fields! as IExtendedCompiledFunctionField[]
+        const [tryCode, catchCode, varName] = this.data.fields as IExtendedCompiledFunctionField[]
 
-        const tryExecution: Return = await this["resolveCode"](ctx, tryCode)
+        const tryExecution = await this["resolveCode"](ctx, tryCode)
 
         if (!this["isValidReturnType"](tryExecution)) {
             if (tryExecution.error) {

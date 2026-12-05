@@ -23,11 +23,11 @@ export default new NativeFunction({
         },
         {
             name: "user ID",
-            pointer: 0,
-            description: "The user to get its flags",
+            description: "The member to get its flags",
             rest: false,
-            type: ArgType.Member,
             required: true,
+            type: ArgType.Member,
+            pointer: 0,
         },
         {
             name: "separator",
@@ -35,6 +35,7 @@ export default new NativeFunction({
             type: ArgType.String,
             required: false,
             rest: false,
+            default: ", "
         },
     ],
     output: array(GuildMemberFlags),

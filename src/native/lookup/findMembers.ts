@@ -5,7 +5,7 @@
 
 import array from "../../functions/array"
 import { MemberProperties, MemberProperty } from "../../properties/member"
-import { Arg, ArgType, NativeFunction } from "../../structures"
+import { ArgType, NativeFunction } from "../../structures"
 
 export default new NativeFunction({
     name: "$findMembers",
@@ -14,24 +14,49 @@ export default new NativeFunction({
     brackets: true,
     unwrap: true,
     args: [
-        Arg.requiredGuild(),
-        Arg.requiredString("query", "The query to use"),
-        Arg.optionalNumber("limit", "The limit of results"),
-        Arg.optionalEnum(MemberProperty),
-        Arg.optionalString("separator", "The separator to use for every result"),
+        {
+            name: "guild ID",
+            description: "The guild to find members on",
+            type: ArgType.Guild,
+            rest: false,
+            required: true,
+        },
+        {
+            name: "query",
+            description: "The id, mention or member name to find",
+            rest: false,
+            type: ArgType.String,
+            required: true,
+        },
+        {
+            name: "limit",
+            description: "The limit of results",
+            rest: false,
+            type: ArgType.Number,
+            default: 10
+        },
+        {
+            name: "property",
+            description: "The property to return",
+            rest: false,
+            type: ArgType.Enum,
+            enum: MemberProperty,
+            default: MemberProperty.id
+        },
+        {
+            name: "separator",
+            description: "The separator to use for every result",
+            rest: false,
+            type: ArgType.String,
+            default: ", "
+        },
     ],
     output: array<ArgType.Unknown>(),
     async execute(ctx, [guild, query, limit, en, sep]) {
-        limit ??= 10
-        en ??= MemberProperty.id
+        limit ||= 10
+        en ||= MemberProperty.id
 
-        const search = await guild.members
-            .search({
-                limit,
-                query,
-            })
-            .catch(ctx.noop)
-
-        return this.success(search?.map((x) => MemberProperties[en!](x)).join(sep ?? ", "))
+        const search = await guild.members.search({ limit, query }).catch(ctx.noop)
+        return this.success(search?.map((x) => MemberProperties[en](x)).join(sep ?? ", "))
     },
 })

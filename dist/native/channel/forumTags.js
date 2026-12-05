@@ -40,6 +40,7 @@ exports.default = new structures_1.NativeFunction({
             description: "The separator to use for every tag property",
             rest: false,
             type: structures_1.ArgType.String,
+            default: ", "
         },
     ],
     brackets: true,
@@ -50,7 +51,7 @@ exports.default = new structures_1.NativeFunction({
             return this.success();
         if (!prop)
             return this.successJSON(tags);
-        return this.success(tags.map(tag => forumTag_1.ForumTagProperties[prop](tag)).join(sep ?? ", "));
+        return this.success(tags.map((tag) => forumTag_1.ForumTagProperties[prop](tag)).join(sep ?? ", "));
     },
 });
 //# sourceMappingURL=forumTags.js.map

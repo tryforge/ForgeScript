@@ -22,17 +22,20 @@ declare const _default: NativeFunction<[{
     description: string;
     rest: false;
     type: ArgType.Number;
+    default: number;
 }, {
     name: string;
     description: string;
     rest: false;
     type: ArgType.Enum;
     enum: typeof ChannelProperty;
+    default: ChannelProperty;
 }, {
     name: string;
     description: string;
     rest: false;
     type: ArgType.String;
+    default: string;
 }, {
     name: string;
     description: string;

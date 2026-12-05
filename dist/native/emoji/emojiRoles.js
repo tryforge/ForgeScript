@@ -15,7 +15,6 @@ exports.default = new structures_1.NativeFunction({
     description: "Returns the role ids that can use this emote",
     brackets: false,
     unwrap: true,
-    output: (0, array_1.default)(),
     args: [
         {
             name: "emoji ID",
@@ -29,11 +28,13 @@ exports.default = new structures_1.NativeFunction({
             description: "The separator to use for every role",
             rest: false,
             type: structures_1.ArgType.String,
+            default: ", "
         },
     ],
+    output: (0, array_1.default)(),
     execute(ctx, [em, sep]) {
         const emoji = em ?? ctx.emoji;
-        return this.success(emoji && "roles" in emoji ? emoji.roles.cache.map((x) => x.id).join(sep || ", ") : undefined);
+        return this.success(emoji && "roles" in emoji ? emoji.roles.cache.map((x) => x.id).join(sep ?? ", ") : undefined);
     },
 });
 //# sourceMappingURL=emojiRoles.js.map

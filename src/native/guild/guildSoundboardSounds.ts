@@ -33,13 +33,14 @@ export default new NativeFunction({
             description: "The separator to use for each property",
             rest: false,
             type: ArgType.String,
+            default: ", "
         },
     ],
     output: [
         ArgType.Json,
         array<ArgType.Unknown>()
     ],
-    async execute(ctx, [ guild, prop, sep ]) {
+    async execute(ctx, [guild, prop, sep]) {
         const sounds = await (guild ?? ctx.guild)?.soundboardSounds.fetch().catch(ctx.noop)
         if (sounds && prop) return this.success(sounds.map((x) => SoundboardSoundProperties[prop](x)).join(sep ?? ", "))
         return this.successJSON(sounds)

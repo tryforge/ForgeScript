@@ -11,6 +11,7 @@ export default new NativeFunction({
     version: "1.0.0",
     description: "Returns select menu values",
     brackets: false,
+    unwrap: true,
     args: [
         {
             name: "index",
@@ -23,13 +24,13 @@ export default new NativeFunction({
             description: "The separator to use for each value",
             type: ArgType.String,
             rest: false,
+            default: ", "
         },
     ],
     output: array<ArgType.String>(),
-    unwrap: true,
     execute(ctx, [index, sep]) {
         if (!ctx.isSelectMenu()) return this.success()
         const values = ctx.interaction.values
-        return this.success(typeof(index) === "number" ? values[index] : values.join(sep ?? ", "))
+        return this.success(typeof index === "number" ? values[index] : values.join(sep ?? ", "))
     },
 })

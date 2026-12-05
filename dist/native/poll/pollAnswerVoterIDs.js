@@ -20,12 +20,13 @@ exports.default = new structures_1.NativeFunction({
             name: "separator",
             description: "The separator to use for every id",
             rest: false,
-            type: structures_1.ArgType.String
+            type: structures_1.ArgType.String,
+            default: ", "
         }
     ],
     output: (0, array_1.default)(),
     execute(ctx, [sep]) {
-        return this.success(ctx.states?.poll?.new?.fetchVoters().then(x => x.map(x => x.id).join(sep ?? ", ")));
+        return this.success(ctx.states?.poll?.new?.fetchVoters().then((x) => x.map(x => x.id).join(sep ?? ", ")));
     },
 });
 //# sourceMappingURL=pollAnswerVoterIDs.js.map

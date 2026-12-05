@@ -4,18 +4,16 @@
 */
 
 import { GuildFeature } from "discord.js"
-import array from "../../functions/array"
 import { ArgType, NativeFunction } from "../../structures"
+import array from "../../functions/array"
 
 export default new NativeFunction({
     name: "$guildFeatures",
     version: "1.0.0",
-    description: "Returns the guild features",
+    description: "Returns the features of a guild",
+    aliases: ["$serverFeatures"],
     brackets: false,
-    aliases: [
-        "$serverFeatures"
-    ],
-    output: array(GuildFeature),
+    unwrap: true,
     args: [
         {
             name: "guild ID",
@@ -26,13 +24,14 @@ export default new NativeFunction({
         },
         {
             name: "separator",
-            description: "The separator to use",
+            description: "The separator to use for every feature",
             rest: false,
             type: ArgType.String,
+            default: ", "
         },
     ],
-    unwrap: true,
+    output: array(GuildFeature),
     execute(ctx, [guild, sep]) {
-        return this.success((guild ?? ctx.guild)?.features.join(sep || ", "))
+        return this.success((guild ?? ctx.guild)?.features.join(sep ?? ", "))
     },
 })

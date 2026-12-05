@@ -19,7 +19,7 @@ exports.default = new structures_1.NativeFunction({
     args: [
         {
             name: "channel ID",
-            description: "The id of the channel to get its members",
+            description: "The channel to get its members",
             rest: false,
             required: true,
             type: structures_1.ArgType.Channel,
@@ -29,11 +29,14 @@ exports.default = new structures_1.NativeFunction({
             description: "The separator to use for each member",
             rest: false,
             type: structures_1.ArgType.String,
+            default: ", "
         },
     ],
     execute(ctx, [ch, sep]) {
         const chan = ch ?? ctx.channel;
-        return this.success(chan && "members" in chan ? chan.members?.map(member => member.id).join(sep ?? ", ") : null);
+        return this.success(chan && "members" in chan
+            ? chan.members?.map(member => member.id).join(sep ?? ", ")
+            : null);
     },
 });
 //# sourceMappingURL=channelMembers.js.map

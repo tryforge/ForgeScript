@@ -8,7 +8,7 @@ import { NativeFunction } from "../../structures"
 export default new NativeFunction({
     name: "$continue",
     version: "1.0.3",
-    description: "Skips executing bottom code of the loop",
+    description: "Skips executing bottom code of the current loop",
     unwrap: false,
     execute() {
         return this.continue()

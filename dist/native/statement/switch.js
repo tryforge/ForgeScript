@@ -12,7 +12,7 @@ const case_1 = __importDefault(require("./case"));
 exports.default = new structures_1.NativeFunction({
     name: "$switch",
     version: "1.0.3",
-    description: "Switch-case statement for javascript",
+    description: "Switch-case statement for JavaScript",
     unwrap: false,
     experimental: true,
     output: structures_1.ArgType.Unknown,

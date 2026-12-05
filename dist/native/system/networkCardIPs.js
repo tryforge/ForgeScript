@@ -23,11 +23,14 @@ exports.default = new structures_1.NativeFunction({
             description: "The separator to use",
             rest: false,
             required: true,
-            type: structures_1.ArgType.String
+            type: structures_1.ArgType.String,
+            default: ", "
         }
     ],
     execute(ctx, [sep]) {
-        return this.success(Object.values((0, os_1.networkInterfaces)()).map(x => x?.map(x => x.address).filter(Boolean).join(sep ?? ", ")).join(sep ?? ", "));
+        return this.success(Object.values((0, os_1.networkInterfaces)())
+            .map((n) => n?.map((x) => x.address).filter(Boolean).join(sep ?? ", "))
+            .join(sep ?? ", "));
     }
 });
 //# sourceMappingURL=networkCardIPs.js.map

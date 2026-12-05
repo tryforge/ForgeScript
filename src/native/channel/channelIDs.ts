@@ -18,10 +18,11 @@ export default new NativeFunction({
             name: "separator",
             description: "The separator to use for every channel",
             rest: false,
-            type: ArgType.String
+            type: ArgType.String,
+            default: ", "
         }
     ],
-    execute(ctx, [ sep ]) {
-        return this.success(ctx.client.channels.cache.map(x => x.id).join(sep ?? ", "))
+    execute(ctx, [sep]) {
+        return this.success(ctx.client.channels.cache.map((x) => x.id).join(sep ?? ", "))
     },
 })

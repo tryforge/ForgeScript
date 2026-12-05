@@ -14,7 +14,7 @@ exports.default = new structures_1.NativeFunction({
     version: "1.0.6",
     description: "Return commands with given type",
     brackets: true,
-    output: (0, array_1.default)(),
+    unwrap: true,
     args: [
         {
             name: "type",
@@ -28,15 +28,16 @@ exports.default = new structures_1.NativeFunction({
             description: "The separator to use for every name",
             rest: false,
             type: structures_1.ArgType.String,
+            default: ", "
         },
     ],
-    unwrap: true,
+    output: (0, array_1.default)(),
     execute(ctx, [type, sep]) {
         return this.success(ctx.client.commands
             .get(type)
             .map((x) => x.name)
             .filter(Boolean)
-            .join(sep || ", "));
+            .join(sep ?? ", "));
     },
 });
 //# sourceMappingURL=commandNames.js.map

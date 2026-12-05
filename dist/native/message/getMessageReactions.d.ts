@@ -19,11 +19,13 @@ declare const _default: NativeFunction<[{
     rest: false;
     type: ArgType.Enum;
     enum: typeof ReactionProperty;
+    default: ReactionProperty;
 }, {
     name: string;
     description: string;
     rest: false;
     type: ArgType.String;
+    default: string;
 }], true, false>;
 export default _default;
 //# sourceMappingURL=getMessageReactions.d.ts.map

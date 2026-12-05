@@ -18,6 +18,7 @@ export default new NativeFunction({
             description: "The separator to use for every tag",
             rest: false,
             type: ArgType.String,
+            default: ", "
         },
     ],
     brackets: false,

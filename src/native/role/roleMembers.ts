@@ -9,10 +9,9 @@ import { ArgType, NativeFunction } from "../../structures"
 export default new NativeFunction({
     name: "$roleMembers",
     version: "1.0.0",
-    description: "Returns the role member ids",
+    description: "Returns the member ids from a role",
     brackets: false,
     unwrap: true,
-    output: array<ArgType.Member>(),
     args: [
         {
             name: "guild ID",
@@ -34,9 +33,11 @@ export default new NativeFunction({
             description: "The separator to use for each member",
             rest: false,
             type: ArgType.String,
+            default: ", "
         },
     ],
+    output: array<ArgType.Member>(),
     execute(ctx, [, role, sep]) {
-        return this.success((role ?? ctx.role)?.members.map((x) => x.id).join(sep || ", "))
+        return this.success((role ?? ctx.role)?.members.map((x) => x.id).join(sep ?? ", "))
     },
 })

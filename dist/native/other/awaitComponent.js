@@ -27,11 +27,11 @@ exports.default = new structures_1.NativeFunction({
         },
         {
             name: "message ID",
+            description: "The message to await component on",
             rest: false,
             required: true,
             type: structures_1.ArgType.Message,
             pointer: 0,
-            description: "The message to await component on"
         },
         {
             name: "filter",
@@ -50,10 +50,10 @@ exports.default = new structures_1.NativeFunction({
         },
         {
             name: "time",
+            description: "The max time to wait for a component",
             rest: false,
             required: true,
             type: structures_1.ArgType.Time,
-            description: "The max time to wait for a component"
         }
     ],
     async execute(ctx) {

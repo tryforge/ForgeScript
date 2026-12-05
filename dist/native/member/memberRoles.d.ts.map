@@ -1,1 +1,1 @@
-{"version":3,"file":"memberRoles.d.ts","sourceRoot":"","sources":["../../../src/native/member/memberRoles.ts"],"names":[],"mappings":"AAOA,OAAO,EAAE,OAAO,EAAE,cAAc,EAAE,MAAM,kBAAkB,CAAA;;;;;;;;;;;;;;;;;;;;AAE1D,wBAuCE"}
+{"version":3,"file":"memberRoles.d.ts","sourceRoot":"","sources":["../../../src/native/member/memberRoles.ts"],"names":[],"mappings":"AAMA,OAAO,EAAE,OAAO,EAAE,cAAc,EAAE,MAAM,kBAAkB,CAAA;;;;;;;;;;;;;;;;;;;;;AAG1D,wBAwCE"}

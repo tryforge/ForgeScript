@@ -14,14 +14,14 @@ exports.default = new structures_1.NativeFunction({
     args: [
         {
             name: "left hand",
-            description: "Left hand value",
+            description: "The left hand value",
             rest: false,
             required: true,
             type: structures_1.ArgType.String,
         },
         {
             name: "right hand",
-            description: "Right hand value",
+            description: "The right hand value",
             rest: false,
             required: true,
             type: structures_1.ArgType.String,

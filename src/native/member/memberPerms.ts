@@ -4,16 +4,15 @@
 */
 
 import { PermissionFlagsBits, PermissionsBitField } from "discord.js"
-import array from "../../functions/array"
 import { ArgType, NativeFunction } from "../../structures"
+import array from "../../functions/array"
 
 export default new NativeFunction({
     name: "$memberPerms",
     version: "1.0.0",
-    description: "Returns the member perms",
+    description: "Returns the perms of a member",
     brackets: false,
     unwrap: true,
-    output: array(PermissionFlagsBits),
     args: [
         {
             name: "guild ID",
@@ -36,6 +35,7 @@ export default new NativeFunction({
             type: ArgType.String,
             required: false,
             rest: false,
+            default: ", "
         },
         {
             name: "return int",
@@ -44,6 +44,7 @@ export default new NativeFunction({
             rest: false,
         },
     ],
+    output: array(PermissionFlagsBits),
     execute(ctx, [, user, sep, int]) {
         const member = user ?? ctx.member ?? ctx.interaction?.member
         const perms = new PermissionsBitField(member?.permissions)

@@ -23,7 +23,7 @@ exports.default = new structures_1.NativeFunction({
     version: "1.5.0",
     description: "Finds channels of a guild using a query",
     brackets: true,
-    output: (0, array_1.default)(),
+    unwrap: true,
     args: [
         {
             name: "guild ID",
@@ -44,19 +44,22 @@ exports.default = new structures_1.NativeFunction({
             description: "The limit of results",
             rest: false,
             type: structures_1.ArgType.Number,
+            default: 10
         },
         {
             name: "property",
             description: "The property to return",
             rest: false,
             type: structures_1.ArgType.Enum,
-            enum: channel_1.ChannelProperty
+            enum: channel_1.ChannelProperty,
+            default: channel_1.ChannelProperty.id
         },
         {
             name: "separator",
             description: "The separator to use for every result",
             rest: false,
             type: structures_1.ArgType.String,
+            default: ", "
         },
         {
             name: "method",
@@ -66,12 +69,12 @@ exports.default = new structures_1.NativeFunction({
             enum: SearchMethodType
         },
     ],
-    unwrap: true,
+    output: (0, array_1.default)(),
     execute(ctx, [guild, query, limit, prop, sep, method]) {
         query = query.replace(findGuildChannel_1.ChannelMentionCharRegex, "");
         limit ||= 10;
         prop ||= channel_1.ChannelProperty.id;
-        const search = guild.channels.cache.filter(channel => {
+        const search = guild.channels.cache.filter((channel) => {
             switch (method) {
                 case SearchMethodType.startsWith:
                     return (channel.id.startsWith(query) || channel.name.startsWith(query));

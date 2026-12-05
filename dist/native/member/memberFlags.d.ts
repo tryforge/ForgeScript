@@ -7,17 +7,18 @@ declare const _default: NativeFunction<[{
     required: true;
 }, {
     name: string;
-    pointer: number;
     description: string;
     rest: false;
-    type: ArgType.Member;
     required: true;
+    type: ArgType.Member;
+    pointer: number;
 }, {
     name: string;
     description: string;
     type: ArgType.String;
     required: false;
     rest: false;
+    default: string;
 }], true, false>;
 export default _default;
 //# sourceMappingURL=memberFlags.d.ts.map

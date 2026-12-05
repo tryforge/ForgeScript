@@ -1,1 +1,1 @@
-{"version":3,"file":"shardID.d.ts","sourceRoot":"","sources":["../../../src/native/bot/shardID.ts"],"names":[],"mappings":"AAKA,OAAO,EAAE,OAAO,EAAE,cAAc,EAAE,MAAM,kBAAkB,CAAA;;;;;;;AAE1D,wBAsBE"}
+{"version":3,"file":"shardID.d.ts","sourceRoot":"","sources":["../../../src/native/bot/shardID.ts"],"names":[],"mappings":"AAKA,OAAO,EAAE,OAAO,EAAE,cAAc,EAAE,MAAM,kBAAkB,CAAA;;;;;;;;AAE1D,wBAuBE"}

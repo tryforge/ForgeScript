@@ -22,7 +22,7 @@ export default new NativeFunction({
     ],
     experimental: true,
     execute(ctx) {
-        void this["resolveArgs"](ctx).catch(() => {})
+        void this["resolveArgs"](ctx).catch(() => { })
         return this.success()
     },
 })

@@ -5,6 +5,7 @@ declare const _default: NativeFunction<[{
     rest: false;
     required: true;
     type: ArgType.String;
+    default: string;
 }], true, false>;
 export default _default;
 //# sourceMappingURL=networkCardIPs.d.ts.map

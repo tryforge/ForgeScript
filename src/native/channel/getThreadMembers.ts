@@ -24,17 +24,17 @@ export default new NativeFunction({
         },
         {
             name: "separator",
-            description: "The separator for every id",
+            description: "The separator to use for every id",
             rest: false,
             type: ArgType.String,
+            default: ", "
         },
     ],
     output: array<ArgType.Member>(),
     async execute(ctx, [channel, sep]) {
         const thread = channel as ThreadChannel
-
         const success = await thread.members.fetch().catch(ctx.noop)
 
-        return this.success(success && success.size ? success.map((x) => x.id).join(sep || ", ") : undefined)
+        return this.success(success && success.size ? success.map((x) => x.id).join(sep ?? ", ") : undefined)
     },
 })

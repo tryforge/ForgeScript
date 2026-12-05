@@ -12,7 +12,6 @@ export default new NativeFunction({
     version: "1.2.0",
     description: "Returns your network's card names",
     unwrap: true,
-    output: array<ArgType.String>(),
     brackets: false,
     args: [
         {
@@ -20,10 +19,12 @@ export default new NativeFunction({
             description: "The separator to use",
             rest: false,
             required: true,
-            type: ArgType.String
+            type: ArgType.String,
+            default: ", "
         }
     ],
-    execute(ctx, [ sep ]) {
+    output: array<ArgType.String>(),
+    execute(ctx, [sep]) {
         return this.success(Object.keys(networkInterfaces()).join(sep ?? ", "))
     }
 })

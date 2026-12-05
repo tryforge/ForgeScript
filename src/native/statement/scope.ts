@@ -32,6 +32,9 @@ export default new NativeFunction({
         if (!this["isValidReturnType"](data.return))
             return data.return
 
-        return this["resolveCode"](ctx.clone(undefined, data.args[0] ?? false), this.data.fields![0] as IExtendedCompiledFunctionField)
+        return this["resolveCode"](
+            ctx.clone(undefined, data.args[0] ?? false),
+            this.data.fields[0] as IExtendedCompiledFunctionField
+        )
     },
 })

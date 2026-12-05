@@ -3,8 +3,8 @@
 * Copyright © 2026 BotForge
 */
 
+import { capitalize } from "lodash"
 import { ArgType, NativeFunction } from "../../structures"
-import lodash from "lodash"
 
 export default new NativeFunction({
     name: "$toTitleCase",
@@ -22,12 +22,7 @@ export default new NativeFunction({
             type: ArgType.String,
         },
     ],
-    execute(ctx, [m]) {
-        return this.success(
-            m
-                .split(/ +/)
-                .map((x) => lodash.capitalize(x))
-                .join(" ")
-        )
+    execute(ctx, [message]) {
+        return this.success(message.split(/ +/).map((x) => capitalize(x)).join(" "))
     },
 })

@@ -28,6 +28,7 @@ exports.default = new structures_1.NativeFunction({
             description: "The separator to use for every element",
             rest: false,
             type: structures_1.ArgType.String,
+            default: ", "
         },
     ],
     brackets: true,

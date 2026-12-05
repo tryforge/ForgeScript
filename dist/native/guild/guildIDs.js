@@ -12,24 +12,23 @@ const structures_1 = require("../../structures");
 exports.default = new structures_1.NativeFunction({
     name: "$guildIDs",
     version: "1.0.0",
-    description: "Returns all the guilds this bot is in",
-    unwrap: true,
-    aliases: [
-        "$serverIDs"
-    ],
-    output: (0, array_1.default)(),
+    description: "Returns all guilds the bot is in",
+    aliases: ["$serverIDs"],
     brackets: false,
+    unwrap: true,
     args: [
         {
             name: "separator",
-            description: "The separator for each guild",
+            description: "The separator to use for each guild",
             type: structures_1.ArgType.String,
             required: true,
             rest: false,
+            default: ", "
         },
     ],
+    output: (0, array_1.default)(),
     execute(ctx, [sep]) {
-        return this.success(ctx.client.guilds.cache.map((x) => x.id).join(sep || ", "));
+        return this.success(ctx.client.guilds.cache.map((x) => x.id).join(sep ?? ", "));
     },
 });
 //# sourceMappingURL=guildIDs.js.map

@@ -18,22 +18,23 @@ export default new NativeFunction({
     args: [
         {
             name: "guild ID",
+            description: "The guild to pull banned members from",
             rest: false,
             required: true,
             type: ArgType.Guild,
-            description: "The guild to pull banned members from"
         },
         {
             name: "separator",
+            description: "The separator to use for every id",
             rest: false,
             type: ArgType.String,
-            description: "The separator for each id"
+            default: ", "
         }
     ],
     output: array<ArgType.User>(),
-    async execute(ctx, [ g, sep ]) {
+    async execute(ctx, [g, sep]) {
         g ??= ctx.guild!
         const bans = await g?.bans.fetch().catch(ctx.noop)
-        return this.success(bans ? bans.map(x => x.user.id).join(sep ?? ", ") : null)
+        return this.success(bans ? bans.map((x) => x.user.id).join(sep ?? ", ") : null)
     },
 })

@@ -12,7 +12,7 @@ export default new NativeFunction({
     version: "1.0.6",
     description: "Return commands with given type",
     brackets: true,
-    output: array<ArgType.String>(),
+    unwrap: true,
     args: [
         {
             name: "type",
@@ -26,16 +26,17 @@ export default new NativeFunction({
             description: "The separator to use for every name",
             rest: false,
             type: ArgType.String,
+            default: ", "
         },
     ],
-    unwrap: true,
+    output: array<ArgType.String>(),
     execute(ctx, [type, sep]) {
         return this.success(
             ctx.client.commands
                 .get(type as keyof ClientEvents)
                 .map((x) => x.name)
                 .filter(Boolean)
-                .join(sep || ", ")
+                .join(sep ?? ", ")
         )
     },
 })

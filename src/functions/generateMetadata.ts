@@ -3,11 +3,11 @@
 * Copyright © 2026 BotForge
 */
 
+import type { Locale } from "discord.js"
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "fs"
 import { EventManager, FunctionManager } from "../managers"
 import { EnumLike, IArg, INativeFunction, Logger } from "../structures"
 import { enumToArray } from "./enum"
-import { Locale } from "discord.js"
 import { join, relative } from "path"
 import { cwd, exit } from "process"
 

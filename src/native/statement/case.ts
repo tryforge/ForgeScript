@@ -23,7 +23,7 @@ export default new NativeFunction({
         },
         {
             name: "code",
-            description: "Code to execute if it matches this case",
+            description: "The code to execute if it matches this case",
             rest: false,
             required: true,
             type: ArgType.String,

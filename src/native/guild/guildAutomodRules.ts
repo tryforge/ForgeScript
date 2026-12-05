@@ -34,18 +34,23 @@ export default new NativeFunction({
             description: "The separator to use for each property",
             rest: false,
             type: ArgType.String,
+            default: ", "
         },
     ],
     output: [
         ArgType.Json,
         array<ArgType.Unknown>()
     ],
-    async execute(ctx, [ guild, prop, sep ]) {
+    async execute(ctx, [guild, prop, sep]) {
         const rules = await (guild ?? ctx.guild)?.autoModerationRules?.fetch().catch(ctx.noop)
 
         if (rules && prop) {
-            const data = rules.map(rule => AutomodRuleProperties[prop](rule, sep))
-            return this.successJSON(data.every(item => typeof item === "object" && item !== null) ? data : data.join(sep ?? ", "))
+            const data = rules.map((x) => AutomodRuleProperties[prop](x, sep))
+            return this.successJSON(
+                data.every((item) => typeof item === "object" && item !== null)
+                    ? data
+                    : data.join(sep ?? ", ")
+            )
         }
 
         return this.successJSON(rules)

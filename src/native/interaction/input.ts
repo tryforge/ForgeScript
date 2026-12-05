@@ -25,6 +25,7 @@ export default new NativeFunction({
             description: "The separator to use in case of array",
             rest: false,
             type: ArgType.String,
+            default: ", "
         },
     ],
     output: ArgType.String,

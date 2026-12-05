@@ -9,11 +9,9 @@ exports.default = new structures_1.NativeFunction({
     name: "$escapeCode",
     version: "1.4.0",
     description: "Code inside this function will not be executed",
+    aliases: ["$esc"],
     unwrap: false,
     brackets: true,
-    aliases: [
-        "$esc"
-    ],
     args: [
         {
             name: "code",

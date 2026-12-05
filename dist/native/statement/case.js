@@ -23,7 +23,7 @@ exports.default = new structures_1.NativeFunction({
         },
         {
             name: "code",
-            description: "Code to execute if it matches this case",
+            description: "The code to execute if it matches this case",
             rest: false,
             required: true,
             type: structures_1.ArgType.String,

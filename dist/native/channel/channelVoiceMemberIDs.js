@@ -22,7 +22,7 @@ exports.default = new structures_1.NativeFunction({
     args: [
         {
             name: "channel ID",
-            description: "The id of the channel",
+            description: "The channel to get members for",
             rest: false,
             type: structures_1.ArgType.Channel,
             required: true,
@@ -30,14 +30,15 @@ exports.default = new structures_1.NativeFunction({
         {
             name: "separator",
             rest: false,
-            description: "Separator to use for every id",
+            description: "The separator to use for every id",
             required: false,
-            type: structures_1.ArgType.String
+            type: structures_1.ArgType.String,
+            default: ", "
         }
     ],
     execute(ctx, [ch, sep]) {
         const chan = ch ?? ctx.channel;
-        return this.success(chan?.isVoiceBased() ? chan.members.map(x => x.id).join(sep ?? ", ") : null);
+        return this.success(chan?.isVoiceBased() ? chan.members.map((x) => x.id).join(sep ?? ", ") : null);
     },
 });
 //# sourceMappingURL=channelVoiceMemberIDs.js.map

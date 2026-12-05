@@ -3,7 +3,12 @@
 * Copyright © 2026 BotForge
 */
 
-import { ArgType, IExtendedCompiledFunctionConditionField, IExtendedCompiledFunctionField, NativeFunction, Return } from "../../structures"
+import {
+    ArgType,
+    IExtendedCompiledFunctionConditionField,
+    IExtendedCompiledFunctionField,
+    NativeFunction
+} from "../../structures"
 import isTrue from "../../functions/isTrue"
 
 export default new NativeFunction({
@@ -30,10 +35,10 @@ export default new NativeFunction({
         },
         {
             name: "time",
+            description: "The max time to wait for a component",
             rest: false,
             required: true,
             type: ArgType.Time,
-            description: "The max time to wait for a component"
         },
         {
             name: "filter",
@@ -44,7 +49,7 @@ export default new NativeFunction({
             type: ArgType.String
         },
     ],
-    async execute(ctx): Promise<Return> {
+    async execute(ctx) {
         if (!ctx.interaction || !("awaitModalSubmit" in ctx.interaction))
             return this.success(false)
 
@@ -59,7 +64,7 @@ export default new NativeFunction({
                 if (!this.hasField(3)) return true
                 const res = await this["resolveCondition"](
                     ctx.clone({ obj: i }),
-                    this.data.fields![3] as IExtendedCompiledFunctionConditionField
+                    this.data.fields[3] as IExtendedCompiledFunctionConditionField
                 )
                 if (res.return || res.success) {
                     return isTrue(res)
@@ -70,7 +75,7 @@ export default new NativeFunction({
         if (int) {
             const rt = await this["resolveCode"](
                 ctx.clone({ obj: int }),
-                this.data.fields![1] as IExtendedCompiledFunctionField
+                this.data.fields[1] as IExtendedCompiledFunctionField
             )
             if (!this["isValidReturnType"](rt))
                 return rt

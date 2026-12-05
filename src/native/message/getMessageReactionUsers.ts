@@ -10,9 +10,8 @@ import array from "../../functions/array"
 export default new NativeFunction({
     name: "$getMessageReactionUsers",
     version: "1.0.0",
-    description: "Gets the user ids that have reacted to a specific emoji",
+    description: "Returns the user ids that have reacted to a specific emoji",
     unwrap: true,
-    output: array<ArgType.User>(),
     brackets: true,
     args: [
         {
@@ -44,26 +43,28 @@ export default new NativeFunction({
             description: "The separator to use for every user",
             rest: false,
             type: ArgType.String,
+            default: ", "
         },
     ],
+    output: array<ArgType.User>(),
     async execute(ctx, [, , reaction, sep]) {
         const users = new Array<string>()
 
-        let afterID: undefined | string = undefined
+        let after: string | undefined = undefined
 
         if (reaction.users.cache.size <= reaction.count) {
-            for (;;) {
+            for (; ;) {
                 const bulk = await reaction.users.fetch({
                     limit: 100,
-                    after: afterID,
+                    after
                 })
 
                 if (!bulk.size) break
-                afterID = bulk.last()?.id
+                after = bulk.last()?.id
                 users.push(...bulk.map((x) => x.id))
             }
         }
 
-        return this.success(users.join(sep || ", "))
+        return this.success(users.join(sep ?? ", "))
     },
 })

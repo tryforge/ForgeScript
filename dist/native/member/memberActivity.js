@@ -20,7 +20,7 @@ exports.default = new structures_1.NativeFunction({
         "$memberActivities"
     ],
     unwrap: true,
-    output: (0, array_1.default)(),
+    brackets: false,
     args: [
         {
             name: "guild ID",
@@ -49,9 +49,10 @@ exports.default = new structures_1.NativeFunction({
             description: "The separator to use for every property",
             rest: false,
             type: structures_1.ArgType.String,
+            default: ", "
         },
     ],
-    brackets: false,
+    output: (0, array_1.default)(),
     execute(ctx, [, member, prop, sep]) {
         const activity = (member ?? ctx.member)?.presence?.activities;
         return this.success((prop ? activity?.map((x) => activity_1.ActivityProperties[prop](x, sep)) : activity)?.join(sep ?? ", "));

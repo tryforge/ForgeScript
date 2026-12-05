@@ -1,1 +1,1 @@
-{"version":3,"file":"guildWebhooks.d.ts","sourceRoot":"","sources":["../../../src/native/guild/guildWebhooks.ts"],"names":[],"mappings":"AAKA,OAAO,EAAE,OAAO,EAAE,cAAc,EAAE,MAAM,kBAAkB,CAAA;AAE1D,OAAO,EAAqB,eAAe,EAAE,MAAM,0BAA0B,CAAA;;;;;;;;;;;;;;;;;;;AAE7E,wBAqCE"}
+{"version":3,"file":"guildWebhooks.d.ts","sourceRoot":"","sources":["../../../src/native/guild/guildWebhooks.ts"],"names":[],"mappings":"AAKA,OAAO,EAAE,OAAO,EAAE,cAAc,EAAE,MAAM,kBAAkB,CAAA;AAE1D,OAAO,EAAqB,eAAe,EAAE,MAAM,0BAA0B,CAAA;;;;;;;;;;;;;;;;;;;;AAE7E,wBAsCE"}

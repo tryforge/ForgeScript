@@ -42,10 +42,10 @@ exports.default = new structures_1.NativeFunction({
         },
         {
             name: "time",
+            description: "The max time to wait for a message",
             rest: false,
             required: true,
             type: structures_1.ArgType.Time,
-            description: "The max time to wait for a message"
         }
     ],
     async execute(ctx) {

@@ -36,13 +36,13 @@ export default new NativeFunction({
         },
     ],
     async execute(ctx) {
-        const code = this.data.fields![1] as IExtendedCompiledFunctionField
+        const code = this.data.fields[1] as IExtendedCompiledFunctionField
 
         const { args, return: rt } = await this["resolveMultipleArgs"](ctx, 0, 2)
         if (!this["isValidReturnType"](rt)) return rt
-        const [ name, params ] = args
+        const [name, params] = args
 
-        ctx.setLocalFunction(name, { 
+        ctx.setLocalFunction(name, {
             code,
             args: params
         })

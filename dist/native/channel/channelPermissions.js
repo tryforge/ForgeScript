@@ -41,13 +41,14 @@ exports.default = new structures_1.NativeFunction({
             name: "separator",
             description: "The separator to use for every overwrite",
             rest: false,
-            type: structures_1.ArgType.String
+            type: structures_1.ArgType.String,
+            default: ", "
         }
     ],
     output: (0, array_1.default)(),
     execute(ctx, [ch, prop, sep]) {
         const chan = (ch ?? ctx.channel);
-        return this.successJSON(chan.permissionOverwrites.cache.map(perm => permissionOverwrites_1.PermissionOverwritesProperties[prop](perm, sep)).join(sep ?? ", "));
+        return this.successJSON(chan.permissionOverwrites.cache.map((perm) => permissionOverwrites_1.PermissionOverwritesProperties[prop](perm, sep)).join(sep ?? ", "));
     },
 });
 //# sourceMappingURL=channelPermissions.js.map

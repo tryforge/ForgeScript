@@ -22,10 +22,10 @@ export default new NativeFunction({
         },
         {
             name: "code",
+            description: "The code to execute",
             rest: false,
             required: true,
             type: ArgType.String,
-            description: "The code to execute",
         },
         {
             name: "variable",
@@ -47,16 +47,15 @@ export default new NativeFunction({
         } = await this["resolveMultipleArgs"](ctx, 0, 2, 3)
         if (!this["isValidReturnType"](rt)) return rt
 
-        const [ times, varName, asc ] = args
-        const code = this.data.fields![1] as IExtendedCompiledFunctionField
+        const [times, varName, asc] = args
+        const code = this.data.fields[1] as IExtendedCompiledFunctionField
 
         let output = ""
         let condition = asc || times === -1
 
-        for (let i = condition ? 1 : times;(asc ? i <= times : i > 0) || times === -1;condition ? i++ : i--) {
-            if (varName)
-                ctx.setEnvironmentKey(varName, i)
-            
+        for (let i = condition ? 1 : times; (asc ? i <= times : i > 0) || times === -1; condition ? i++ : i--) {
+            if (varName) ctx.setEnvironmentKey(varName, i)
+
             const exec = await this["resolveCode"](ctx, code)
             if (exec.success || exec.continue) continue
             else if (exec.break) break

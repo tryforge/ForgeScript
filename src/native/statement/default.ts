@@ -14,14 +14,14 @@ export default new NativeFunction({
     args: [
         {
             name: "left hand",
-            description: "Left hand value",
+            description: "The left hand value",
             rest: false,
             required: true,
             type: ArgType.String,
         },
         {
             name: "right hand",
-            description: "Right hand value",
+            description: "The right hand value",
             rest: false,
             required: true,
             type: ArgType.String,

@@ -5,6 +5,7 @@ declare const _default: NativeFunction<[{
     type: ArgType.String;
     required: true;
     rest: false;
+    default: string;
 }], true, false>;
 export default _default;
 //# sourceMappingURL=guildIDs.d.ts.map

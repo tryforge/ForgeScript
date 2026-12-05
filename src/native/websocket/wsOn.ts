@@ -10,10 +10,8 @@ export default new NativeFunction({
     name: "$wsOn",
     version: "1.5.0",
     description: "Attach a listener to a websocket",
+    aliases: ["$websocketOn"],
     unwrap: false,
-    aliases: [
-        "$websocketOn"
-    ],
     brackets: true,
     args: [
         {
@@ -46,16 +44,16 @@ export default new NativeFunction({
         }
     ],
     async execute(ctx) {
-        const { args, return: rt } = await this["resolveMultipleArgs"](ctx, 0, 1, 3) 
+        const { args, return: rt } = await this["resolveMultipleArgs"](ctx, 0, 1, 3)
         if (!this["isValidReturnType"](rt)) return rt
 
-        const [ id, listener, params ] = args
+        const [id, listener, params] = args
         const ws = ctx.client.websockets.get(id)
-        const code = this.data.fields![2] as IExtendedCompiledFunctionField
+        const code = this.data.fields[2] as IExtendedCompiledFunctionField
 
         if (ws) {
             ws.on(listener, async (...args) => {
-                for (let i = 0, len = args.length;i < len;i++) {
+                for (let i = 0, len = args.length; i < len; i++) {
                     const arg = args[i]
                     const param = params[i]
                     if (!param)

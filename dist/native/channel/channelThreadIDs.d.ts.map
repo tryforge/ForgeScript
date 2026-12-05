@@ -1,1 +1,1 @@
-{"version":3,"file":"channelThreadIDs.d.ts","sourceRoot":"","sources":["../../../src/native/channel/channelThreadIDs.ts"],"names":[],"mappings":"AAKA,OAAO,EAAE,WAAW,EAAiB,MAAM,YAAY,CAAA;AACvD,OAAO,EAAE,OAAO,EAAE,cAAc,EAAE,MAAM,kBAAkB,CAAA;;;;;;;eAgBnC,WAAW;;;;;;;AAblC,wBA2BE"}
+{"version":3,"file":"channelThreadIDs.d.ts","sourceRoot":"","sources":["../../../src/native/channel/channelThreadIDs.ts"],"names":[],"mappings":"AAKA,OAAO,EAAE,WAAW,EAAiB,MAAM,YAAY,CAAA;AACvD,OAAO,EAAE,OAAO,EAAE,cAAc,EAAE,MAAM,kBAAkB,CAAA;;;;;;;eAgBnC,WAAW;;;;;;;;AAblC,wBAgCE"}

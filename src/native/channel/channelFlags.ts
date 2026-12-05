@@ -27,6 +27,7 @@ export default new NativeFunction({
             type: ArgType.String,
             required: false,
             rest: false,
+            default: ", "
         },
     ],
     output: array(ChannelFlags),

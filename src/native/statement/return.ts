@@ -21,7 +21,7 @@ export default new NativeFunction({
         },
     ],
     brackets: false,
-    execute(ctx, [ val ]) {
+    execute(ctx, [val]) {
         return this.return(val ?? "")
     },
 })

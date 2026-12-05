@@ -10,6 +10,7 @@ declare const _default: NativeFunction<[{
     description: string;
     rest: false;
     type: ArgType.String;
+    default: string;
 }], true, true>;
 export default _default;
 //# sourceMappingURL=arrayJoin.d.ts.map

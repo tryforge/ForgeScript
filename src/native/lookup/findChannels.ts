@@ -19,7 +19,7 @@ export default new NativeFunction({
     version: "1.5.0",
     description: "Finds channels of a guild using a query",
     brackets: true,
-    output: array<ArgType.Unknown>(),
+    unwrap: true,
     args: [
         {
             name: "guild ID",
@@ -40,19 +40,22 @@ export default new NativeFunction({
             description: "The limit of results",
             rest: false,
             type: ArgType.Number,
+            default: 10
         },
         {
             name: "property",
             description: "The property to return",
             rest: false,
             type: ArgType.Enum,
-            enum: ChannelProperty
+            enum: ChannelProperty,
+            default: ChannelProperty.id
         },
         {
             name: "separator",
             description: "The separator to use for every result",
             rest: false,
             type: ArgType.String,
+            default: ", "
         },
         {
             name: "method",
@@ -62,14 +65,14 @@ export default new NativeFunction({
             enum: SearchMethodType
         },
     ],
-    unwrap: true,
-    execute(ctx, [ guild, query, limit, prop, sep, method ]) {
+    output: array<ArgType.Unknown>(),
+    execute(ctx, [guild, query, limit, prop, sep, method]) {
         query = query.replace(ChannelMentionCharRegex, "")
         limit ||= 10
         prop ||= ChannelProperty.id
 
-        const search = guild.channels.cache.filter(channel => { 
-            switch(method) {
+        const search = guild.channels.cache.filter((channel) => {
+            switch (method) {
                 case SearchMethodType.startsWith:
                     return (channel.id.startsWith(query) || channel.name.startsWith(query))
                 case SearchMethodType.endsWith:
@@ -79,6 +82,6 @@ export default new NativeFunction({
             }
         }).toJSON().slice(0, limit)
 
-        return this.success(search?.map((x) => ChannelProperties[prop!](x)).join(sep ?? ", "))
+        return this.success(search?.map((x) => ChannelProperties[prop](x)).join(sep ?? ", "))
     },
 })

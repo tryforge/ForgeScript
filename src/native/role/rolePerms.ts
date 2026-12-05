@@ -4,8 +4,8 @@
 */
 
 import { PermissionFlagsBits } from "discord.js"
-import array from "../../functions/array"
 import { ArgType, NativeFunction } from "../../structures"
+import array from "../../functions/array"
 
 export default new NativeFunction({
     name: "$rolePerms",
@@ -13,7 +13,6 @@ export default new NativeFunction({
     description: "Returns the role perms",
     brackets: false,
     unwrap: true,
-    output: array(PermissionFlagsBits),
     args: [
         {
             name: "guild ID",
@@ -36,6 +35,7 @@ export default new NativeFunction({
             type: ArgType.String,
             required: false,
             rest: false,
+            default: ", "
         },
         {
             name: "return int",
@@ -44,6 +44,7 @@ export default new NativeFunction({
             rest: false,
         },
     ],
+    output: array(PermissionFlagsBits),
     execute(ctx, [, role, sep, int]) {
         const perms = (role ?? ctx.role)?.permissions
         return this.success(int ? perms?.bitfield : perms?.toArray().join(sep ?? ", "))

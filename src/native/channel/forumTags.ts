@@ -38,6 +38,7 @@ export default new NativeFunction({
             description: "The separator to use for every tag property",
             rest: false,
             type: ArgType.String,
+            default: ", "
         },
     ],
     brackets: true,
@@ -47,6 +48,6 @@ export default new NativeFunction({
 
         if (!tags) return this.success()
         if (!prop) return this.successJSON(tags)
-        return this.success(tags.map(tag => ForumTagProperties[prop](tag)).join(sep ?? ", "))
+        return this.success(tags.map((tag) => ForumTagProperties[prop](tag)).join(sep ?? ", "))
     },
 })

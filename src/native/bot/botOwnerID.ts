@@ -27,14 +27,23 @@ export default new NativeFunction({
             name: "separator",
             description: "The separator to use for every id",
             rest: false,
-            type: ArgType.String
+            type: ArgType.String,
+            default: ", "
         }
     ],
     output: array<ArgType.User>(),
     unwrap: true,
-    async execute(ctx, [ returnAll, sep ]) {
+    async execute(ctx, [returnAll, sep]) {
         if (!ctx.client.application.owner) await ctx.client.application.fetch().catch(ctx.noop)
         const owner = ctx.client.application.owner
-        return this.success(owner ? owner instanceof User ? owner.id : returnAll ? owner.members.map(x => x.id).join(sep ?? ", ") : owner.ownerId : null)
+        return this.success(
+            owner
+                ? owner instanceof User
+                    ? owner.id
+                    : returnAll
+                        ? owner.members.map((x) => x.id).join(sep ?? ", ")
+                        : owner.ownerId
+                : null
+        )
     },
 })

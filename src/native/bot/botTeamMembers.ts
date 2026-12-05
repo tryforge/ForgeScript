@@ -24,19 +24,25 @@ export default new NativeFunction({
             rest: false,
             required: true,
             type: ArgType.Enum,
-            enum: TeamMemberProperty
+            enum: TeamMemberProperty,
+            default: TeamMemberProperty.id
         },
         {
             name: "separator",
             description: "The separator to use for every property",
             rest: false,
-            type: ArgType.String
+            type: ArgType.String,
+            default: ", "
         },
     ],
     output: array<ArgType.Unknown>(),
     async execute(ctx, [prop, sep]) {
         if (!ctx.client.application.owner) await ctx.client.application.fetch().catch(ctx.noop)
         const owner = ctx.client.application.owner
-        return this.success(owner instanceof Team ? owner.members.map(x => TeamMemberProperties[prop || TeamMemberProperty.id](x)).join(sep ?? ", ") : null)
+        return this.success(
+            owner instanceof Team
+                ? owner.members.map((x) => TeamMemberProperties[prop || TeamMemberProperty.id](x)).join(sep ?? ", ")
+                : null
+        )
     },
 })

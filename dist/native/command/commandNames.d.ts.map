@@ -1,1 +1,1 @@
-{"version":3,"file":"commandNames.d.ts","sourceRoot":"","sources":["../../../src/native/command/commandNames.ts"],"names":[],"mappings":"AAMA,OAAO,EAAE,OAAO,EAAE,cAAc,EAAE,MAAM,kBAAkB,CAAA;;;;;;;;;;;;;AAG1D,wBA+BE"}
+{"version":3,"file":"commandNames.d.ts","sourceRoot":"","sources":["../../../src/native/command/commandNames.ts"],"names":[],"mappings":"AAMA,OAAO,EAAE,OAAO,EAAE,cAAc,EAAE,MAAM,kBAAkB,CAAA;;;;;;;;;;;;;;AAG1D,wBAgCE"}

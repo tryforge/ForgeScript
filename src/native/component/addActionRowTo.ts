@@ -52,8 +52,8 @@ export default new NativeFunction({
         const { args, return: rt } = await this["resolveMultipleArgs"](ctx, 0, 1, 3)
         if (!this["isValidReturnType"](rt)) return rt
 
-        const [, m, keep ] = args
-        const code = this.data.fields![2] as IExtendedCompiledFunctionField
+        const [, m, keep] = args
+        const code = this.data.fields[2] as IExtendedCompiledFunctionField
 
         const comps = keep ? m.components.map((x) => createComponentBuilder(x.toJSON())) : new Array<ActionRowBuilder>()
 

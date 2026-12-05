@@ -9,19 +9,18 @@ import { ArgType, NativeFunction } from "../../structures"
 export default new NativeFunction({
     name: "$platform",
     version: "1.0.0",
-    description: "Returns the member platforms",
-    brackets: false,
+    description: "Returns the platforms of a member",
     aliases: [
         "$memberPlatforms",
         "$platforms",
         "$memberPlatform"
     ],
+    brackets: false,
     unwrap: true,
-    output: array<ArgType.String>(),
     args: [
         {
             name: "guild ID",
-            description: "The guild id to return the member from",
+            description: "The guild to pull member from",
             rest: false,
             type: ArgType.Guild,
             required: true,
@@ -36,12 +35,14 @@ export default new NativeFunction({
         },
         {
             name: "separator",
-            description: "The separator for each platform",
+            description: "The separator to use for each platform",
             rest: false,
             type: ArgType.String,
+            default: ", "
         },
     ],
+    output: array<ArgType.String>(),
     execute(ctx, [, member, sep]) {
-        return this.success(Object.keys((member ?? ctx.member)?.presence?.clientStatus ?? {}).join(sep || ", "))
+        return this.success(Object.keys((member ?? ctx.member)?.presence?.clientStatus ?? {}).join(sep ?? ", "))
     },
 })

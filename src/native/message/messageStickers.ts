@@ -15,19 +15,16 @@ export enum StickerReturnType {
 export default new NativeFunction({
     name: "$messageStickers",
     version: "1.4.0",
-    aliases: [
-        "$stickers"
-    ],
-    output: array<ArgType.Sticker>(),
     description: "Retrieves all stickers of this message",
+    aliases: ["$stickers"],
     brackets: false,
     unwrap: true,
     args: [
         {
             name: "channel ID",
+            description: "The channel to pull message from",
             rest: false,
             required: true,
-            description: "The channel to pull message from",
             type: ArgType.Channel,
             check: (i: BaseChannel) => i.isTextBased(),
         },
@@ -41,19 +38,22 @@ export default new NativeFunction({
         },
         {
             name: "separator",
-            rest: false,
             description: "The separator to use for every sticker",
+            rest: false,
             type: ArgType.String,
+            default: ", "
         },
         {
             name: "type",
+            description: "The sticker type to return",
             rest: false,
-            description: "The type to return, default is url",
             type: ArgType.Enum,
-            enum: StickerReturnType
+            enum: StickerReturnType,
+            default: StickerReturnType.url
         }
     ],
+    output: array<ArgType.Sticker>(),
     execute(ctx, [, message, sep, type]) {
-        return this.success((message ?? ctx.message)?.stickers.map(x => x[type || StickerReturnType.url]).join(sep ?? ", "))
+        return this.success((message ?? ctx.message)?.stickers.map((x) => x[type || StickerReturnType.url]).join(sep ?? ", "))
     },
 })

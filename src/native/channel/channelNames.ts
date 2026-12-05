@@ -11,11 +11,11 @@ export default new NativeFunction({
     version: "1.0.0",
     description: "Returns the channel names of a guild",
     brackets: false,
-    output: array<ArgType.String>(),
+    unwrap: true,
     args: [
         {
             name: "guild ID",
-            description: "The guild to return the channels of",
+            description: "The guild to return channels of",
             rest: false,
             type: ArgType.Guild,
             required: true,
@@ -25,10 +25,11 @@ export default new NativeFunction({
             description: "The separator to use for each channel",
             rest: false,
             type: ArgType.String,
+            default: ", "
         },
     ],
-    unwrap: true,
+    output: array<ArgType.String>(),
     execute(ctx, [guild, sep]) {
-        return this.success((guild ?? ctx.guild)?.channels.cache.map((x) => x.name).join(sep || ", "))
+        return this.success((guild ?? ctx.guild)?.channels.cache.map((x) => x.name).join(sep ?? ", "))
     },
 })

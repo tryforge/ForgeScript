@@ -33,13 +33,14 @@ export default new NativeFunction({
             description: "The separator to use for each property",
             rest: false,
             type: ArgType.String,
+            default: ", "
         },
     ],
     output: [
         ArgType.Json,
         array<ArgType.Unknown>()
     ],
-    async execute(ctx, [ guild, prop, sep ]) {
+    async execute(ctx, [guild, prop, sep]) {
         const instances = (guild ?? ctx.guild).stageInstances.cache
         if (prop) return this.success(instances.map((x) => StageProperties[prop](x)).join(sep ?? ", "))
         return this.successJSON(instances)

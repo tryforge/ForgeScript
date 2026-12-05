@@ -4,17 +4,17 @@
 */
 
 import { ArgType, NativeFunction } from "../../structures"
-import array from "../../functions/array"
 import { RoleProperties, RoleProperty } from "../../properties/role"
 import { RoleMentionCharRegex } from "./findRole"
 import { SearchMethodType } from "./findChannels"
+import array from "../../functions/array"
 
 export default new NativeFunction({
     name: "$findRoles",
     version: "1.5.0",
     description: "Finds roles of a guild using a query",
     brackets: true,
-    output: array<ArgType.Unknown>(),
+    unwrap: true,
     args: [
         {
             name: "guild ID",
@@ -35,19 +35,22 @@ export default new NativeFunction({
             description: "The limit of results",
             rest: false,
             type: ArgType.Number,
+            default: 10
         },
         {
             name: "property",
             description: "The property to return",
             rest: false,
             type: ArgType.Enum,
-            enum: RoleProperty
+            enum: RoleProperty,
+            default: RoleProperty.id
         },
         {
             name: "separator",
             description: "The separator to use for every result",
             rest: false,
             type: ArgType.String,
+            default: ", "
         },
         {
             name: "method",
@@ -57,14 +60,14 @@ export default new NativeFunction({
             enum: SearchMethodType
         },
     ],
-    unwrap: true,
-    execute(ctx, [ guild, query, limit, prop, sep, method ]) {
+    output: array<ArgType.Unknown>(),
+    execute(ctx, [guild, query, limit, prop, sep, method]) {
         query = query.replace(RoleMentionCharRegex, "")
         limit ||= 10
         prop ||= RoleProperty.id
 
-        const search = guild.roles.cache.filter(role => { 
-            switch(method) {
+        const search = guild.roles.cache.filter((role) => {
+            switch (method) {
                 case SearchMethodType.startsWith:
                     return (role.id.startsWith(query) || role.name.startsWith(query))
                 case SearchMethodType.endsWith:

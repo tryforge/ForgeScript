@@ -37,6 +37,7 @@ exports.default = new structures_1.NativeFunction({
             description: "The separator to use for each property",
             rest: false,
             type: structures_1.ArgType.String,
+            default: ", "
         },
     ],
     output: [
@@ -46,8 +47,10 @@ exports.default = new structures_1.NativeFunction({
     async execute(ctx, [guild, prop, sep]) {
         const rules = await (guild ?? ctx.guild)?.autoModerationRules?.fetch().catch(ctx.noop);
         if (rules && prop) {
-            const data = rules.map(rule => automodRule_1.AutomodRuleProperties[prop](rule, sep));
-            return this.successJSON(data.every(item => typeof item === "object" && item !== null) ? data : data.join(sep ?? ", "));
+            const data = rules.map((x) => automodRule_1.AutomodRuleProperties[prop](x, sep));
+            return this.successJSON(data.every((item) => typeof item === "object" && item !== null)
+                ? data
+                : data.join(sep ?? ", "));
         }
         return this.successJSON(rules);
     },

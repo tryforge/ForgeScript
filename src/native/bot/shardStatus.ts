@@ -23,6 +23,7 @@ export default new NativeFunction({
             description: "The separator to use for every status",
             rest: false,
             type: ArgType.String,
+            default: ", "
         },
     ],
     output: array(Status),
