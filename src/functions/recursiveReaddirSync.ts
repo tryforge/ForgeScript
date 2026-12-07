@@ -3,13 +3,13 @@
 * Copyright © 2026 BotForge
 */
 
-import { Dirent, lstatSync, readdirSync } from "fs"
+import { lstatSync, readdirSync } from "fs"
 import { join } from "path"
 
 export default function recursiveReaddirSync(path: string): string[] {
     const arr = new Array<string>()
 
-    for (const file of readdirSync(path)) {
+    for (const file of readdirSync(path).sort()) {
         const p = join(path, file)
         const stats = lstatSync(p)
         if (stats.isDirectory()) {

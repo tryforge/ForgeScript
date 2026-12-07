@@ -34,7 +34,7 @@ export abstract class BaseCommandManager<T> extends TypedEmitter<ICommandManager
         }
 
         for (const p of this.paths) {
-            for (const file of recursiveReaddirSync(p).filter((x) => x.endsWith(".js") || x.endsWith)) {
+            for (const file of recursiveReaddirSync(p).filter((x) => x.endsWith(".js") || x.endsWith(".fs"))) {
                 const path = join(cwd(), file)
                 delete require.cache[require.resolve(path)]
             }
