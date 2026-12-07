@@ -488,8 +488,9 @@ export class CompiledFunction<
         const strValue = `${value}`
 
         if (!arg.required && !value) {
-            const keepsEmpty = arg.type === ArgType.String || arg.type === ArgType.Unknown
-            return this.unsafeSuccess(keepsEmpty ? value ?? null : null)
+            if (arg.type === ArgType.String || arg.type === ArgType.Unknown)
+                return this.unsafeSuccess(value)
+            return this.unsafeSuccess(null)
         }
 
         if (field !== undefined) {
