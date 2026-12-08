@@ -385,7 +385,9 @@ class CompiledFunction {
     async resolveArg(ctx, arg, field, value, ref) {
         const strValue = `${value}`;
         if (!arg.required && !value) {
-            return this.unsafeSuccess(value ?? null);
+            if (arg.type === NativeFunction_1.ArgType.String || arg.type === NativeFunction_1.ArgType.Unknown)
+                return this.unsafeSuccess(value);
+            return this.unsafeSuccess(null);
         }
         if (field !== undefined) {
             field.resolveArg ??= this[CompiledFunction.toResolveArgString(arg.type)].bind(this);

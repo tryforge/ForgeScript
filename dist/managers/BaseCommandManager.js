@@ -31,7 +31,7 @@ class BaseCommandManager extends tiny_typed_emitter_1.TypedEmitter {
             this.commands.set(key, unloadable);
         }
         for (const p of this.paths) {
-            for (const file of (0, recursiveReaddirSync_1.default)(p).filter((x) => x.endsWith(".js") || x.endsWith)) {
+            for (const file of (0, recursiveReaddirSync_1.default)(p).filter((x) => x.endsWith(".js") || x.endsWith(".fs"))) {
                 const path = (0, path_1.join)((0, process_1.cwd)(), file);
                 delete require.cache[require.resolve(path)];
             }
