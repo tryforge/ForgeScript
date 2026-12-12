@@ -12,7 +12,6 @@ export default new NativeFunction({
     aliases: ["$truncate"],
     brackets: true,
     unwrap: true,
-    output: ArgType.Number,
     args: [
         {
             name: "number",
@@ -22,6 +21,7 @@ export default new NativeFunction({
             required: true,
         },
     ],
+    output: ArgType.Number,
     execute(ctx, [n]) {
         return this.success(Math.trunc(n))
     },

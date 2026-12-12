@@ -10,9 +10,8 @@ const MathRegex = /[^0-9%\-+./*\t\n\s()<>]/
 export default new NativeFunction({
     name: "$math",
     version: "1.0.0",
-    description: "Runs math expression, returns nothing if incorrect expression",
+    description: "Runs a math expression, returns nothing if incorrect expression",
     brackets: true,
-    output: ArgType.Number,
     unwrap: true,
     args: [
         {
@@ -23,6 +22,7 @@ export default new NativeFunction({
             required: true,
         },
     ],
+    output: ArgType.Number,
     execute(ctx, [expr]) {
         try {
             if (MathRegex.test(expr)) return this.success()

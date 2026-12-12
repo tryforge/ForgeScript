@@ -3,25 +3,36 @@
 * Copyright © 2026 BotForge
 */
 
-import {
-    PermissionFlagsBits,
-    TextChannel,
-    parseEmoji,
-    AttachmentBuilder,
-    PermissionsString,
-    StageChannel,
-    StageInstance,
-    ThreadOnlyChannel,
-} from "discord.js"
 import { existsSync } from "fs"
 import { inspect } from "util"
+import {
+    AttachmentBuilder,
+    PermissionFlagsBits,
+    parseEmoji,
+    StageChannel,
+    StageInstance,
+    type Guild,
+    type PermissionsString,
+    type TextChannel,
+    type ThreadOnlyChannel,
+} from "discord.js"
+import {
+    ArgType,
+    type IArg,
+    type NativeFunction,
+    type OverwritePermission,
+    type UnwrapArgs,
+} from "./NativeFunction"
+import type {
+    ICompiledFunction,
+    ICompiledFunctionConditionField,
+    ICompiledFunctionField,
+} from "../../core"
+import type { Context } from "./Context"
 import { TimeParser } from "../../constants"
-import { ICompiledFunctionConditionField, ICompiledFunctionField, ICompiledFunction } from "../../core"
 import { FunctionManager } from "../../managers"
-import { ErrorType, GetErrorArgs, ForgeError } from "../forge/ForgeError"
-import { Context } from "./Context"
-import { IArg, UnwrapArgs, NativeFunction, ArgType, OverwritePermission } from "./NativeFunction"
-import { Return, ReturnType, ReturnValue } from "./Return"
+import { ErrorType, ForgeError, type GetErrorArgs } from "../forge/ForgeError"
+import { Return, ReturnType, type ReturnValue } from "./Return"
 import { resolveColor } from "../../functions/hex"
 import parseJSON from "../../functions/parseJSON"
 
@@ -373,17 +384,13 @@ export class CompiledFunction<
         if (CompiledFunction.URLRegex.test(str)) {
             const name = splits[splits.length - 1] ?? splits[splits.length - 2]
             const buffer = await fetch(str).then((x) => x.arrayBuffer())
-            return new AttachmentBuilder(Buffer.from(buffer), {
-                name,
-            })
+            return new AttachmentBuilder(Buffer.from(buffer), { name })
         }
 
         const exists = existsSync(str)
-        const name = exists ? splits[splits.length - 1] ?? splits[splits.length - 2] : null
+        const name = exists ? splits[splits.length - 1] ?? splits[splits.length - 2] : undefined
 
-        return new AttachmentBuilder(exists ? str : Buffer.from(str, "utf-8"), {
-            name: name ?? undefined,
-        })
+        return new AttachmentBuilder(exists ? str : Buffer.from(str, "utf-8"), { name })
     }
 
     private resolveMember(ctx: Context, arg: IArg, str: string, ref: Array<unknown>) {
@@ -435,6 +442,8 @@ export class CompiledFunction<
     }
 
     private resolveInvite(ctx: Context, arg: IArg, str: string, ref: Array<unknown>) {
+        const guild = this.resolvePointer<Guild>(arg, ref)
+        if (guild) return guild.invites.fetch(str).catch(ctx.noop)
         return ctx.client.fetchInvite(str).catch(ctx.noop)
     }
 

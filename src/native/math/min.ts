@@ -10,17 +10,17 @@ export default new NativeFunction({
     version: "1.0.7",
     description: "Returns the smallest number of the ones given",
     brackets: true,
-    output: ArgType.Number,
     unwrap: true,
     args: [
         {
             name: "numbers",
-            description: "Numbers among which to find the smallest",
+            description: "The numbers among which to find the smallest",
             rest: true,
             type: ArgType.Number,
             required: true,
         },
     ],
+    output: ArgType.Number,
     execute(ctx, [numbers]) {
         return this.success(Math.min(...numbers))
     },

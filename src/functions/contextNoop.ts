@@ -3,12 +3,9 @@
 * Copyright © 2026 BotForge
 */
 
-import { Context, Logger } from "../structures"
+import { type Context, Logger } from "../structures"
 
-export default function(this: Context, ...args: any[]) {
-    if (this.hasDisabledConsoleErrors()) {
-        return
-    } 
-
+export default function (this: Context, ...args: any[]) {
+    if (this.hasDisabledConsoleErrors()) return
     Logger.error(...args)
 }

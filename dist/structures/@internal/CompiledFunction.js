@@ -8,13 +8,13 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
 };
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.CompiledFunction = void 0;
-const discord_js_1 = require("discord.js");
 const fs_1 = require("fs");
 const util_1 = require("util");
+const discord_js_1 = require("discord.js");
+const NativeFunction_1 = require("./NativeFunction");
 const constants_1 = require("../../constants");
 const managers_1 = require("../../managers");
 const ForgeError_1 = require("../forge/ForgeError");
-const NativeFunction_1 = require("./NativeFunction");
 const Return_1 = require("./Return");
 const hex_1 = require("../../functions/hex");
 const parseJSON_1 = __importDefault(require("../../functions/parseJSON"));
@@ -293,15 +293,11 @@ class CompiledFunction {
         if (CompiledFunction.URLRegex.test(str)) {
             const name = splits[splits.length - 1] ?? splits[splits.length - 2];
             const buffer = await fetch(str).then((x) => x.arrayBuffer());
-            return new discord_js_1.AttachmentBuilder(Buffer.from(buffer), {
-                name,
-            });
+            return new discord_js_1.AttachmentBuilder(Buffer.from(buffer), { name });
         }
         const exists = (0, fs_1.existsSync)(str);
-        const name = exists ? splits[splits.length - 1] ?? splits[splits.length - 2] : null;
-        return new discord_js_1.AttachmentBuilder(exists ? str : Buffer.from(str, "utf-8"), {
-            name: name ?? undefined,
-        });
+        const name = exists ? splits[splits.length - 1] ?? splits[splits.length - 2] : undefined;
+        return new discord_js_1.AttachmentBuilder(exists ? str : Buffer.from(str, "utf-8"), { name });
     }
     resolveMember(ctx, arg, str, ref) {
         if (!CompiledFunction.IdRegex.test(str))
@@ -350,6 +346,9 @@ class CompiledFunction {
         return str;
     }
     resolveInvite(ctx, arg, str, ref) {
+        const guild = this.resolvePointer(arg, ref);
+        if (guild)
+            return guild.invites.fetch(str).catch(ctx.noop);
         return ctx.client.fetchInvite(str).catch(ctx.noop);
     }
     resolveWebhook(ctx, arg, str, ref) {

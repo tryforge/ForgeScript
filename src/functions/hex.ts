@@ -21,6 +21,6 @@ export function resolveColor(value: string | number) {
         return Math.floor(Math.random() * 0xFFFFFF)
     else if (value in Colors)
         return Colors[value as keyof typeof Colors]
-    else 
+    else
         return hex2int(value)
 }

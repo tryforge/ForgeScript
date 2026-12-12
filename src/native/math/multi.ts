@@ -8,19 +8,19 @@ import { ArgType, NativeFunction } from "../../structures"
 export default new NativeFunction({
     name: "$multi",
     version: "1.0.0",
-    description: "Multiplies multiple numbers",
+    description: "Returns the multiplication of multiple numbers",
     brackets: true,
     unwrap: true,
-    output: ArgType.Number,
     args: [
         {
             name: "numbers",
-            description: "Numbers to multiply",
+            description: "The numbers to multiply",
             rest: true,
             type: ArgType.Number,
             required: true,
         },
     ],
+    output: ArgType.Number,
     execute(ctx, [numbers]) {
         return this.success(numbers.reduce((x, y) => x * y))
     },

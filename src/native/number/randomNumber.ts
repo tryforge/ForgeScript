@@ -10,7 +10,6 @@ export default new NativeFunction({
     version: "1.0.0",
     description: "Returns a random number (no cache)",
     unwrap: true,
-    output: ArgType.Number,
     brackets: true,
     args: [
         {
@@ -33,6 +32,7 @@ export default new NativeFunction({
             type: ArgType.Boolean,
         },
     ],
+    output: ArgType.Number,
     execute(ctx, [min, max, decimals]) {
         const rnd = max ? Math.random() * (max - min) + min : Math.random() * min
         return this.success(!decimals ? Math.floor(rnd) : rnd)

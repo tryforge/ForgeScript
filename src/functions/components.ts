@@ -25,7 +25,7 @@ import {
     TextInputBuilder,
     UserSelectMenuBuilder
 } from "discord.js"
-import { Context } from "../structures"
+import type { Context } from "../structures"
 
 const MessageComponentBuilders = {
     [ComponentType.Button as ComponentType]: ButtonBuilder,

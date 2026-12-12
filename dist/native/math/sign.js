@@ -11,7 +11,6 @@ exports.default = new structures_1.NativeFunction({
     description: "Returns the sign of the x, indicating whether x is positive, negative or zero",
     brackets: true,
     unwrap: true,
-    output: structures_1.ArgType.Number,
     args: [
         {
             name: "number",
@@ -21,6 +20,7 @@ exports.default = new structures_1.NativeFunction({
             required: true
         },
     ],
+    output: structures_1.ArgType.Number,
     execute(ctx, [n]) {
         return this.success(Math.sign(n));
     },

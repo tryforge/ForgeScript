@@ -11,16 +11,16 @@ export default new NativeFunction({
     description: "Returns the largest number of the ones given",
     brackets: true,
     unwrap: true,
-    output: ArgType.Number,
     args: [
         {
             name: "numbers",
-            description: "Numbers among which to find the largest",
+            description: "The numbers among which to find the largest",
             rest: true,
             type: ArgType.Number,
             required: true,
         },
     ],
+    output: ArgType.Number,
     execute(ctx, [numbers]) {
         return this.success(Math.max(...numbers))
     },

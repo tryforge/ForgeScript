@@ -11,7 +11,6 @@ export default new NativeFunction({
     description: "Returns the greatest integer less than or equal to its numeric argument",
     brackets: true,
     unwrap: true,
-    output: ArgType.Number,
     args: [
         {
             name: "number",
@@ -21,6 +20,7 @@ export default new NativeFunction({
             required: true,
         },
     ],
+    output: ArgType.Number,
     execute(ctx, [n]) {
         return this.success(Math.floor(n))
     },

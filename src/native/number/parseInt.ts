@@ -8,10 +8,9 @@ import { ArgType, NativeFunction } from "../../structures"
 export default new NativeFunction({
     name: "$parseInt",
     version: "1.2.0",
-    description: "Implements native parseInt's function into ForgeScript",
+    description: "Converts a string to an integer",
     unwrap: true,
     brackets: true,
-    output: ArgType.Number,
     args: [
         {
             name: "value",
@@ -22,13 +21,14 @@ export default new NativeFunction({
         },
         {
             name: "radix",
+            description: "The radix to use for the parser",
             rest: false,
             required: false,
-            description: "Radix to use for the parser",
             type: ArgType.Number
         }
     ],
-    execute(ctx, [ val, radix ]) {
+    output: ArgType.Number,
+    execute(ctx, [val, radix]) {
         return this.success(parseInt(val, radix ?? undefined))
     },
 })

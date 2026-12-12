@@ -3,8 +3,8 @@
 * Copyright © 2026 BotForge
 */
 
-import { Return } from "../structures"
+import type { Return } from "../structures"
 
-export default function(t: Return) {
-    return t.value === "true" || t.value === true
+export default function (rt: Return) {
+    return rt.value === "true" || rt.value === true
 }

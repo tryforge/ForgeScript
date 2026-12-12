@@ -35,7 +35,7 @@ exports.default = new structures_1.NativeFunction({
     output: (0, array_1.default)(),
     execute(ctx, [guild, sep]) {
         guild ??= ctx.guild;
-        return this.success(guild?.emojis.cache.map(x => x.id).join(sep ?? ", "));
+        return this.success(guild?.emojis.cache.map((x) => x.id).join(sep ?? ", "));
     },
 });
 //# sourceMappingURL=guildEmojiIDs.js.map

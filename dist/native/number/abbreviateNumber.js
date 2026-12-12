@@ -12,8 +12,8 @@ const Formatter = Intl.NumberFormat("en-US", {
 exports.default = new structures_1.NativeFunction({
     name: "$abbreviateNumber",
     version: "1.0.0",
-    output: structures_1.ArgType.String,
     description: "Abbreviates given number",
+    brackets: true,
     unwrap: true,
     args: [
         {
@@ -24,7 +24,7 @@ exports.default = new structures_1.NativeFunction({
             type: structures_1.ArgType.Number,
         },
     ],
-    brackets: true,
+    output: structures_1.ArgType.String,
     execute(ctx, [n]) {
         return this.success(Formatter.format(n));
     },

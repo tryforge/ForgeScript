@@ -9,10 +9,9 @@ import { ArgType, NativeFunction } from "../../structures"
 export default new NativeFunction({
     name: "$intToHex",
     version: "1.2.0",
+    description: "Turns integer into a hex",
     brackets: true,
-    description: "Turns integer to hex",
     unwrap: true,
-    output: ArgType.Color,
     args: [
         {
             name: "int",
@@ -22,7 +21,8 @@ export default new NativeFunction({
             type: ArgType.Number
         }
     ],
-    execute(ctx, [ hex ]) {
+    output: ArgType.Color,
+    execute(ctx, [hex]) {
         return this.success(int2hex(hex))
     },
 })
