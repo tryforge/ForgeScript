@@ -3,7 +3,7 @@
 * Copyright © 2026 BotForge
 */
 
-import { ArgType, NativeFunction, Return } from "../../structures"
+import { ArgType, NativeFunction } from "../../structures"
 
 export default new NativeFunction({
     name: "$logn",
@@ -11,16 +11,16 @@ export default new NativeFunction({
     description: "Returns the natural logarithm (base e) of a number",
     brackets: true,
     unwrap: true,
-    output: ArgType.Number,
     args: [
         {
             name: "number",
-            description: "Number to get its logarithm",
+            description: "The number to get its logarithm",
             rest: false,
             type: ArgType.Number,
             required: true,
         },
     ],
+    output: ArgType.Number,
     execute(ctx, [n]) {
         return this.success(Math.log(n))
     },

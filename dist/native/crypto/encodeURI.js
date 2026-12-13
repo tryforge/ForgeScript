@@ -8,7 +8,7 @@ const structures_1 = require("../../structures");
 exports.default = new structures_1.NativeFunction({
     name: "$encodeURI",
     version: "1.0.0",
-    description: "Encodes text for a url",
+    description: "Encodes a full url",
     brackets: true,
     unwrap: true,
     output: structures_1.ArgType.String,

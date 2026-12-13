@@ -1,1 +1,1 @@
-{"version":3,"file":"inlineCode.d.ts","sourceRoot":"","sources":["../../../src/native/formatting/inlineCode.ts"],"names":[],"mappings":"AAMA,OAAO,EAAE,OAAO,EAAE,cAAc,EAAE,MAAM,kBAAkB,CAAA;AAE1D,eAAO,MAAM,mBAAmB,QAAW,CAAA;;;;;;;;AAE3C,wBAwBE"}
+{"version":3,"file":"inlineCode.d.ts","sourceRoot":"","sources":["../../../src/native/formatting/inlineCode.ts"],"names":[],"mappings":"AAKA,OAAO,EAAE,OAAO,EAAE,cAAc,EAAE,MAAM,kBAAkB,CAAA;AAE1D,eAAO,MAAM,mBAAmB,QAAW,CAAA;;;;;;;;AAE3C,wBAwBE"}

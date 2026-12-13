@@ -3,8 +3,8 @@
 * Copyright © 2026 BotForge
 */
 
-import { ArgType } from "../structures"
+import type { ArgType } from "../structures"
 
-export default function<T extends ArgType>(value?: any) {
+export default function <T extends ArgType>(value?: any) {
     return value ?? null
 }

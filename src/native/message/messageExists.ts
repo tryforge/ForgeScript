@@ -4,7 +4,7 @@
 */
 
 import { BaseChannel, TextChannel } from "discord.js"
-import { ArgType, CompiledFunction, NativeFunction, Return } from "../../structures"
+import { ArgType, CompiledFunction, NativeFunction } from "../../structures"
 
 export default new NativeFunction({
     name: "$messageExists",

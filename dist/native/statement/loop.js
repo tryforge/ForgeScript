@@ -22,10 +22,10 @@ exports.default = new structures_1.NativeFunction({
         },
         {
             name: "code",
+            description: "The code to execute",
             rest: false,
             required: true,
             type: structures_1.ArgType.String,
-            description: "The code to execute",
         },
         {
             name: "variable",

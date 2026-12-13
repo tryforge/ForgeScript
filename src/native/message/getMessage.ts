@@ -42,11 +42,15 @@ export default new NativeFunction({
             description: "The separator to use in case of array",
             rest: false,
             type: ArgType.String,
+            default: ", "
         },
     ],
-    output: ArgType.Unknown,
+    output: [
+        ArgType.Json,
+        ArgType.Unknown
+    ],
     execute(ctx, [, m, prop, sep]) {
         if (!prop) return this.successJSON(m)
-        return this.success(MessageProperties[prop](m, sep || ", "))
+        return this.success(MessageProperties[prop](m, sep ?? ", "))
     },
 })

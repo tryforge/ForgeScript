@@ -3,7 +3,7 @@
 * Copyright © 2026 BotForge
 */
 
-import { Invite, InviteTargetType, InviteType } from "discord.js"
+import { Invite, InviteTargetType, InviteTargetUsersJobStatus, InviteType, TargetUsersJobStatusForInvite } from "discord.js"
 import defineProperties from "../functions/defineProperties"
 
 export enum InviteProperty {
@@ -46,4 +46,22 @@ export const InviteProperties = defineProperties<typeof InviteProperty, Invite>(
     targetType: (i) => InviteTargetType[i?.targetType!],
     targetUser: (i) => i?.targetUser?.id,
     roles: (i, sep) => i?.roles?.map((x) => x.id).join(sep || ", "),
+})
+
+export enum InviteTargetUsersJobStatusProperty {
+    completedTimestamp = "completedTimestamp",
+    createdTimestamp = "createdTimestamp",
+    errorMessage = "errorMessage",
+    processedUsers = "processedUsers",
+    status = "status",
+    totalUsers = "totalUsers"
+}
+
+export const InviteTargetUsersJobStatusProperties = defineProperties<typeof InviteTargetUsersJobStatusProperty, TargetUsersJobStatusForInvite>({
+    completedTimestamp: (i) => i?.completedAt?.getTime(),
+    createdTimestamp: (i) => i?.createdAt?.getTime(),
+    errorMessage: (i) => i?.errorMessage,
+    processedUsers: (i) => i?.processedUsers,
+    status: (i) => i?.status ? InviteTargetUsersJobStatus[i?.status] : null,
+    totalUsers: (i) => i?.totalUsers
 })

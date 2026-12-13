@@ -15,11 +15,11 @@ exports.default = new structures_1.NativeFunction({
     args: [
         {
             name: "conditions",
+            description: "The conditions that must match one",
             rest: true,
             required: true,
             type: structures_1.ArgType.String,
             condition: true,
-            description: "The conditions that must match one",
         },
     ],
     async execute(ctx) {

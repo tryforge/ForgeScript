@@ -4,8 +4,7 @@
 */
 
 import { BaseChannel } from "discord.js"
-import { ArgType, NativeFunction, Return } from "../../structures"
-import array from "../../functions/array"
+import { ArgType, NativeFunction } from "../../structures"
 
 export default new NativeFunction({
     name: "$messageStickerCount",

@@ -8,19 +8,19 @@ const structures_1 = require("../../structures");
 exports.default = new structures_1.NativeFunction({
     name: "$sub",
     version: "1.0.0",
-    description: "Subtracts multiple numbers",
+    description: "Returns the subtraction of multiple numbers",
     brackets: true,
     unwrap: true,
-    output: structures_1.ArgType.Number,
     args: [
         {
             name: "numbers",
-            description: "Numbers to sub",
+            description: "The numbers to subtract",
             rest: true,
             type: structures_1.ArgType.Number,
             required: true,
         },
     ],
+    output: structures_1.ArgType.Number,
     execute(ctx, [numbers]) {
         return this.success(numbers.reduce((x, y) => x - y));
     },

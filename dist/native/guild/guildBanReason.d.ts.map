@@ -1,1 +1,1 @@
-{"version":3,"file":"guildBanReason.d.ts","sourceRoot":"","sources":["../../../src/native/guild/guildBanReason.ts"],"names":[],"mappings":"AAMA,OAAO,EAAE,OAAO,EAAE,cAAc,EAAE,MAAM,kBAAkB,CAAA;;;;;;;;;;;;;;AAE1D,wBAqCE"}
+{"version":3,"file":"guildBanReason.d.ts","sourceRoot":"","sources":["../../../src/native/guild/guildBanReason.ts"],"names":[],"mappings":"AAKA,OAAO,EAAE,OAAO,EAAE,cAAc,EAAE,MAAM,kBAAkB,CAAA;;;;;;;;;;;;;;AAE1D,wBAqCE"}

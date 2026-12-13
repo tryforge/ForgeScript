@@ -14,11 +14,11 @@ exports.default = new structures_1.NativeFunction({
     version: "1.0.0",
     description: "Returns the channel names of a guild",
     brackets: false,
-    output: (0, array_1.default)(),
+    unwrap: true,
     args: [
         {
             name: "guild ID",
-            description: "The guild to return the channels of",
+            description: "The guild to return channels of",
             rest: false,
             type: structures_1.ArgType.Guild,
             required: true,
@@ -28,11 +28,12 @@ exports.default = new structures_1.NativeFunction({
             description: "The separator to use for each channel",
             rest: false,
             type: structures_1.ArgType.String,
+            default: ", "
         },
     ],
-    unwrap: true,
+    output: (0, array_1.default)(),
     execute(ctx, [guild, sep]) {
-        return this.success((guild ?? ctx.guild)?.channels.cache.map((x) => x.name).join(sep || ", "));
+        return this.success((guild ?? ctx.guild)?.channels.cache.map((x) => x.name).join(sep ?? ", "));
     },
 });
 //# sourceMappingURL=channelNames.js.map

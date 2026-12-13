@@ -3,14 +3,14 @@
 * Copyright © 2026 BotForge
 */
 
-import { ArgType, NativeFunction, Return } from "../../structures"
+import { ArgType, NativeFunction } from "../../structures"
 
 export default new NativeFunction({
     name: "$isNumber",
     version: "1.0.0",
     description: "Returns whether the number is valid",
+    brackets: true,
     unwrap: true,
-    output: ArgType.Boolean,
     args: [
         {
             name: "number",
@@ -20,7 +20,7 @@ export default new NativeFunction({
             type: ArgType.String,
         },
     ],
-    brackets: true,
+    output: ArgType.Boolean,
     execute(ctx, [n]) {
         return this.success(!!n && !isNaN(Number(n)))
     },

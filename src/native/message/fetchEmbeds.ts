@@ -3,9 +3,8 @@
 * Copyright © 2026 BotForge
 */
 
-import { BaseChannel, EmbedBuilder } from "discord.js"
+import { EmbedBuilder } from "discord.js"
 import { ArgType, NativeFunction } from "../../structures"
-import array from "../../functions/array"
 
 export default new NativeFunction({
     name: "$fetchEmbeds",

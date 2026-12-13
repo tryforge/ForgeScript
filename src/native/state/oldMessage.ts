@@ -4,7 +4,7 @@
 */
 
 import { MessageProperties, MessageProperty } from "../../properties/message"
-import { ArgType, NativeFunction, Return } from "../../structures"
+import { ArgType, NativeFunction } from "../../structures"
 
 export default new NativeFunction({
     name: "$oldMessage",

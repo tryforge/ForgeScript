@@ -12,32 +12,33 @@ const structures_1 = require("../../structures");
 exports.default = new structures_1.NativeFunction({
     name: "$guildMemberIDs",
     version: "1.4.0",
+    description: "Returns all cached member ids of a guild",
     aliases: [
         "$memberIDs",
         "$serverMemberIDs"
     ],
-    output: (0, array_1.default)(),
-    description: "Returns all cached member ids of a guild",
     brackets: false,
     unwrap: true,
     args: [
         {
             name: "guild ID",
+            description: "The guild to pull members from",
             rest: false,
             required: true,
             type: structures_1.ArgType.Guild,
-            description: "The guild to pull members from"
         },
         {
             name: "separator",
             description: "The separator to use for each member",
             rest: false,
-            type: structures_1.ArgType.String
+            type: structures_1.ArgType.String,
+            default: ", "
         }
     ],
+    output: (0, array_1.default)(),
     execute(ctx, [g, sep]) {
         g ??= ctx.guild;
-        return this.success(g?.members.cache.map(x => x.id).join(sep ?? ", "));
+        return this.success(g?.members.cache.map((x) => x.id).join(sep ?? ", "));
     },
 });
 //# sourceMappingURL=guildMemberIDs.js.map

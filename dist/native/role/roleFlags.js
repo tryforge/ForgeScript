@@ -13,10 +13,9 @@ const array_1 = __importDefault(require("../../functions/array"));
 exports.default = new structures_1.NativeFunction({
     name: "$roleFlags",
     version: "1.3.0",
-    description: "Returns the role flags",
+    description: "Returns the flags of a role",
     brackets: false,
     unwrap: true,
-    output: (0, array_1.default)(discord_js_1.RoleFlags),
     args: [
         {
             name: "guild ID",
@@ -39,10 +38,12 @@ exports.default = new structures_1.NativeFunction({
             type: structures_1.ArgType.String,
             required: false,
             rest: false,
+            default: ", "
         },
     ],
+    output: (0, array_1.default)(discord_js_1.RoleFlags),
     execute(ctx, [, role, sep]) {
-        return this.success((role ?? ctx.role)?.flags.toArray().join(sep || ", "));
+        return this.success((role ?? ctx.role)?.flags.toArray().join(sep ?? ", "));
     },
 });
 //# sourceMappingURL=roleFlags.js.map

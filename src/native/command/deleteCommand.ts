@@ -3,8 +3,7 @@
 * Copyright © 2026 BotForge
 */
 
-import noop from "../../functions/noop"
-import { NativeFunction, Return } from "../../structures"
+import { NativeFunction } from "../../structures"
 
 export default new NativeFunction({
     name: "$deleteCommand",

@@ -1,8 +1,8 @@
-import { ICompiledFunctionConditionField, ICompiledFunctionField, ICompiledFunction } from "../../core";
-import { ErrorType, GetErrorArgs } from "../forge/ForgeError";
-import { Context } from "./Context";
-import { IArg, UnwrapArgs, NativeFunction, ArgType } from "./NativeFunction";
-import { Return, ReturnType, ReturnValue } from "./Return";
+import { ArgType, type IArg, type NativeFunction, type UnwrapArgs } from "./NativeFunction";
+import type { ICompiledFunction, ICompiledFunctionConditionField, ICompiledFunctionField } from "../../core";
+import type { Context } from "./Context";
+import { ErrorType, type GetErrorArgs } from "../forge/ForgeError";
+import { Return, ReturnType, type ReturnValue } from "./Return";
 export type ExtendedField = IExtendedCompiledFunctionField | IExtendedCompiledFunctionConditionField;
 export type ResolveFields<B extends boolean | undefined> = B extends true ? ExtendedField[] : B extends false ? ExtendedField[] | null : null;
 export interface IExtendedCompiledFunction<B extends boolean | undefined = boolean | undefined> extends Omit<ICompiledFunction, "fields"> {

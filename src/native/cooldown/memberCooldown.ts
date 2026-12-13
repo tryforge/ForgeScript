@@ -43,7 +43,7 @@ export default new NativeFunction({
     ],
     experimental: true,
     async execute(ctx) {
-        const code = this.data.fields![3] as IExtendedCompiledFunctionField
+        const code = this.data.fields[3] as IExtendedCompiledFunctionField
 
         const { args, return: rt } = await this["resolveMultipleArgs"](ctx, 0, 1, 2)
         if (!this["isValidReturnType"](rt)) return rt

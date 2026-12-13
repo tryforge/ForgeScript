@@ -19,7 +19,7 @@ exports.default = new structures_1.NativeFunction({
     args: [
         {
             name: "channel ID",
-            description: "The thread to check if its archived",
+            description: "The thread to check if it's archived",
             rest: false,
             required: true,
             type: structures_1.ArgType.Channel,

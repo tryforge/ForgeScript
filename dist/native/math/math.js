@@ -9,9 +9,8 @@ const MathRegex = /[^0-9%\-+./*\t\n\s()<>]/;
 exports.default = new structures_1.NativeFunction({
     name: "$math",
     version: "1.0.0",
-    description: "Runs math expression, returns nothing if incorrect expression",
+    description: "Runs a math expression, returns nothing if incorrect expression",
     brackets: true,
-    output: structures_1.ArgType.Number,
     unwrap: true,
     args: [
         {
@@ -22,6 +21,7 @@ exports.default = new structures_1.NativeFunction({
             required: true,
         },
     ],
+    output: structures_1.ArgType.Number,
     execute(ctx, [expr]) {
         try {
             if (MathRegex.test(expr))

@@ -14,7 +14,7 @@ exports.default = new structures_1.NativeFunction({
     unwrap: true,
     args: [
         {
-            name: "code",
+            name: "invite",
             description: "The invite code",
             rest: false,
             required: true,
@@ -31,7 +31,8 @@ exports.default = new structures_1.NativeFunction({
             name: "separator",
             description: "The separator to use for each property",
             rest: false,
-            type: structures_1.ArgType.String
+            type: structures_1.ArgType.String,
+            default: ", "
         }
     ],
     output: [

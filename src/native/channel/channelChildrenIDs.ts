@@ -4,7 +4,7 @@
 */
 
 import { BaseChannel, CategoryChannel, ChannelType } from "discord.js"
-import { ArgType, NativeFunction, Return } from "../../structures"
+import { ArgType, NativeFunction } from "../../structures"
 import array from "../../functions/array"
 
 export default new NativeFunction({
@@ -12,7 +12,6 @@ export default new NativeFunction({
     version: "1.0.3",
     description: "Returns the children ids this category has",
     brackets: false,
-    output: array<ArgType.Channel>(),
     unwrap: true,
     args: [
         {
@@ -28,11 +27,13 @@ export default new NativeFunction({
             description: "The separator to use for every channel",
             rest: false,
             type: ArgType.String,
+            default: ", "
         },
     ],
+    output: array<ArgType.Channel>(),
     execute(ctx, [channel, sep]) {
         return this.success(
-            ((channel ?? ctx.channel) as CategoryChannel)?.children?.cache.map((x) => x.id).join(sep || ", ")
+            ((channel ?? ctx.channel) as CategoryChannel)?.children?.cache.map((x) => x.id).join(sep ?? ", ")
         )
     },
 })

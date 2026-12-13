@@ -3,7 +3,7 @@
 * Copyright © 2026 BotForge
 */
 
-import { ArgType, NativeFunction, Return } from "../../structures"
+import { ArgType, NativeFunction } from "../../structures"
 
 const Formatter = Intl.NumberFormat("en-US", {
     notation: "compact",
@@ -13,8 +13,8 @@ const Formatter = Intl.NumberFormat("en-US", {
 export default new NativeFunction({
     name: "$abbreviateNumber",
     version: "1.0.0",
-    output: ArgType.String,
     description: "Abbreviates given number",
+    brackets: true,
     unwrap: true,
     args: [
         {
@@ -25,7 +25,7 @@ export default new NativeFunction({
             type: ArgType.Number,
         },
     ],
-    brackets: true,
+    output: ArgType.String,
     execute(ctx, [n]) {
         return this.success(Formatter.format(n))
     },

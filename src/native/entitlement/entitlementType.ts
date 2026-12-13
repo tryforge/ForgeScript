@@ -4,7 +4,7 @@
 */
 
 import { EntitlementType } from "discord.js"
-import { ArgType, NativeFunction } from "../../structures"
+import { NativeFunction } from "../../structures"
 
 export default new NativeFunction({
     name: "$entitlementType",

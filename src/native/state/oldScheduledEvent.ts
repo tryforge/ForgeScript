@@ -4,7 +4,7 @@
 */
 
 import { ScheduledEventProperties, ScheduledEventProperty } from "../../properties/scheduledEvent"
-import { ArgType, NativeFunction, Return } from "../../structures"
+import { ArgType, NativeFunction } from "../../structures"
 
 export default new NativeFunction({
     name: "$oldScheduledEvent",

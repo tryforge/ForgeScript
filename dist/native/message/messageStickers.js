@@ -18,19 +18,16 @@ var StickerReturnType;
 exports.default = new structures_1.NativeFunction({
     name: "$messageStickers",
     version: "1.4.0",
-    aliases: [
-        "$stickers"
-    ],
-    output: (0, array_1.default)(),
     description: "Retrieves all stickers of this message",
+    aliases: ["$stickers"],
     brackets: false,
     unwrap: true,
     args: [
         {
             name: "channel ID",
+            description: "The channel to pull message from",
             rest: false,
             required: true,
-            description: "The channel to pull message from",
             type: structures_1.ArgType.Channel,
             check: (i) => i.isTextBased(),
         },
@@ -44,20 +41,23 @@ exports.default = new structures_1.NativeFunction({
         },
         {
             name: "separator",
-            rest: false,
             description: "The separator to use for every sticker",
+            rest: false,
             type: structures_1.ArgType.String,
+            default: ", "
         },
         {
             name: "type",
+            description: "The sticker type to return",
             rest: false,
-            description: "The type to return, default is url",
             type: structures_1.ArgType.Enum,
-            enum: StickerReturnType
+            enum: StickerReturnType,
+            default: StickerReturnType.url
         }
     ],
+    output: (0, array_1.default)(),
     execute(ctx, [, message, sep, type]) {
-        return this.success((message ?? ctx.message)?.stickers.map(x => x[type || StickerReturnType.url]).join(sep ?? ", "));
+        return this.success((message ?? ctx.message)?.stickers.map((x) => x[type || StickerReturnType.url]).join(sep ?? ", "));
     },
 });
 //# sourceMappingURL=messageStickers.js.map

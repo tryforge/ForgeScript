@@ -8,17 +8,15 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
 };
 Object.defineProperty(exports, "__esModule", { value: true });
 const discord_js_1 = require("discord.js");
-const array_1 = __importDefault(require("../../functions/array"));
 const structures_1 = require("../../structures");
+const array_1 = __importDefault(require("../../functions/array"));
 exports.default = new structures_1.NativeFunction({
     name: "$guildFeatures",
     version: "1.0.0",
-    description: "Returns the guild features",
+    description: "Returns the features of a guild",
+    aliases: ["$serverFeatures"],
     brackets: false,
-    aliases: [
-        "$serverFeatures"
-    ],
-    output: (0, array_1.default)(discord_js_1.GuildFeature),
+    unwrap: true,
     args: [
         {
             name: "guild ID",
@@ -29,14 +27,15 @@ exports.default = new structures_1.NativeFunction({
         },
         {
             name: "separator",
-            description: "The separator to use",
+            description: "The separator to use for every feature",
             rest: false,
             type: structures_1.ArgType.String,
+            default: ", "
         },
     ],
-    unwrap: true,
+    output: (0, array_1.default)(discord_js_1.GuildFeature),
     execute(ctx, [guild, sep]) {
-        return this.success((guild ?? ctx.guild)?.features.join(sep || ", "));
+        return this.success((guild ?? ctx.guild)?.features.join(sep ?? ", "));
     },
 });
 //# sourceMappingURL=guildFeatures.js.map

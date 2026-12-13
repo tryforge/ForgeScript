@@ -9,13 +9,13 @@ import { ArgType, IExtendedCompiledFunctionField, NativeFunction } from "../../s
 export default new NativeFunction({
     name: "$onlyForCategories",
     version: "1.5.0",
-    description: "Only executes code if given ids match the current category",
+    description: "Stops execution if current channel is not in any of the given categories",
     brackets: true,
     unwrap: false,
     args: [
         {
             name: "code",
-            description: "The code to execute if category is not whitelisted",
+            description: "The code to execute if current category is not whitelisted",
             rest: false,
             required: true,
             type: ArgType.String
@@ -23,7 +23,7 @@ export default new NativeFunction({
         {
             name: "categories",
             pointer: 0,
-            description: "The categories to check for",
+            description: "The category channels to check for",
             rest: true,
             required: true,
             type: ArgType.Channel,
@@ -31,13 +31,13 @@ export default new NativeFunction({
         }
     ],
     async execute(ctx) {
-        const code = this.data.fields![0] as IExtendedCompiledFunctionField
+        const code = this.data.fields[0] as IExtendedCompiledFunctionField
         let ok = false
 
         if (ctx.guild) {
             const { args, return: rt } = await this["resolveMultipleArgs"](ctx, 1)
             if (!this["isValidReturnType"](rt)) return rt
-            ok = args[0].some(x => x.id === (ctx.channel as CategoryChannel || null).parentId) ?? false
+            ok = args[0].some((x) => x.id === (ctx.channel as CategoryChannel || null)?.parentId) ?? false
         }
 
         if (!ok)

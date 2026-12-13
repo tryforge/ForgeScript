@@ -12,10 +12,6 @@ exports.default = new structures_1.NativeFunction({
     description: "Returns information about a guild invite",
     brackets: true,
     unwrap: true,
-    output: [
-        structures_1.ArgType.Json,
-        structures_1.ArgType.Unknown
-    ],
     args: [
         {
             name: "guild ID",
@@ -25,11 +21,12 @@ exports.default = new structures_1.NativeFunction({
             type: structures_1.ArgType.Guild,
         },
         {
-            name: "code",
+            name: "invite",
             description: "The invite code",
             rest: false,
             required: true,
-            type: structures_1.ArgType.String,
+            type: structures_1.ArgType.Invite,
+            pointer: 0
         },
         {
             name: "property",
@@ -38,11 +35,21 @@ exports.default = new structures_1.NativeFunction({
             type: structures_1.ArgType.Enum,
             enum: invite_1.InviteProperty
         },
+        {
+            name: "separator",
+            description: "The separator to use for each property",
+            rest: false,
+            type: structures_1.ArgType.String,
+            default: ", "
+        }
     ],
-    async execute(ctx, [guild, code, prop]) {
-        const invite = await guild.invites.fetch(code).catch(ctx.noop);
-        if (prop && invite)
-            return this.success(invite_1.InviteProperties[prop](invite));
+    output: [
+        structures_1.ArgType.Json,
+        structures_1.ArgType.Unknown
+    ],
+    execute(ctx, [, invite, prop, sep]) {
+        if (prop)
+            return this.success(invite_1.InviteProperties[prop](invite, sep));
         return this.successJSON(invite);
     },
 });

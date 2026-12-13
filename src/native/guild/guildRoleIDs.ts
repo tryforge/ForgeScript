@@ -28,7 +28,8 @@ export default new NativeFunction({
             name: "separator",
             description: "The separator to use for every role",
             rest: false,
-            type: ArgType.String
+            type: ArgType.String,
+            default: ", "
         },
         {
             name: "everyone",
@@ -38,7 +39,7 @@ export default new NativeFunction({
         }
     ],
     output: array<ArgType.Role>(),
-    execute(ctx, [ guild, sep, everyone ]) {
+    execute(ctx, [guild, sep, everyone]) {
         return this.success(
             (guild ?? ctx.guild)?.roles.cache
                 .filter((x) => everyone !== false || x.guild.id !== x.id)

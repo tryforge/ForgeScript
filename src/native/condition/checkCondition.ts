@@ -3,7 +3,7 @@
 * Copyright © 2026 BotForge
 */
 
-import { ArgType, IExtendedCompiledFunctionConditionField, NativeFunction, Return } from "../../structures"
+import { ArgType, IExtendedCompiledFunctionConditionField, NativeFunction } from "../../structures"
 
 export default new NativeFunction({
     name: "$checkCondition",
@@ -25,7 +25,7 @@ export default new NativeFunction({
     async execute(ctx) {
         const cond = await this["resolveCondition"](
             ctx,
-            this.data.fields![0] as IExtendedCompiledFunctionConditionField
+            this.data.fields[0] as IExtendedCompiledFunctionConditionField
         )
         if (!this["isValidReturnType"](cond)) return cond
         return this.success(cond.value)

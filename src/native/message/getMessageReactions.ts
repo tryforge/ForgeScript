@@ -5,7 +5,7 @@
 
 import array from "../../functions/array"
 import { ReactionProperties, ReactionProperty } from "../../properties/reaction"
-import { ArgType, NativeFunction, Return } from "../../structures"
+import { ArgType, NativeFunction } from "../../structures"
 
 export default new NativeFunction({
     name: "$getMessageReactions",
@@ -35,18 +35,20 @@ export default new NativeFunction({
             description: "The property of the reactions to return",
             rest: false,
             type: ArgType.Enum,
-            enum: ReactionProperty
+            enum: ReactionProperty,
+            default: ReactionProperty.emoji
         },
         {
             name: "separator",
             description: "The separator to use for each property",
             rest: false,
             type: ArgType.String,
+            default: ", "
         },
     ],
     output: array<ArgType.Unknown>(),
     async execute(ctx, [, message, prop, sep]) {
         const reactions = (await (message ?? ctx.message)?.fetch().catch(ctx.noop))?.reactions.cache
-        return this.success(reactions?.map(reaction => ReactionProperties[prop || ReactionProperty.emoji](reaction, sep)).join(sep ?? ", "))
+        return this.success(reactions?.map((x) => ReactionProperties[prop || ReactionProperty.emoji](x, sep)).join(sep ?? ", "))
     },
 })

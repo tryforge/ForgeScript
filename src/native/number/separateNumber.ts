@@ -3,7 +3,7 @@
 * Copyright © 2026 BotForge
 */
 
-import { ArgType, NativeFunction, Return } from "../../structures"
+import { ArgType, NativeFunction } from "../../structures"
 
 export const NoNumberRegex = /[^0-9.-]/g
 
@@ -12,7 +12,7 @@ export default new NativeFunction({
     version: "1.0.0",
     description: "Separates thousands in the number",
     unwrap: true,
-    output: ArgType.String,
+    brackets: true,
     args: [
         {
             name: "number",
@@ -28,7 +28,7 @@ export default new NativeFunction({
             rest: false,
         },
     ],
-    brackets: true,
+    output: ArgType.String,
     execute(ctx, [n, sep]) {
         const t = n.toLocaleString()
         return this.success(sep ? t.replaceAll(NoNumberRegex, sep) : t)

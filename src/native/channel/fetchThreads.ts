@@ -4,7 +4,7 @@
 */
 
 import { BaseChannel, ThreadManager } from "discord.js"
-import { ArgType, NativeFunction, Return } from "../../structures"
+import { ArgType, NativeFunction } from "../../structures"
 
 export default new NativeFunction({
     name: "$fetchThreads",

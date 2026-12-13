@@ -14,9 +14,7 @@ exports.default = new structures_1.NativeFunction({
     name: "$guildSystemChannelFlags",
     version: "2.7.0",
     description: "Returns the system channel flags of a guild",
-    aliases: [
-        "$serverSystemChannelFlags"
-    ],
+    aliases: ["$serverSystemChannelFlags"],
     unwrap: true,
     brackets: false,
     args: [
@@ -32,6 +30,7 @@ exports.default = new structures_1.NativeFunction({
             description: "The separator to use for every flag",
             type: structures_1.ArgType.String,
             rest: false,
+            default: ", "
         },
     ],
     output: (0, array_1.default)(discord_js_1.GuildSystemChannelFlags),

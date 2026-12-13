@@ -11,7 +11,6 @@ exports.default = new structures_1.NativeFunction({
     description: "Rounds provided number to a certain number of decimal places",
     brackets: true,
     unwrap: true,
-    output: structures_1.ArgType.Number,
     args: [
         {
             name: "number",
@@ -27,6 +26,7 @@ exports.default = new structures_1.NativeFunction({
             type: structures_1.ArgType.Number,
         },
     ],
+    output: structures_1.ArgType.Number,
     execute(ctx, [n, dp]) {
         dp = dp === null ? 1 : Math.pow(10, dp);
         return this.success(Math.round(n * dp) / dp);

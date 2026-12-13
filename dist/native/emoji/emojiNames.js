@@ -14,7 +14,7 @@ exports.default = new structures_1.NativeFunction({
     version: "1.0.0",
     description: "Returns the emote names of a guild",
     brackets: false,
-    output: (0, array_1.default)(),
+    unwrap: true,
     args: [
         {
             name: "guild ID",
@@ -29,11 +29,12 @@ exports.default = new structures_1.NativeFunction({
             rest: false,
             required: true,
             type: structures_1.ArgType.String,
+            default: ", "
         },
     ],
-    unwrap: true,
+    output: (0, array_1.default)(),
     execute(ctx, [guild, sep]) {
-        return this.success((guild ?? ctx.guild)?.emojis.cache.map((x) => x.toString()).join(sep || ", "));
+        return this.success((guild ?? ctx.guild)?.emojis.cache.map((x) => x.toString()).join(sep ?? ", "));
     },
 });
 //# sourceMappingURL=emojiNames.js.map

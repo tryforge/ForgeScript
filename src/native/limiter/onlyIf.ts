@@ -7,14 +7,13 @@ import {
     ArgType,
     IExtendedCompiledFunctionConditionField,
     IExtendedCompiledFunctionField,
-    NativeFunction,
-    Return,
+    NativeFunction
 } from "../../structures"
 
 export default new NativeFunction({
     name: "$onlyIf",
     version: "1.0.0",
-    description: "Stop execution if condition is not matched",
+    description: "Stops execution if the condition is not matched",
     unwrap: false,
     brackets: true,
     args: [
@@ -28,18 +27,19 @@ export default new NativeFunction({
         },
         {
             name: "code",
-            description: "The code to execute if error",
+            description: "The code to execute if the condition is falsy",
             rest: false,
             type: ArgType.String,
         },
     ],
     async execute(ctx) {
-        const [condition, code] = this.data.fields! as [
+        const [condition, code] = this.data.fields as [
             IExtendedCompiledFunctionConditionField,
-            IExtendedCompiledFunctionField,
+            IExtendedCompiledFunctionField | undefined
         ]
         const res = await this["resolveCondition"](ctx, condition)
-        if (!this["isValidReturnType"](res) || res.value) return res.success ? this.success() : res
+        if (!this["isValidReturnType"](res) || res.value)
+            return res.success ? this.success() : res
 
         if (code) {
             const resolved = await this["resolveCode"](ctx, code)

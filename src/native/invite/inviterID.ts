@@ -3,7 +3,7 @@
 * Copyright © 2026 BotForge
 */
 
-import { ArgType, NativeFunction, Return } from "../../structures"
+import { ArgType, NativeFunction } from "../../structures"
 import { InviteTracker } from "../../structures/trackers/InviteTracker"
 
 export default new NativeFunction({
@@ -31,6 +31,8 @@ export default new NativeFunction({
     ],
     output: ArgType.User,
     execute(ctx, [guild, user]) {
-        return this.success(InviteTracker.Inviters.get(guild?.id ?? ctx.guild?.id)?.get(user?.id ?? ctx.user?.id)?.inviterId)
+        return this.success(
+            InviteTracker.Inviters.get(guild?.id ?? ctx.guild?.id)?.get(user?.id ?? ctx.user?.id)?.inviterId
+        )
     },
 })

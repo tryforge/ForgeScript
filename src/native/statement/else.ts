@@ -3,13 +3,7 @@
 * Copyright © 2026 BotForge
 */
 
-import {
-    ArgType,
-    IExtendedCompiledFunctionConditionField,
-    IExtendedCompiledFunctionField,
-    NativeFunction,
-    Return,
-} from "../../structures"
+import { ArgType, NativeFunction } from "../../structures"
 
 export default new NativeFunction({
     name: "$else",
@@ -27,7 +21,7 @@ export default new NativeFunction({
         }
     ],
     brackets: true,
-    async execute(ctx, [ arg ]) {
+    async execute(ctx, [arg]) {
         return this.success(arg)
     },
 })

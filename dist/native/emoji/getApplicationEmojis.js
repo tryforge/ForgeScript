@@ -13,7 +13,7 @@ const structures_1 = require("../../structures");
 exports.default = new structures_1.NativeFunction({
     name: "$getApplicationEmojis",
     version: "1.5.0",
-    description: "Gets all application emojis",
+    description: "Returns all application emojis",
     brackets: false,
     unwrap: true,
     args: [
@@ -29,6 +29,7 @@ exports.default = new structures_1.NativeFunction({
             description: "The separator to use for every emoji property",
             rest: false,
             type: structures_1.ArgType.String,
+            default: ", "
         },
     ],
     output: [
@@ -39,7 +40,7 @@ exports.default = new structures_1.NativeFunction({
         const emojis = await ctx.fetchApplicationEmojis(true);
         if (!prop)
             return this.successJSON(emojis);
-        return this.success(emojis ? emojis.map(emoji => applicationEmoji_1.ApplicationEmojiProperties[prop](emoji)).join(sep ?? ", ") : null);
+        return this.success(emojis ? emojis.map((x) => applicationEmoji_1.ApplicationEmojiProperties[prop](x)).join(sep ?? ", ") : null);
     },
 });
 //# sourceMappingURL=getApplicationEmojis.js.map

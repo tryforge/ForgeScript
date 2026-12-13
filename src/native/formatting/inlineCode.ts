@@ -3,7 +3,6 @@
 * Copyright © 2026 BotForge
 */
 
-import { bold } from "discord.js"
 import { ArgType, NativeFunction } from "../../structures"
 
 export const MarkdownEscapeRegex = /(`)/gim

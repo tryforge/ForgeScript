@@ -8,9 +8,9 @@ const structures_1 = require("../../structures");
 exports.default = new structures_1.NativeFunction({
     name: "$average",
     version: "1.5.0",
+    description: "Calculates the average of given numbers",
     brackets: true,
     unwrap: true,
-    description: "Calculates the average of given numbers",
     args: [
         {
             name: "separator",
@@ -21,12 +21,13 @@ exports.default = new structures_1.NativeFunction({
         },
         {
             name: "values",
-            description: "Values separated by `separator`",
+            description: "The values separated by `separator`",
             rest: false,
             required: true,
             type: structures_1.ArgType.String
         }
     ],
+    output: structures_1.ArgType.Number,
     execute(ctx, [sep, values]) {
         const n = values.split(sep).map(Number);
         return this.success(n.reduce((x, y) => x + y, 0) / n.length);

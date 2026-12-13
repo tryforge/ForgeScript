@@ -3,7 +3,7 @@
 * Copyright © 2026 BotForge
 */
 
-import { ArgType, NativeFunction, Return } from "../../structures"
+import { ArgType, NativeFunction } from "../../structures"
 import { AutomodRuleActionProperty, AutomodRuleActionProperties } from "../../properties/automodRule"
 import array from "../../functions/array"
 
@@ -41,13 +41,14 @@ export default new NativeFunction({
             description: "The separator to use for every property",
             rest: false,
             type: ArgType.String,
+            default: ", "
         },
     ],
     output: [
         ArgType.Json,
         array<ArgType.Unknown>()
     ],
-    execute(ctx, [, rule, prop, sep ]) {
+    execute(ctx, [, rule, prop, sep]) {
         if (prop) return this.success(rule.actions.map((x) => AutomodRuleActionProperties[prop](x)).join(sep ?? ", "))
         return this.successJSON(rule.actions)
     },

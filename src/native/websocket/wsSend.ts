@@ -9,9 +9,7 @@ export default new NativeFunction({
     name: "$wsSend",
     version: "1.5.0",
     description: "Sends a websocket message",
-    aliases: [
-        "$websocketSend"
-    ],
+    aliases: ["$websocketSend"],
     brackets: true,
     unwrap: false,
     args: [
@@ -31,13 +29,13 @@ export default new NativeFunction({
         },
         {
             name: "callback",
-            description: "Code to execute on completion of request",
+            description: "The code to execute on completion of request",
             rest: false,
             type: ArgType.String
         },
         {
             name: "variable name",
-            description: "Variable to store error on if callback was called for an error",
+            description: "The variable to store error on if callback was called for an error",
             rest: false,
             required: false,
             type: ArgType.String
@@ -45,10 +43,10 @@ export default new NativeFunction({
     ],
     async execute(ctx) {
         const { args, return: rt } = await this["resolveMultipleArgs"](ctx, 0, 1, 3)
-        if (!this["isValidReturnType"](rt)) return rt 
+        if (!this["isValidReturnType"](rt)) return rt
 
-        const [ id, value, param ] = args
-        const cb = this.data.fields![2] as IExtendedCompiledFunctionField
+        const [id, value, param] = args
+        const cb = this.data.fields[2] as IExtendedCompiledFunctionField
 
         const ws = ctx.client.websockets.get(id)
         if (ws) {

@@ -9,10 +9,11 @@ import { SplitTextName } from "./textSplit"
 export default new NativeFunction({
     name: "$getTextSplitIndex",
     version: "2.5.0",
-    description: "Gets the index of a textSplit element",
+    description: "Returns the index of an element in the current text split, -1 if not found",
     aliases: ["$getSplitTextIndex"],
     brackets: true,
     unwrap: true,
+    output: ArgType.Number,
     args: [
         {
             name: "element",

@@ -3,7 +3,7 @@
 * Copyright © 2026 BotForge
 */
 
-import { generateAdvancedBar, generateBar } from "../../functions/generateBar"
+import { generateAdvancedBar } from "../../functions/generateBar"
 import { ArgType, NativeFunction } from "../../structures"
 
 export default new NativeFunction({

@@ -4,7 +4,7 @@
 */
 
 import { StickerProperties, StickerProperty } from "../../properties/sticker"
-import { ArgType, NativeFunction, Return } from "../../structures"
+import { ArgType, NativeFunction } from "../../structures"
 
 export default new NativeFunction({
     name: "$oldSticker",
