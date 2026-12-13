@@ -3,8 +3,8 @@
 * Copyright © 2026 BotForge
 */
 
-import { GuildDefaultMessageNotifications, GuildExplicitContentFilter } from "discord.js"
-import { ArgType, NativeFunction, Return } from "../../structures"
+import { GuildExplicitContentFilter } from "discord.js"
+import { ArgType, NativeFunction } from "../../structures"
 
 export default new NativeFunction({
     name: "$guildExplicitContentFilter",

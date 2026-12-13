@@ -27,6 +27,7 @@ export default new NativeFunction({
             description: "The separator to use for every guild",
             rest: false,
             type: ArgType.String,
+            default: ", "
         },
     ],
     output: array<ArgType.Guild>(),

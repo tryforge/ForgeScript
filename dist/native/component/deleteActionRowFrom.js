@@ -9,7 +9,7 @@ const structures_1 = require("../../structures");
 exports.default = new structures_1.NativeFunction({
     name: "$deleteActionRowFrom",
     version: "1.5.0",
-    description: "Deletes an action row or top level component at given index",
+    description: "Deletes an action row or top level component at given index from an existing message",
     brackets: true,
     args: [
         {

@@ -3,7 +3,7 @@
 * Copyright © 2026 BotForge
 */
 
-import { BaseChannel, TextChannel } from "discord.js"
+import type { BaseChannel, TextChannel } from "discord.js"
 import { ArgType, IExtendedCompiledFunctionConditionField, NativeFunction } from "../../structures"
 import isTrue from "../../functions/isTrue"
 
@@ -40,14 +40,14 @@ export default new NativeFunction({
         },
         {
             name: "time",
+            description: "The max time to wait for a message",
             rest: false,
             required: true,
             type: ArgType.Time,
-            description: "The max time to wait for a message"
         }
     ],
     async execute(ctx) {
-        const filter = this.data.fields![2] as IExtendedCompiledFunctionConditionField
+        const filter = this.data.fields[2] as IExtendedCompiledFunctionConditionField
 
         const { args, return: rt } = await this["resolveMultipleArgs"](ctx, 0, 1, 3)
         if (!this["isValidReturnType"](rt)) return rt

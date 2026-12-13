@@ -13,10 +13,10 @@ declare const _default: NativeFunction<[{
     type: ArgType.String;
 }, {
     name: string;
+    description: string;
     rest: false;
     required: true;
     type: ArgType.Time;
-    description: string;
 }, {
     name: string;
     description: string;

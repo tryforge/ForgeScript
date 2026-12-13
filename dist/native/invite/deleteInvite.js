@@ -14,7 +14,7 @@ exports.default = new structures_1.NativeFunction({
     output: structures_1.ArgType.Boolean,
     args: [
         {
-            name: "code",
+            name: "invite",
             description: "The invite code",
             rest: false,
             required: true,

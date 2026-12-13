@@ -16,7 +16,7 @@ exports.default = new structures_1.NativeFunction({
     description: "Returns the public badges of a user",
     aliases: ["$userFlags"],
     unwrap: true,
-    output: (0, array_1.default)(discord_js_1.UserFlags),
+    brackets: false,
     args: [
         {
             name: "user ID",
@@ -30,9 +30,10 @@ exports.default = new structures_1.NativeFunction({
             description: "The separator to use for every badge",
             rest: false,
             type: structures_1.ArgType.String,
+            default: ", "
         },
     ],
-    brackets: false,
+    output: (0, array_1.default)(discord_js_1.UserFlags),
     async execute(ctx, [user, sep]) {
         return this.success((user ?? ctx.user)?.flags?.toArray().join(sep ?? ", "));
     },

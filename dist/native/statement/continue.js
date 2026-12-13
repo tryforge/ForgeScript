@@ -8,7 +8,7 @@ const structures_1 = require("../../structures");
 exports.default = new structures_1.NativeFunction({
     name: "$continue",
     version: "1.0.3",
-    description: "Skips executing bottom code of the loop",
+    description: "Skips executing bottom code of the current loop",
     unwrap: false,
     execute() {
         return this.continue();

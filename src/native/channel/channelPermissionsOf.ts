@@ -49,11 +49,14 @@ export default new NativeFunction({
             name: "separator",
             description: "The separator to use for every perm",
             rest: false,
-            type: ArgType.String
+            type: ArgType.String,
+            default: ", "
         }
     ],
     brackets: true,
-    execute(ctx, [ channel, id, state, sep ]) {
-        return this.success((channel as GuildChannel).permissionOverwrites.cache.get(id)?.[state].toArray().join(sep ?? ", "))
+    execute(ctx, [channel, id, state, sep]) {
+        return this.success(
+            (channel as GuildChannel).permissionOverwrites.cache.get(id)?.[state].toArray().join(sep ?? ", ")
+        )
     },
 })

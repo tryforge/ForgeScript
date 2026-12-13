@@ -21,11 +21,12 @@ exports.default = new structures_1.NativeFunction({
             name: "separator",
             description: "The separator to use for every emoji",
             rest: false,
-            type: structures_1.ArgType.String
+            type: structures_1.ArgType.String,
+            default: ", "
         }
     ],
     execute(ctx, [sep]) {
-        return this.success(ctx.client.emojis.cache.map(x => x.id).join(sep ?? ", "));
+        return this.success(ctx.client.emojis.cache.map((x) => x.id).join(sep ?? ", "));
     },
 });
 //# sourceMappingURL=emojiIDs.js.map

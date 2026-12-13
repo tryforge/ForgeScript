@@ -3,9 +3,7 @@
 * Copyright © 2026 BotForge
 */
 
-import { TextChannel } from "discord.js"
-import { ArgType, NativeFunction, Return } from "../../structures"
-import array from "../../functions/array"
+import { ArgType, NativeFunction } from "../../structures"
 
 export default new NativeFunction({
     name: "$channelVoiceMemberCount",

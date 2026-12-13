@@ -4,7 +4,7 @@
 */
 
 import { ActionRow, BaseChannel, MessageActionRowComponent } from "discord.js"
-import { ArgType, NativeFunction, Return } from "../../structures"
+import { ArgType, NativeFunction } from "../../structures"
 import { ComponentProperties, ComponentProperty } from "../../properties/component"
 import { MessageFlags } from "discord.js"
 

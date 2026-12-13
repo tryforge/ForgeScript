@@ -13,11 +13,9 @@ exports.default = new structures_1.NativeFunction({
     name: "$guildTimedOutMembers",
     version: "1.5.0",
     description: "Returns all current timed out members of a guild",
+    aliases: ["$serverTimedOutMembers"],
     unwrap: true,
     brackets: false,
-    aliases: [
-        "$serverTimedOutMembers"
-    ],
     args: [
         {
             name: "guild ID",
@@ -31,11 +29,15 @@ exports.default = new structures_1.NativeFunction({
             description: "The separator to use for every member",
             rest: false,
             type: structures_1.ArgType.String,
+            default: ", "
         },
     ],
     output: (0, array_1.default)(),
     async execute(ctx, [guild, sep]) {
-        return this.success((guild ?? ctx.guild)?.members.cache.filter(m => m.isCommunicationDisabled()).map(member => member.id).join(sep ?? ", "));
+        return this.success((guild ?? ctx.guild)?.members.cache
+            .filter((m) => m.isCommunicationDisabled())
+            .map((x) => x.id)
+            .join(sep ?? ", "));
     },
 });
 //# sourceMappingURL=guildTimedOutMembers.js.map

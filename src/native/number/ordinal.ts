@@ -11,7 +11,6 @@ export default new NativeFunction({
     version: "1.3.0",
     description: "Appends a suffix to the number",
     brackets: true,
-    output: ArgType.String,
     unwrap: true,
     args: [
         {
@@ -22,7 +21,8 @@ export default new NativeFunction({
             type: ArgType.Number
         }
     ],
-    execute(ctx, [ n ]) {
+    output: ArgType.String,
+    execute(ctx, [n]) {
         return this.success(ordinal(n))
     },
 })

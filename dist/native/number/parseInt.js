@@ -8,10 +8,9 @@ const structures_1 = require("../../structures");
 exports.default = new structures_1.NativeFunction({
     name: "$parseInt",
     version: "1.2.0",
-    description: "Implements native parseInt's function into ForgeScript",
+    description: "Converts a string to an integer",
     unwrap: true,
     brackets: true,
-    output: structures_1.ArgType.Number,
     args: [
         {
             name: "value",
@@ -22,12 +21,13 @@ exports.default = new structures_1.NativeFunction({
         },
         {
             name: "radix",
+            description: "The radix to use for the parser",
             rest: false,
             required: false,
-            description: "Radix to use for the parser",
             type: structures_1.ArgType.Number
         }
     ],
+    output: structures_1.ArgType.Number,
     execute(ctx, [val, radix]) {
         return this.success(parseInt(val, radix ?? undefined));
     },

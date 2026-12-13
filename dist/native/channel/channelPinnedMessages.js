@@ -31,14 +31,15 @@ exports.default = new structures_1.NativeFunction({
             name: "separator",
             description: "The separator to use for each message id",
             rest: false,
-            type: structures_1.ArgType.String
+            type: structures_1.ArgType.String,
+            default: ", "
         },
     ],
     output: (0, array_1.default)(),
     async execute(ctx, [channel, sep]) {
         channel ??= ctx.channel;
         const pins = await channel?.messages.fetchPins().catch(ctx.noop);
-        return this.success(pins ? pins.items.map(pin => pin.message.id).join(sep ?? ", ") : null);
+        return this.success(pins ? pins.items.map((pin) => pin.message.id).join(sep ?? ", ") : null);
     },
 });
 //# sourceMappingURL=channelPinnedMessages.js.map

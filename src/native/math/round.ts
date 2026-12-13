@@ -3,7 +3,7 @@
 * Copyright © 2026 BotForge
 */
 
-import { ArgType, NativeFunction, Return } from "../../structures"
+import { ArgType, NativeFunction } from "../../structures"
 
 export default new NativeFunction({
     name: "$round",
@@ -11,7 +11,6 @@ export default new NativeFunction({
     description: "Rounds provided number to a certain number of decimal places",
     brackets: true,
     unwrap: true,
-    output: ArgType.Number,
     args: [
         {
             name: "number",
@@ -27,6 +26,7 @@ export default new NativeFunction({
             type: ArgType.Number,
         },
     ],
+    output: ArgType.Number,
     execute(ctx, [n, dp]) {
         dp = dp === null ? 1 : Math.pow(10, dp)
         return this.success(Math.round(n * dp) / dp)

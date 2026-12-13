@@ -1,3 +1,3 @@
-import { Return } from "../structures";
-export default function (t: Return): boolean;
+import type { Return } from "../structures";
+export default function (rt: Return): boolean;
 //# sourceMappingURL=isTrue.d.ts.map

@@ -12,10 +12,9 @@ const structures_1 = require("../../structures");
 exports.default = new structures_1.NativeFunction({
     name: "$roleMembers",
     version: "1.0.0",
-    description: "Returns the role member ids",
+    description: "Returns the member ids from a role",
     brackets: false,
     unwrap: true,
-    output: (0, array_1.default)(),
     args: [
         {
             name: "guild ID",
@@ -37,10 +36,12 @@ exports.default = new structures_1.NativeFunction({
             description: "The separator to use for each member",
             rest: false,
             type: structures_1.ArgType.String,
+            default: ", "
         },
     ],
+    output: (0, array_1.default)(),
     execute(ctx, [, role, sep]) {
-        return this.success((role ?? ctx.role)?.members.map((x) => x.id).join(sep || ", "));
+        return this.success((role ?? ctx.role)?.members.map((x) => x.id).join(sep ?? ", "));
     },
 });
 //# sourceMappingURL=roleMembers.js.map

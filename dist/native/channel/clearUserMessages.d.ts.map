@@ -1,1 +1,1 @@
-{"version":3,"file":"clearUserMessages.d.ts","sourceRoot":"","sources":["../../../src/native/channel/clearUserMessages.ts"],"names":[],"mappings":"AAKA,OAAO,EAAE,WAAW,EAAe,MAAM,YAAY,CAAA;AACrD,OAAO,EAAE,OAAO,EAAE,cAAc,EAAU,MAAM,kBAAkB,CAAA;;;;;;;eAkB3C,WAAW;;;;;;;;;;;;;;;;;;;AAdlC,wBA6DE"}
+{"version":3,"file":"clearUserMessages.d.ts","sourceRoot":"","sources":["../../../src/native/channel/clearUserMessages.ts"],"names":[],"mappings":"AAKA,OAAO,EAAE,WAAW,EAAe,MAAM,YAAY,CAAA;AACrD,OAAO,EAAE,OAAO,EAAE,cAAc,EAAE,MAAM,kBAAkB,CAAA;;;;;;;eAiBnC,WAAW;;;;;;;;;;;;;;;;;;;AAdlC,wBA6DE"}

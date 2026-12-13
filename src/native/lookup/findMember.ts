@@ -3,8 +3,7 @@
 * Copyright © 2026 BotForge
 */
 
-import noop from "../../functions/noop"
-import { ArgType, CompiledFunction, NativeFunction, Return } from "../../structures"
+import { ArgType, CompiledFunction, NativeFunction } from "../../structures"
 
 export default new NativeFunction({
     name: "$findMember",

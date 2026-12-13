@@ -3,13 +3,13 @@
 * Copyright © 2026 BotForge
 */
 
-import { Collection, Message, TextBasedChannel } from "discord.js"
+import type { Collection, Message, TextBasedChannel } from "discord.js"
 
 export default async function (ch: TextBasedChannel) {
     const arr = new Array<Message>()
     let lastId: string | undefined = undefined
 
-    for (;;) {
+    for (; ;) {
         const msgs: Collection<string, Message> | null = await ch.messages
             .fetch({
                 limit: 100,

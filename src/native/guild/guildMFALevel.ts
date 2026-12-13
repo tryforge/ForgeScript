@@ -3,8 +3,8 @@
 * Copyright © 2026 BotForge
 */
 
-import { GuildDefaultMessageNotifications, GuildExplicitContentFilter, GuildMFALevel } from "discord.js"
-import { ArgType, NativeFunction, Return } from "../../structures"
+import { GuildMFALevel } from "discord.js"
+import { ArgType, NativeFunction } from "../../structures"
 
 export default new NativeFunction({
     name: "$guildMFALevel",

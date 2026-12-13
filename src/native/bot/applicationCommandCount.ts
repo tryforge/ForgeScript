@@ -41,7 +41,7 @@ export default new NativeFunction({
                         count++
                         cont = false
                     } else if (cmd.type === ApplicationCommandOptionType.SubcommandGroup) {
-                        cmd.options?.forEach((x) => count++)
+                        cmd.options?.forEach(() => count++)
                         cont = false
                     }
                 })

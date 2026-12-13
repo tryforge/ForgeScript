@@ -41,13 +41,17 @@ exports.default = new structures_1.NativeFunction({
             description: "The separator to use in case of array",
             rest: false,
             type: structures_1.ArgType.String,
+            default: ", "
         },
     ],
-    output: structures_1.ArgType.Unknown,
+    output: [
+        structures_1.ArgType.Json,
+        structures_1.ArgType.Unknown
+    ],
     execute(ctx, [, m, prop, sep]) {
         if (!prop)
             return this.successJSON(m);
-        return this.success(message_1.MessageProperties[prop](m, sep || ", "));
+        return this.success(message_1.MessageProperties[prop](m, sep ?? ", "));
     },
 });
 //# sourceMappingURL=getMessage.js.map

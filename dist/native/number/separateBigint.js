@@ -9,13 +9,13 @@ const separateNumber_1 = require("./separateNumber");
 exports.default = new structures_1.NativeFunction({
     name: "$separateBigint",
     version: "1.3.0",
-    description: "Separates thousands in the number",
+    description: "Separates thousands in the bigint",
+    brackets: true,
     unwrap: true,
-    output: structures_1.ArgType.String,
     args: [
         {
             name: "number",
-            description: "The number to separate",
+            description: "The bigint to separate",
             rest: false,
             type: structures_1.ArgType.BigInt,
             required: true,
@@ -27,7 +27,7 @@ exports.default = new structures_1.NativeFunction({
             rest: false,
         },
     ],
-    brackets: true,
+    output: structures_1.ArgType.String,
     execute(ctx, [n, sep]) {
         const t = n.toLocaleString();
         return this.success(sep ? t.replaceAll(separateNumber_1.NoNumberRegex, sep) : t);

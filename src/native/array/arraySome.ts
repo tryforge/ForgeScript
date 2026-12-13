@@ -38,7 +38,7 @@ export default new NativeFunction({
     ],
     brackets: true,
     async execute(ctx) {
-        const code = this.data.fields![2] as IExtendedCompiledFunctionConditionField
+        const code = this.data.fields[2] as IExtendedCompiledFunctionConditionField
 
         const {
             args: { "0": name, "1": variable },

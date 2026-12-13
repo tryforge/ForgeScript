@@ -11,38 +11,37 @@ export default new NativeFunction({
     name: "$guildInvites",
     version: "2.5.0",
     description: "Returns all invites of a guild",
-    aliases: [
-        "$serverInvites"
-    ],
+    aliases: ["$serverInvites"],
     unwrap: true,
     brackets: false,
     args: [
         {
             name: "guild ID",
+            description: "The guild to pull invites from",
             rest: false,
             required: true,
             type: ArgType.Guild,
-            description: "The guild to pull invites from"
         },
         {
             name: "property",
+            description: "The property of the invites to return",
             rest: false,
             type: ArgType.Enum,
-            description: "The property of the invites to return",
             enum: InviteProperty
         },
         {
             name: "separator",
+            description: "The separator to use for each property",
             rest: false,
             type: ArgType.String,
-            description: "The separator to use for each property"
+            default: ", "
         }
     ],
     output: [
         ArgType.Json,
         array<ArgType.Unknown>()
     ],
-    async execute(ctx, [ guild, prop, sep ]) {
+    async execute(ctx, [guild, prop, sep]) {
         const invites = await (guild ?? ctx.guild)?.invites.fetch().catch(ctx.noop)
         if (invites && prop) return this.success(invites.map((x) => InviteProperties[prop](x)).join(sep ?? ", "))
         return this.successJSON(invites)

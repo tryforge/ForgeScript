@@ -3,7 +3,7 @@
 * Copyright © 2026 BotForge
 */
 
-import { ArgType, NativeFunction, Return } from "../../structures"
+import { ArgType, NativeFunction } from "../../structures"
 
 export default new NativeFunction({
     name: "$abs",
@@ -12,7 +12,6 @@ export default new NativeFunction({
         "Returns the absolute value of a number (the value without regard to whether it is positive or negative)",
     brackets: true,
     unwrap: true,
-    output: ArgType.Number,
     args: [
         {
             name: "number",
@@ -22,6 +21,7 @@ export default new NativeFunction({
             required: true,
         },
     ],
+    output: ArgType.Number,
     execute(ctx, [n]) {
         return this.success(Math.abs(n))
     },

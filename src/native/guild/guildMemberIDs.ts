@@ -9,31 +9,32 @@ import { ArgType, NativeFunction } from "../../structures"
 export default new NativeFunction({
     name: "$guildMemberIDs",
     version: "1.4.0",
+    description: "Returns all cached member ids of a guild",
     aliases: [
         "$memberIDs",
         "$serverMemberIDs"
     ],
-    output: array<ArgType.Member>(),
-    description: "Returns all cached member ids of a guild",
     brackets: false,
     unwrap: true,
     args: [
         {
             name: "guild ID",
+            description: "The guild to pull members from",
             rest: false,
             required: true,
             type: ArgType.Guild,
-            description: "The guild to pull members from"
         },
         {
             name: "separator",
             description: "The separator to use for each member",
             rest: false,
-            type: ArgType.String
+            type: ArgType.String,
+            default: ", "
         }
     ],
-    execute(ctx, [ g, sep ]) {
+    output: array<ArgType.Member>(),
+    execute(ctx, [g, sep]) {
         g ??= ctx.guild!
-        return this.success(g?.members.cache.map(x => x.id).join(sep ?? ", "))
+        return this.success(g?.members.cache.map((x) => x.id).join(sep ?? ", "))
     },
 })

@@ -8,7 +8,7 @@ const structures_1 = require("../../structures");
 exports.default = new structures_1.NativeFunction({
     name: "$onlyIf",
     version: "1.0.0",
-    description: "Stop execution if condition is not matched",
+    description: "Stops execution if the condition is not matched",
     unwrap: false,
     brackets: true,
     args: [
@@ -22,7 +22,7 @@ exports.default = new structures_1.NativeFunction({
         },
         {
             name: "code",
-            description: "The code to execute if error",
+            description: "The code to execute if the condition is falsy",
             rest: false,
             type: structures_1.ArgType.String,
         },

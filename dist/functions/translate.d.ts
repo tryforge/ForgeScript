@@ -1,4 +1,4 @@
-import { Locale } from "discord.js";
+import type { Locale } from "discord.js";
 import { IArg, IEvent, INativeFunction } from "../structures";
 export interface IBaseTranslateOptions {
     languages: (Locale | string)[];

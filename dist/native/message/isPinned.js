@@ -27,7 +27,7 @@ exports.default = new structures_1.NativeFunction({
         {
             name: "message ID",
             pointer: 0,
-            description: "The message to check if its pinned",
+            description: "The message to check if it's pinned",
             rest: false,
             required: true,
             type: structures_1.ArgType.Message,

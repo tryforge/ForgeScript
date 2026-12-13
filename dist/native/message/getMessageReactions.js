@@ -38,19 +38,21 @@ exports.default = new structures_1.NativeFunction({
             description: "The property of the reactions to return",
             rest: false,
             type: structures_1.ArgType.Enum,
-            enum: reaction_1.ReactionProperty
+            enum: reaction_1.ReactionProperty,
+            default: reaction_1.ReactionProperty.emoji
         },
         {
             name: "separator",
             description: "The separator to use for each property",
             rest: false,
             type: structures_1.ArgType.String,
+            default: ", "
         },
     ],
     output: (0, array_1.default)(),
     async execute(ctx, [, message, prop, sep]) {
         const reactions = (await (message ?? ctx.message)?.fetch().catch(ctx.noop))?.reactions.cache;
-        return this.success(reactions?.map(reaction => reaction_1.ReactionProperties[prop || reaction_1.ReactionProperty.emoji](reaction, sep)).join(sep ?? ", "));
+        return this.success(reactions?.map((x) => reaction_1.ReactionProperties[prop || reaction_1.ReactionProperty.emoji](x, sep)).join(sep ?? ", "));
     },
 });
 //# sourceMappingURL=getMessageReactions.js.map

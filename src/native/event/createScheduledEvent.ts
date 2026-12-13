@@ -3,8 +3,8 @@
 * Copyright © 2026 BotForge
 */
 
-import { GuildScheduledEventEntityType, GuildScheduledEventPrivacyLevel, GuildScheduledEventRecurrenceRuleOptions } from "discord.js"
-import { ArgType, NativeFunction, Return } from "../../structures"
+import { GuildScheduledEventEntityType, GuildScheduledEventPrivacyLevel } from "discord.js"
+import { ArgType, NativeFunction } from "../../structures"
 
 export default new NativeFunction({
     name: "$createScheduledEvent",

@@ -1,1 +1,1 @@
-{"version":3,"file":"onlyForRoles.d.ts","sourceRoot":"","sources":["../../../src/native/limiter/onlyForRoles.ts"],"names":[],"mappings":"AAKA,OAAO,EAAE,OAAO,EAAkC,cAAc,EAAU,MAAM,kBAAkB,CAAA;;;;;;;;;;;;;;;AAElG,wBAsCE"}
+{"version":3,"file":"onlyForRoles.d.ts","sourceRoot":"","sources":["../../../src/native/limiter/onlyForRoles.ts"],"names":[],"mappings":"AAKA,OAAO,EAAE,OAAO,EAAkC,cAAc,EAAE,MAAM,kBAAkB,CAAA;;;;;;;;;;;;;;;AAE1F,wBAsCE"}

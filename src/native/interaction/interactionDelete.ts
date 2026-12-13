@@ -3,7 +3,6 @@
 * Copyright © 2026 BotForge
 */
 
-import noop from "../../functions/noop"
 import { NativeFunction } from "../../structures"
 
 export default new NativeFunction({

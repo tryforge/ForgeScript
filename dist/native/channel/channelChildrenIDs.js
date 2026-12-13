@@ -15,7 +15,6 @@ exports.default = new structures_1.NativeFunction({
     version: "1.0.3",
     description: "Returns the children ids this category has",
     brackets: false,
-    output: (0, array_1.default)(),
     unwrap: true,
     args: [
         {
@@ -31,10 +30,12 @@ exports.default = new structures_1.NativeFunction({
             description: "The separator to use for every channel",
             rest: false,
             type: structures_1.ArgType.String,
+            default: ", "
         },
     ],
+    output: (0, array_1.default)(),
     execute(ctx, [channel, sep]) {
-        return this.success((channel ?? ctx.channel)?.children?.cache.map((x) => x.id).join(sep || ", "));
+        return this.success((channel ?? ctx.channel)?.children?.cache.map((x) => x.id).join(sep ?? ", "));
     },
 });
 //# sourceMappingURL=channelChildrenIDs.js.map

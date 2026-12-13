@@ -3,7 +3,7 @@
 * Copyright © 2026 BotForge
 */
 
-import { ArgType, NativeFunction, Return } from "../../structures"
+import { ArgType, NativeFunction } from "../../structures"
 
 export default new NativeFunction({
     name: "$shardID",
@@ -21,6 +21,7 @@ export default new NativeFunction({
             description: "The separator to use for every id",
             rest: false,
             type: ArgType.String,
+            default: ", "
         },
     ],
     output: ArgType.Number,

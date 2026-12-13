@@ -29,12 +29,13 @@ exports.default = new structures_1.NativeFunction({
             description: "The separator to use for every tag",
             rest: false,
             type: structures_1.ArgType.String,
+            default: ", "
         },
     ],
     output: (0, array_1.default)(),
     execute(ctx, [ch, sep]) {
         const channel = (ch ?? ctx.channel);
-        return this.success(channel?.appliedTags?.join(sep || ", "));
+        return this.success(channel?.appliedTags?.join(sep ?? ", "));
     },
 });
 //# sourceMappingURL=channelTags.js.map

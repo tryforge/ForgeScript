@@ -14,31 +14,30 @@ exports.default = new structures_1.NativeFunction({
     name: "$guildInvites",
     version: "2.5.0",
     description: "Returns all invites of a guild",
-    aliases: [
-        "$serverInvites"
-    ],
+    aliases: ["$serverInvites"],
     unwrap: true,
     brackets: false,
     args: [
         {
             name: "guild ID",
+            description: "The guild to pull invites from",
             rest: false,
             required: true,
             type: structures_1.ArgType.Guild,
-            description: "The guild to pull invites from"
         },
         {
             name: "property",
+            description: "The property of the invites to return",
             rest: false,
             type: structures_1.ArgType.Enum,
-            description: "The property of the invites to return",
             enum: invite_1.InviteProperty
         },
         {
             name: "separator",
+            description: "The separator to use for each property",
             rest: false,
             type: structures_1.ArgType.String,
-            description: "The separator to use for each property"
+            default: ", "
         }
     ],
     output: [

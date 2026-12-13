@@ -10,8 +10,8 @@ exports.default = new structures_1.NativeFunction({
     name: "$isInteger",
     version: "1.0.0",
     description: "Returns whether the number is an integer",
+    brackets: true,
     unwrap: true,
-    output: structures_1.ArgType.Boolean,
     args: [
         {
             name: "number",
@@ -21,7 +21,7 @@ exports.default = new structures_1.NativeFunction({
             type: structures_1.ArgType.String,
         },
     ],
-    brackets: true,
+    output: structures_1.ArgType.Boolean,
     execute(ctx, [n]) {
         return this.success(!!n && !isNaN(Number(n)) && (0, lodash_1.isInteger)(Number(n)));
     },

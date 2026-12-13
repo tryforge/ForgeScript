@@ -9,9 +9,8 @@ const structures_1 = require("../../structures");
 exports.default = new structures_1.NativeFunction({
     name: "$hexToInt",
     version: "1.2.0",
+    description: "Turns hex string into a number",
     brackets: true,
-    output: structures_1.ArgType.Color,
-    description: "Turns hex string to number",
     unwrap: true,
     args: [
         {
@@ -22,6 +21,7 @@ exports.default = new structures_1.NativeFunction({
             type: structures_1.ArgType.String
         }
     ],
+    output: structures_1.ArgType.Color,
     execute(ctx, [hex]) {
         return this.success((0, hex_1.hex2int)(hex));
     },

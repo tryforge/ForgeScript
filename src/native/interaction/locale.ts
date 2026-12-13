@@ -5,7 +5,6 @@
 
 import { Locale } from "discord.js"
 import { NativeFunction } from "../../structures/@internal/NativeFunction"
-import { Return } from "../../structures/@internal/Return"
 
 export default new NativeFunction({
     name: "$locale",

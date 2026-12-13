@@ -2,16 +2,15 @@ import { ArgType, NativeFunction } from "../../structures";
 declare const _default: NativeFunction<[{
     name: string;
     description: string;
-    rest: false;
+    type: ArgType.Invite;
     required: true;
-    type: ArgType.Guild;
+    rest: false;
 }, {
     name: string;
     description: string;
-    rest: false;
-    type: ArgType.Member;
-    pointer: number;
+    rest: true;
     required: true;
-}], true, false>;
+    type: ArgType.User;
+}], true, true>;
 export default _default;
-//# sourceMappingURL=memberTimeoutDuration.d.ts.map
+//# sourceMappingURL=addInviteTargetUsers.d.ts.map
