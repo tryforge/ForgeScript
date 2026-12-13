@@ -55,8 +55,17 @@ export interface IArg<Type extends ArgType = ArgType, Required extends boolean =
     pointer?: number;
     pointerProperty?: string;
     condition?: boolean;
-    delimiter?: string;
     check?: (i: GetArgType<Type, Enum>) => boolean;
+    /**
+     * The default delimiter for this argument.
+     * @deprecated Not being used.
+     */
+    delimiter?: string;
+    /**
+     * The default fallback value for this argument.
+     * Does not serve any functionality.
+     */
+    default?: unknown;
     /**
      * Defaults to `false`.
      */

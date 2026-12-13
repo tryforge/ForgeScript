@@ -14,10 +14,10 @@ export default new NativeFunction({
     args: [
         {
             name: "code",
+            description: "The code to safely execute",
             rest: false,
             type: ArgType.String,
             required: true,
-            description: "The code to safely execute",
         },
         {
             name: "catch code",
@@ -27,14 +27,14 @@ export default new NativeFunction({
         },
         {
             name: "variable",
-            description: "Variable to load the error message to",
+            description: "The variable to load the error message to",
             rest: false,
             type: ArgType.String,
         },
     ],
     brackets: true,
     async execute(ctx) {
-        const [tryCode, catchCode, varName] = this.data.fields! as IExtendedCompiledFunctionField[]
+        const [tryCode, catchCode, varName] = this.data.fields as IExtendedCompiledFunctionField[]
 
         const tryExecution = await this["resolveCode"](ctx, tryCode).catch((e) => {
             if (!(e instanceof Error)) throw e

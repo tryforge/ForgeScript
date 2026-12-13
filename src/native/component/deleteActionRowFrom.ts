@@ -9,7 +9,7 @@ import { ArgType, NativeFunction } from "../../structures"
 export default new NativeFunction({
     name: "$deleteActionRowFrom",
     version: "1.5.0",
-    description: "Deletes an action row or top level component at given index",
+    description: "Deletes an action row or top level component at given index from an existing message",
     brackets: true,
     args: [
         {

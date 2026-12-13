@@ -12,7 +12,6 @@ exports.default = new structures_1.NativeFunction({
     aliases: ["$truncate"],
     brackets: true,
     unwrap: true,
-    output: structures_1.ArgType.Number,
     args: [
         {
             name: "number",
@@ -22,6 +21,7 @@ exports.default = new structures_1.NativeFunction({
             required: true,
         },
     ],
+    output: structures_1.ArgType.Number,
     execute(ctx, [n]) {
         return this.success(Math.trunc(n));
     },

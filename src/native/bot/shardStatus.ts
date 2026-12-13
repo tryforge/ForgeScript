@@ -4,7 +4,7 @@
 */
 
 import { Status } from "discord.js"
-import { ArgType, NativeFunction, Return } from "../../structures"
+import { ArgType, NativeFunction } from "../../structures"
 import array from "../../functions/array"
 
 export default new NativeFunction({
@@ -23,6 +23,7 @@ export default new NativeFunction({
             description: "The separator to use for every status",
             rest: false,
             type: ArgType.String,
+            default: ", "
         },
     ],
     output: array(Status),

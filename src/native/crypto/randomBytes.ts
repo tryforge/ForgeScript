@@ -3,7 +3,7 @@
 * Copyright © 2026 BotForge
 */
 
-import { createCipheriv, createDecipheriv, randomBytes } from "crypto"
+import { randomBytes } from "crypto"
 import { ArgType, NativeFunction } from "../../structures"
 
 export default new NativeFunction({

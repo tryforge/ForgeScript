@@ -10,7 +10,6 @@ exports.default = new structures_1.NativeFunction({
     version: "1.0.0",
     description: "Returns whether a number is in range",
     brackets: true,
-    output: structures_1.ArgType.Boolean,
     unwrap: true,
     args: [
         {
@@ -33,6 +32,7 @@ exports.default = new structures_1.NativeFunction({
             type: structures_1.ArgType.Number,
         },
     ],
+    output: structures_1.ArgType.Boolean,
     execute(ctx, [n, min, max]) {
         return this.success(min === null || max === null ? false : Math.max(min, n) === Math.min(max, n));
     },

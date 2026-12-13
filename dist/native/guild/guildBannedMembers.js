@@ -21,16 +21,17 @@ exports.default = new structures_1.NativeFunction({
     args: [
         {
             name: "guild ID",
+            description: "The guild to pull banned members from",
             rest: false,
             required: true,
             type: structures_1.ArgType.Guild,
-            description: "The guild to pull banned members from"
         },
         {
             name: "separator",
+            description: "The separator to use for every id",
             rest: false,
             type: structures_1.ArgType.String,
-            description: "The separator for each id"
+            default: ", "
         }
     ],
     output: (0, array_1.default)(),

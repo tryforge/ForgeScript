@@ -12,9 +12,8 @@ const array_1 = __importDefault(require("../../functions/array"));
 exports.default = new structures_1.NativeFunction({
     name: "$getMessageReactionUsers",
     version: "1.0.0",
-    description: "Gets the user ids that have reacted to a specific emoji",
+    description: "Returns the user ids that have reacted to a specific emoji",
     unwrap: true,
-    output: (0, array_1.default)(),
     brackets: true,
     args: [
         {
@@ -46,24 +45,26 @@ exports.default = new structures_1.NativeFunction({
             description: "The separator to use for every user",
             rest: false,
             type: structures_1.ArgType.String,
+            default: ", "
         },
     ],
+    output: (0, array_1.default)(),
     async execute(ctx, [, , reaction, sep]) {
         const users = new Array();
-        let afterID = undefined;
+        let after = undefined;
         if (reaction.users.cache.size <= reaction.count) {
             for (;;) {
                 const bulk = await reaction.users.fetch({
                     limit: 100,
-                    after: afterID,
+                    after
                 });
                 if (!bulk.size)
                     break;
-                afterID = bulk.last()?.id;
+                after = bulk.last()?.id;
                 users.push(...bulk.map((x) => x.id));
             }
         }
-        return this.success(users.join(sep || ", "));
+        return this.success(users.join(sep ?? ", "));
     },
 });
 //# sourceMappingURL=getMessageReactionUsers.js.map

@@ -3,25 +3,25 @@
 * Copyright © 2026 BotForge
 */
 
-import { ArgType, NativeFunction, Return } from "../../structures"
+import { ArgType, NativeFunction } from "../../structures"
 
 export default new NativeFunction({
     name: "$pow",
     version: "1.0.0",
-    aliases: ["$power"],
     description: "Exponentially multiply multiple numbers",
+    aliases: ["$power"],
     brackets: true,
     unwrap: true,
-    output: ArgType.Number,
     args: [
         {
             name: "numbers",
-            description: "Numbers to power by",
+            description: "The numbers to power by",
             rest: true,
             type: ArgType.Number,
             required: true,
         },
     ],
+    output: ArgType.Number,
     execute(ctx, [numbers]) {
         return this.success(numbers.reduce((x, y) => x ** y))
     },

@@ -3,7 +3,7 @@
 * Copyright © 2026 BotForge
 */
 
-import { Arg, ArgType, NativeFunction, Return } from "../../structures"
+import { Arg, ArgType, NativeFunction } from "../../structures"
 
 export default new NativeFunction({
     name: "$guildChannelID",

@@ -3,7 +3,7 @@
 * Copyright © 2026 BotForge
 */
 
-import { ArgType, NativeFunction, Return } from "../../structures"
+import { ArgType, NativeFunction } from "../../structures"
 
 export default new NativeFunction({
     name: "$editRolePerms",
@@ -37,6 +37,6 @@ export default new NativeFunction({
     ],
     brackets: true,
     async execute(ctx, [, role, perms]) {
-        return this.success(!!(await role.setPermissions(perms, ctx.reason).catch(ctx.noop)))
+        return this.success(!!(await role.setPermissions(perms.filter(Boolean), ctx.reason).catch(ctx.noop)))
     },
 })

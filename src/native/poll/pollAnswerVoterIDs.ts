@@ -17,11 +17,12 @@ export default new NativeFunction({
             name: "separator",
             description: "The separator to use for every id",
             rest: false,
-            type: ArgType.String
+            type: ArgType.String,
+            default: ", "
         }
     ],
     output: array<ArgType.User>(),
-    async execute(ctx, [ sep ]) {
+    async execute(ctx, [sep]) {
         const answer = ctx.states?.poll?.new
         if (!answer) return this.success()
 

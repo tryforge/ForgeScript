@@ -8,10 +8,9 @@ const structures_1 = require("../../structures");
 exports.default = new structures_1.NativeFunction({
     name: "$base",
     version: "1.1.0",
-    description: "Convert number from one base to another",
+    description: "Converts a number from one base to another",
     brackets: true,
     unwrap: true,
-    output: structures_1.ArgType.Number,
     args: [
         {
             name: "number",
@@ -34,6 +33,7 @@ exports.default = new structures_1.NativeFunction({
             rest: false,
         },
     ],
+    output: structures_1.ArgType.Number,
     execute(ctx, [n, to, from]) {
         return this.success(parseInt(n, from ?? 10).toString(to));
     },

@@ -4,8 +4,8 @@
 */
 
 import { ArgType, IExtendedCompiledFunctionField, NativeFunction } from "../../structures"
-import { addActionRow } from "../../functions/components"
 import { ComponentType, ContainerBuilder, SectionBuilder } from "discord.js"
+import { addActionRow } from "../../functions/components"
 
 export default new NativeFunction({
     name: "$addSection",
@@ -28,7 +28,7 @@ export default new NativeFunction({
         ctx.component.section = new SectionBuilder()
         ctx.container.inside.push(ComponentType.Section)
 
-        const code = this.data.fields![0] as IExtendedCompiledFunctionField
+        const code = this.data.fields[0] as IExtendedCompiledFunctionField
         const resolved = await this["resolveCode"](ctx, code)
         if (!this["isValidReturnType"](resolved)) return resolved
 

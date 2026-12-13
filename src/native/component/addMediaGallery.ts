@@ -27,7 +27,7 @@ export default new NativeFunction({
         const comp = ctx.container.components.at(-1)
         ctx.component.gallery = new MediaGalleryBuilder()
 
-        const code = this.data.fields![0] as IExtendedCompiledFunctionField
+        const code = this.data.fields[0] as IExtendedCompiledFunctionField
         const resolved = await this["resolveCode"](ctx, code)
         if (!this["isValidReturnType"](resolved)) return resolved
 

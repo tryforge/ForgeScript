@@ -66,6 +66,7 @@ export default new NativeFunction({
     ],
     output: ArgType.Boolean,
     async execute(ctx, [, role, name, color, icon, hoist, mentionable, perms]) {
+        perms = perms?.filter(Boolean)
         const edit = await role.edit({
             colors: !color ? undefined : { primaryColor: color },
             mentionable: typeof(mentionable) === "boolean" ? mentionable : undefined,

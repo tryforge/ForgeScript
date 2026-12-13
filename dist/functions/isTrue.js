@@ -5,7 +5,7 @@
 */
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.default = default_1;
-function default_1(t) {
-    return t.value === "true" || t.value === true;
+function default_1(rt) {
+    return rt.value === "true" || rt.value === true;
 }
 //# sourceMappingURL=isTrue.js.map

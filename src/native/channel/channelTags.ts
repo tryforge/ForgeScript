@@ -4,7 +4,7 @@
 */
 
 import { BaseChannel, ThreadChannel } from "discord.js"
-import { ArgType, NativeFunction, Return } from "../../structures"
+import { ArgType, NativeFunction } from "../../structures"
 import array from "../../functions/array"
 
 export default new NativeFunction({
@@ -27,11 +27,12 @@ export default new NativeFunction({
             description: "The separator to use for every tag",
             rest: false,
             type: ArgType.String,
+            default: ", "
         },
     ],
     output: array<ArgType.ForumTag>(),
     execute(ctx, [ch, sep]) {
         const channel = (ch ?? ctx.channel) as ThreadChannel | undefined
-        return this.success(channel?.appliedTags?.join(sep || ", "))
+        return this.success(channel?.appliedTags?.join(sep ?? ", "))
     },
 })

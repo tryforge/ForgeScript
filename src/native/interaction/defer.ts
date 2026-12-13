@@ -4,7 +4,7 @@
 */
 
 import { MessageFlags } from "discord.js"
-import { NativeFunction, Return } from "../../structures"
+import { NativeFunction } from "../../structures"
 
 export default new NativeFunction({
     name: "$defer",

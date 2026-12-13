@@ -23,7 +23,7 @@ exports.default = new structures_1.NativeFunction({
     execute(ctx, [variable]) {
         const arr = ctx.getEnvironmentInstance(Array, variable);
         if (arr !== null)
-            ctx.setEnvironmentKey(variable, arr.sort(x => 0.5 - Math.random()));
+            ctx.setEnvironmentKey(variable, arr.sort(() => 0.5 - Math.random()));
         return this.success();
     },
 });

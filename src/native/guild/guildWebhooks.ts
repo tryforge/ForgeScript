@@ -3,7 +3,7 @@
 * Copyright © 2026 BotForge
 */
 
-import { ArgType, NativeFunction, Return } from "../../structures"
+import { ArgType, NativeFunction } from "../../structures"
 import array from "../../functions/array"
 import { WebhookProperties, WebhookProperty } from "../../properties/webhook"
 
@@ -33,6 +33,7 @@ export default new NativeFunction({
             description: "The separator to use for every property",
             rest: false,
             type: ArgType.String,
+            default: ", "
         },
     ],
     output: [

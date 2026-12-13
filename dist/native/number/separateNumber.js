@@ -12,7 +12,7 @@ exports.default = new structures_1.NativeFunction({
     version: "1.0.0",
     description: "Separates thousands in the number",
     unwrap: true,
-    output: structures_1.ArgType.String,
+    brackets: true,
     args: [
         {
             name: "number",
@@ -28,7 +28,7 @@ exports.default = new structures_1.NativeFunction({
             rest: false,
         },
     ],
-    brackets: true,
+    output: structures_1.ArgType.String,
     execute(ctx, [n, sep]) {
         const t = n.toLocaleString();
         return this.success(sep ? t.replaceAll(exports.NoNumberRegex, sep) : t);

@@ -11,7 +11,6 @@ exports.default = new structures_1.NativeFunction({
     version: "1.3.0",
     description: "Appends a suffix to the number",
     brackets: true,
-    output: structures_1.ArgType.String,
     unwrap: true,
     args: [
         {
@@ -22,6 +21,7 @@ exports.default = new structures_1.NativeFunction({
             type: structures_1.ArgType.Number
         }
     ],
+    output: structures_1.ArgType.String,
     execute(ctx, [n]) {
         return this.success((0, ordinal_1.ordinal)(n));
     },

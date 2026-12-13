@@ -1,1 +1,1 @@
-{"version":3,"file":"createSoundboardSound.d.ts","sourceRoot":"","sources":["../../../src/native/soundboard/createSoundboardSound.ts"],"names":[],"mappings":"AAKA,OAAO,EAAE,OAAO,EAAE,cAAc,EAAU,MAAM,kBAAkB,CAAA;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;AAIlE,wBAqEE"}
+{"version":3,"file":"createSoundboardSound.d.ts","sourceRoot":"","sources":["../../../src/native/soundboard/createSoundboardSound.ts"],"names":[],"mappings":"AAKA,OAAO,EAAE,OAAO,EAAE,cAAc,EAAE,MAAM,kBAAkB,CAAA;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;AAI1D,wBAqEE"}

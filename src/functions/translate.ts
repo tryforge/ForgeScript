@@ -3,7 +3,7 @@
 * Copyright © 2026 BotForge
 */
 
-import { Locale } from "discord.js"
+import type { Locale } from "discord.js"
 import { IArg, IEvent, INativeFunction, Logger } from "../structures"
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "fs"
 import { createHash } from "crypto"
@@ -15,11 +15,11 @@ import { Worker } from "worker_threads"
 import { freemem, totalmem } from "os"
 
 const weirdWords = [
-    [ "guild", "server" ],
-    [ "role", "role id" ],
-    [ "hex", "hexadecimal" ],
-    [ "param", "parameter"],
-    [ "perm", "permission" ]
+    ["guild", "server"],
+    ["role", "role id"],
+    ["hex", "hexadecimal"],
+    ["param", "parameter"],
+    ["perm", "permission"]
 ] satisfies [string, string][]
 
 export interface IBaseTranslateOptions {
@@ -31,7 +31,7 @@ export interface IBaseTranslateOptions {
 export interface ITranslateEventOutput {
     description: string
     descriptionHash: string
-} 
+}
 
 export interface ITranslateFunctionOutput {
     description: string
@@ -40,7 +40,7 @@ export interface ITranslateFunctionOutput {
     fields: {
         name: string
         nameHash: string
-        
+
         description: string
         descriptionHash: string
     }[]
@@ -101,7 +101,7 @@ async function translateFunctionTo(worker: Worker, fn: INativeFunction<IArg[]>, 
 
     existing.fields ??= []
 
-    for (let i = 0, len = fn.args?.length ?? 0;i < len;i++) {
+    for (let i = 0, len = fn.args?.length ?? 0; i < len; i++) {
         const field = fn.args![i]
         const cached = existing.fields[i] ?? {}
 
@@ -140,19 +140,19 @@ export async function translateData(options: IBaseTranslateOptions) {
     const workers = new Array<Worker>()
 
     Logger.info("Spawning " + threadCount + " threads...")
-    for (let i = 0;i < threadCount;i++) {
+    for (let i = 0; i < threadCount; i++) {
         workers[i] = await spawn("translationThread")
     }
     Logger.info("Successfully spawned threads.")
 
     if (!existsSync(metaPath))
         mkdirSync(metaPath)
-    
+
     for (const lang of options.languages) {
         if (docs) {
             const resultPath = join(docsPath, `${lang}.json`)
             const cached: Record<string, unknown> = existsSync(resultPath) ? JSON.parse(readFileSync(resultPath, "utf-8")) : {}
-            
+
             Logger.infoUpdate(`Translating docs to ${lang}...`)
             void await translateObjectTo(workers[0], docs, lang, cached)
             writeFileSync(resultPath, JSON.stringify(cached), "utf-8")
@@ -165,9 +165,9 @@ export async function translateData(options: IBaseTranslateOptions) {
 
         const functionsStartedAt = Date.now()
 
-        for (let x = 0, len = options.functions.length;x < len;x += workers.length) {
+        for (let x = 0, len = options.functions.length; x < len; x += workers.length) {
             const promises = new Array<Promise<void>>()
-            for (let i = x - workers.length;i < x;i++) {
+            for (let i = x - workers.length; i < x; i++) {
                 const worker = workers[i % workers.length]
                 const fn = options.functions[i]
                 if (!fn)
@@ -189,9 +189,9 @@ export async function translateData(options: IBaseTranslateOptions) {
 
         const eventsStartedAt = Date.now()
 
-        for (let x = 0, len = options.events.length;x < len;x += workers.length) {
+        for (let x = 0, len = options.events.length; x < len; x += workers.length) {
             const promises = new Array<Promise<void>>()
-            for (let i = x - workers.length;i < x;i++) {
+            for (let i = x - workers.length; i < x; i++) {
                 const worker = workers[i % workers.length]
                 const ev = options.events[i]
                 if (!ev)
@@ -209,7 +209,7 @@ export async function translateData(options: IBaseTranslateOptions) {
             const timeLeft = Math.floor((elapsed / x) * (len - x))
             Logger.infoUpdate(`[${lang.toUpperCase()} TRANSLATION/EVENTS] [${generateBar(x, len, 20)} ${(x * 100 / len).toFixed(2)}%] (${TimeParser.parseToString(timeLeft, { limit: 1 })} left)`)
         }
-        
+
         writeFileSync(resultPath, JSON.stringify(cached), "utf-8")
         Logger.infoUpdate("Translations saved, now terminating threads...")
         await terminate(...workers)

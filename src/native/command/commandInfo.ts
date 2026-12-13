@@ -3,8 +3,8 @@
 * Copyright © 2026 BotForge
 */
 
-import { ClientEvents, Events } from "discord.js"
-import { ArgType, Context, NativeFunction, Return } from "../../structures"
+import { ClientEvents } from "discord.js"
+import { ArgType, Context, NativeFunction } from "../../structures"
 
 export default new NativeFunction({
     name: "$commandInfo",

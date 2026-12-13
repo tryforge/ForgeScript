@@ -26,7 +26,7 @@ export function unparseDigital(digital: string): number {
     const h = parseInt(hours ?? "0", 10)
     const m = parseInt(minutes, 10)
     const s = parseInt(seconds, 10)
-    
+
     const ms = (h * 3600000) + (m * 60000) + (s * 1000)
 
     return isNaN(ms) ? 0 : ms

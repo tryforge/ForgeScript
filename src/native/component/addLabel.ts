@@ -47,7 +47,7 @@ export default new NativeFunction({
 
         ctx.component.label = label
 
-        const code = this.data.fields![2] as IExtendedCompiledFunctionField
+        const code = this.data.fields[2] as IExtendedCompiledFunctionField
         const resolved = await this["resolveCode"](ctx, code)
         if (!this["isValidReturnType"](resolved)) return resolved
 

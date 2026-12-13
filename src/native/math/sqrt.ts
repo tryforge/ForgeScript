@@ -3,7 +3,7 @@
 * Copyright © 2026 BotForge
 */
 
-import { ArgType, NativeFunction, Return } from "../../structures"
+import { ArgType, NativeFunction } from "../../structures"
 
 export default new NativeFunction({
     name: "$sqrt",
@@ -11,7 +11,6 @@ export default new NativeFunction({
     description: "Returns the square root of a number",
     brackets: true,
     unwrap: true,
-    output: ArgType.Number,
     args: [
         {
             name: "number",
@@ -21,6 +20,7 @@ export default new NativeFunction({
             required: true,
         },
     ],
+    output: ArgType.Number,
     execute(ctx, [n]) {
         return this.success(Math.sqrt(n))
     },

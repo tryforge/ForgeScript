@@ -7,18 +7,12 @@ Object.defineProperty(exports, "__esModule", { value: true });
 const discord_js_1 = require("discord.js");
 const structures_1 = require("../../structures");
 exports.default = new structures_1.NativeFunction({
-    name: "$memberTimeoutDuration",
+    name: "$memberTimedOutUntil",
     version: "1.5.0",
-    aliases: [
-        "$timeoutDuration",
-        "$getTimeoutDuration",
-        "$timedOutUntil",
-        "$memberTimedOutUntil"
-    ],
-    description: "Returns the timeout duration of a member",
+    description: "Returns the timestamp until a member is timed out",
+    aliases: ["$timedOutUntil"],
     unwrap: true,
     brackets: false,
-    output: structures_1.ArgType.Number,
     args: [
         {
             name: "guild ID",
@@ -29,18 +23,22 @@ exports.default = new structures_1.NativeFunction({
         },
         {
             name: "user ID",
-            description: "The member to get duration for",
+            description: "The member to get timeout timestamp for",
             rest: false,
             type: structures_1.ArgType.Member,
             pointer: 0,
             required: true,
         },
     ],
+    output: structures_1.ArgType.Number,
     execute(ctx, [, user]) {
-        const member = user ?? ctx.member ?? ctx.interaction?.member;
+        const member = user ?? ctx.member;
+        const intMember = ctx.interaction?.member;
         return this.success(member instanceof discord_js_1.GuildMember
-            ? member?.communicationDisabledUntil?.getTime() ?? 0
-            : ("communication_disabled_until" in (ctx.interaction?.member ?? {}) ? new Date((ctx.interaction?.member).communication_disabled_until).getTime() : 0));
+            ? member.communicationDisabledUntil?.getTime() ?? 0
+            : ((!(intMember instanceof discord_js_1.GuildMember) && intMember?.communication_disabled_until)
+                ? new Date(intMember.communication_disabled_until).getTime()
+                : 0));
     },
 });
-//# sourceMappingURL=memberTimeoutDuration.js.map
+//# sourceMappingURL=memberTimedOutUntil.js.map

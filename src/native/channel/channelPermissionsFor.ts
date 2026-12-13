@@ -38,11 +38,12 @@ export default new NativeFunction({
             name: "separator",
             description: "The separator to use for every perm",
             rest: false,
-            type: ArgType.String
+            type: ArgType.String,
+            default: ", "
         }
     ],
     brackets: true,
-    execute(ctx, [ channel, id, sep ]) {
+    execute(ctx, [channel, id, sep]) {
         return this.success((channel as GuildTextBasedChannel).permissionsFor(id)?.toArray().join(sep ?? ", "))
     },
 })

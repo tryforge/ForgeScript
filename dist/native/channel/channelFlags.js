@@ -30,6 +30,7 @@ exports.default = new structures_1.NativeFunction({
             type: structures_1.ArgType.String,
             required: false,
             rest: false,
+            default: ", "
         },
     ],
     output: (0, array_1.default)(discord_js_1.ChannelFlags),

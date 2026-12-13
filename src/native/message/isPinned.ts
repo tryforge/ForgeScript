@@ -4,7 +4,7 @@
 */
 
 import { BaseChannel } from "discord.js"
-import { ArgType, NativeFunction, Return } from "../../structures"
+import { ArgType, NativeFunction } from "../../structures"
 
 export default new NativeFunction({
     name: "$isPinned",
@@ -28,7 +28,7 @@ export default new NativeFunction({
         {
             name: "message ID",
             pointer: 0,
-            description: "The message to check if its pinned",
+            description: "The message to check if it's pinned",
             rest: false,
             required: true,
             type: ArgType.Message,

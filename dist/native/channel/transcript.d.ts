@@ -22,6 +22,7 @@ declare const _default: NativeFunction<[{
     description: string;
     rest: false;
     type: ArgType.String;
+    default: string;
 }, {
     name: string;
     description: string;

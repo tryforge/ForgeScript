@@ -33,16 +33,21 @@ export default new NativeFunction({
         },
     ],
     async execute(ctx) {
-        const code = this.data.fields![0] as IExtendedCompiledFunctionField
+        const code = this.data.fields[0] as IExtendedCompiledFunctionField
 
         const { args, return: rt } = await this["resolveMultipleArgs"](ctx, 1, 2)
         if (!this["isValidReturnType"](rt)) return rt
-        const [ time, name ] = args
+        const [time, name] = args
 
         const c = ctx.clone(ctx.cloneRuntime())
         const data = setInterval(async () => {
             const result = await this["resolveCode"](c, code).catch(ctx.noop)
-            if (result?.error) ctx.noop(result.value)
+            if (result?.error) {
+                ctx.noop(result.value)
+                clearInterval(data)
+                if (name && ctx.client.intervals.get(name) === data)
+                    ctx.client.intervals.delete(name)
+            }
         }, time || undefined)
 
         if (name) ctx.client.intervals.set(name, data)

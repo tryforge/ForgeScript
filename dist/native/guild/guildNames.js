@@ -13,11 +13,9 @@ exports.default = new structures_1.NativeFunction({
     name: "$guildNames",
     version: "1.0.0",
     description: "Returns the server names of the bot",
+    aliases: ["$serverNames"],
     brackets: false,
-    aliases: [
-        "$serverNames"
-    ],
-    output: (0, array_1.default)(),
+    unwrap: true,
     args: [
         {
             name: "separator",
@@ -25,11 +23,12 @@ exports.default = new structures_1.NativeFunction({
             rest: false,
             required: true,
             type: structures_1.ArgType.String,
+            default: ", "
         },
     ],
-    unwrap: true,
+    output: (0, array_1.default)(),
     execute(ctx, [sep]) {
-        return this.success(ctx.client.guilds.cache.map((x) => x.name).join(sep || ", "));
+        return this.success(ctx.client.guilds.cache.map((x) => x.name).join(sep ?? ", "));
     },
 });
 //# sourceMappingURL=guildNames.js.map

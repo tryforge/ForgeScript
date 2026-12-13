@@ -9,11 +9,9 @@ export default new NativeFunction({
     name: "$escapeCode",
     version: "1.4.0",
     description: "Code inside this function will not be executed",
+    aliases: ["$esc"],
     unwrap: false,
     brackets: true,
-    aliases: [
-        "$esc"
-    ],
     args: [
         {
             name: "code",
@@ -25,7 +23,7 @@ export default new NativeFunction({
     ],
     output: ArgType.String,
     execute(ctx) {
-        const code = this.data.fields![0] as IExtendedCompiledFunctionField
+        const code = this.data.fields[0] as IExtendedCompiledFunctionField
         return this.success(code.rawValue)
     },
 })

@@ -14,7 +14,7 @@ exports.default = new structures_1.NativeFunction({
     args: [
         {
             name: "user ID",
-            description: "The user to check whether its a bot",
+            description: "The user to check whether it's a bot",
             required: true,
             rest: false,
             type: structures_1.ArgType.User,

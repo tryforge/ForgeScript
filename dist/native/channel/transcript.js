@@ -16,7 +16,6 @@ exports.default = new structures_1.NativeFunction({
     aliases: ["$channelTranscript", "$createTranscript"],
     description: "Creates a channel transcript",
     brackets: true,
-    output: (0, array_1.default)(),
     unwrap: false,
     args: [
         {
@@ -45,6 +44,7 @@ exports.default = new structures_1.NativeFunction({
             description: "The separator to use for every result",
             rest: false,
             type: structures_1.ArgType.String,
+            default: ", "
         },
         {
             name: "full",
@@ -54,6 +54,7 @@ exports.default = new structures_1.NativeFunction({
             type: structures_1.ArgType.Boolean,
         },
     ],
+    output: (0, array_1.default)(),
     async execute(ctx) {
         const { args, return: rt } = await this["resolveMultipleArgs"](ctx, 0, 1, 3, 4);
         if (!this["isValidReturnType"](rt))

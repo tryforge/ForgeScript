@@ -14,6 +14,7 @@ exports.default = new structures_1.NativeFunction({
     version: "1.0.0",
     description: "Returns select menu values",
     brackets: false,
+    unwrap: true,
     args: [
         {
             name: "index",
@@ -26,15 +27,15 @@ exports.default = new structures_1.NativeFunction({
             description: "The separator to use for each value",
             type: structures_1.ArgType.String,
             rest: false,
+            default: ", "
         },
     ],
     output: (0, array_1.default)(),
-    unwrap: true,
     execute(ctx, [index, sep]) {
         if (!ctx.isSelectMenu())
             return this.success();
         const values = ctx.interaction.values;
-        return this.success(typeof (index) === "number" ? values[index] : values.join(sep ?? ", "));
+        return this.success(typeof index === "number" ? values[index] : values.join(sep ?? ", "));
     },
 });
 //# sourceMappingURL=selectMenuValues.js.map

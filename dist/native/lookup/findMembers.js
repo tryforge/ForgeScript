@@ -17,22 +17,48 @@ exports.default = new structures_1.NativeFunction({
     brackets: true,
     unwrap: true,
     args: [
-        structures_1.Arg.requiredGuild(),
-        structures_1.Arg.requiredString("query", "The query to use"),
-        structures_1.Arg.optionalNumber("limit", "The limit of results"),
-        structures_1.Arg.optionalEnum(member_1.MemberProperty),
-        structures_1.Arg.optionalString("separator", "The separator to use for every result"),
+        {
+            name: "guild ID",
+            description: "The guild to find members on",
+            type: structures_1.ArgType.Guild,
+            rest: false,
+            required: true,
+        },
+        {
+            name: "query",
+            description: "The id, mention or member name to find",
+            rest: false,
+            type: structures_1.ArgType.String,
+            required: true,
+        },
+        {
+            name: "limit",
+            description: "The limit of results",
+            rest: false,
+            type: structures_1.ArgType.Number,
+            default: 10
+        },
+        {
+            name: "property",
+            description: "The property to return",
+            rest: false,
+            type: structures_1.ArgType.Enum,
+            enum: member_1.MemberProperty,
+            default: member_1.MemberProperty.id
+        },
+        {
+            name: "separator",
+            description: "The separator to use for every result",
+            rest: false,
+            type: structures_1.ArgType.String,
+            default: ", "
+        },
     ],
     output: (0, array_1.default)(),
     async execute(ctx, [guild, query, limit, en, sep]) {
-        limit ??= 10;
-        en ??= member_1.MemberProperty.id;
-        const search = await guild.members
-            .search({
-            limit,
-            query,
-        })
-            .catch(ctx.noop);
+        limit ||= 10;
+        en ||= member_1.MemberProperty.id;
+        const search = await guild.members.search({ limit, query }).catch(ctx.noop);
         return this.success(search?.map((x) => member_1.MemberProperties[en](x)).join(sep ?? ", "));
     },
 });

@@ -3,24 +3,24 @@
 * Copyright © 2026 BotForge
 */
 
-import { ArgType, IExtendedCompiledFunctionField, NativeFunction, Return } from "../../structures"
+import { ArgType, NativeFunction } from "../../structures"
 
 export default new NativeFunction({
     name: "$sum",
     version: "1.0.0",
-    description: "Adds multiple numbers",
+    description: "Returns the addition of multiple numbers",
     brackets: true,
     unwrap: true,
-    output: ArgType.Number,
     args: [
         {
             name: "numbers",
-            description: "Numbers to add",
+            description: "The numbers to add",
             rest: true,
             type: ArgType.Number,
             required: true,
         },
     ],
+    output: ArgType.Number,
     execute(ctx, [numbers]) {
         return this.success(numbers.reduce((x, y) => x + y))
     },

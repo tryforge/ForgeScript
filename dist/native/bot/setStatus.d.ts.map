@@ -1,1 +1,1 @@
-{"version":3,"file":"setStatus.d.ts","sourceRoot":"","sources":["../../../src/native/bot/setStatus.ts"],"names":[],"mappings":"AAKA,OAAO,EAAE,YAAY,EAAsB,MAAM,YAAY,CAAA;AAC7D,OAAO,EAAE,OAAO,EAAE,cAAc,EAAU,MAAM,kBAAkB,CAAA;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;AAElE,wBA4DE"}
+{"version":3,"file":"setStatus.d.ts","sourceRoot":"","sources":["../../../src/native/bot/setStatus.ts"],"names":[],"mappings":"AAKA,OAAO,EAAE,YAAY,EAAsB,MAAM,YAAY,CAAA;AAC7D,OAAO,EAAE,OAAO,EAAE,cAAc,EAAE,MAAM,kBAAkB,CAAA;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;AAE1D,wBA4DE"}

@@ -14,7 +14,7 @@ export default new NativeFunction({
     unwrap: true,
     args: [
         {
-            name: "code",
+            name: "invite",
             description: "The invite code",
             rest: false,
             required: true,
@@ -31,7 +31,8 @@ export default new NativeFunction({
             name: "separator",
             description: "The separator to use for each property",
             rest: false,
-            type: ArgType.String
+            type: ArgType.String,
+            default: ", "
         }
     ],
     output: [

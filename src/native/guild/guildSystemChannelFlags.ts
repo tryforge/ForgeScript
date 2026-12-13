@@ -11,9 +11,7 @@ export default new NativeFunction({
     name: "$guildSystemChannelFlags",
     version: "2.7.0",
     description: "Returns the system channel flags of a guild",
-    aliases: [
-        "$serverSystemChannelFlags"
-    ],
+    aliases: ["$serverSystemChannelFlags"],
     unwrap: true,
     brackets: false,
     args: [
@@ -29,6 +27,7 @@ export default new NativeFunction({
             description: "The separator to use for every flag",
             type: ArgType.String,
             rest: false,
+            default: ", "
         },
     ],
     output: array(GuildSystemChannelFlags),

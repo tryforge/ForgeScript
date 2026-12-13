@@ -8,16 +8,16 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
 };
 Object.defineProperty(exports, "__esModule", { value: true });
 const structures_1 = require("../../structures");
-const array_1 = __importDefault(require("../../functions/array"));
 const role_1 = require("../../properties/role");
 const findRole_1 = require("./findRole");
 const findChannels_1 = require("./findChannels");
+const array_1 = __importDefault(require("../../functions/array"));
 exports.default = new structures_1.NativeFunction({
     name: "$findRoles",
     version: "1.5.0",
     description: "Finds roles of a guild using a query",
     brackets: true,
-    output: (0, array_1.default)(),
+    unwrap: true,
     args: [
         {
             name: "guild ID",
@@ -38,19 +38,22 @@ exports.default = new structures_1.NativeFunction({
             description: "The limit of results",
             rest: false,
             type: structures_1.ArgType.Number,
+            default: 10
         },
         {
             name: "property",
             description: "The property to return",
             rest: false,
             type: structures_1.ArgType.Enum,
-            enum: role_1.RoleProperty
+            enum: role_1.RoleProperty,
+            default: role_1.RoleProperty.id
         },
         {
             name: "separator",
             description: "The separator to use for every result",
             rest: false,
             type: structures_1.ArgType.String,
+            default: ", "
         },
         {
             name: "method",
@@ -60,12 +63,12 @@ exports.default = new structures_1.NativeFunction({
             enum: findChannels_1.SearchMethodType
         },
     ],
-    unwrap: true,
+    output: (0, array_1.default)(),
     execute(ctx, [guild, query, limit, prop, sep, method]) {
         query = query.replace(findRole_1.RoleMentionCharRegex, "");
         limit ||= 10;
         prop ||= role_1.RoleProperty.id;
-        const search = guild.roles.cache.filter(role => {
+        const search = guild.roles.cache.filter((role) => {
             switch (method) {
                 case findChannels_1.SearchMethodType.startsWith:
                     return (role.id.startsWith(query) || role.name.startsWith(query));

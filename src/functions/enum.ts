@@ -3,12 +3,12 @@
 * Copyright © 2026 BotForge
 */
 
-import { EnumLike } from "../structures"
+import type { EnumLike } from "../structures"
 
-export function enumToArray(x: EnumLike) {
-    return Object.keys(x).filter((x) => isNaN(Number(x)))
+export function enumToArray(en: EnumLike) {
+    return Object.keys(en).filter((x) => isNaN(Number(x)))
 }
 
 export function resolveNumericEnum(en: EnumLike, value: string | number) {
-    return typeof(value) === "string" ? en[value as keyof typeof en] : value
+    return typeof value === "string" ? en[value as keyof typeof en] : value
 }

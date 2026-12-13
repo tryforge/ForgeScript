@@ -1,1 +1,1 @@
-{"version":3,"file":"lockThread.d.ts","sourceRoot":"","sources":["../../../src/native/channel/lockThread.ts"],"names":[],"mappings":"AAKA,OAAO,EAAE,WAAW,EAAiB,MAAM,YAAY,CAAA;AACvD,OAAO,EAAE,OAAO,EAAE,cAAc,EAAU,MAAM,kBAAkB,CAAA;;;;;;;eAiB3C,WAAW;;;;;;;AAflC,wBAgCE"}
+{"version":3,"file":"lockThread.d.ts","sourceRoot":"","sources":["../../../src/native/channel/lockThread.ts"],"names":[],"mappings":"AAKA,OAAO,EAAE,WAAW,EAAiB,MAAM,YAAY,CAAA;AACvD,OAAO,EAAE,OAAO,EAAE,cAAc,EAAE,MAAM,kBAAkB,CAAA;;;;;;;eAiBnC,WAAW;;;;;;;AAflC,wBAgCE"}

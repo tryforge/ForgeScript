@@ -4,7 +4,7 @@
 */
 
 import array from "../../functions/array"
-import { ArgType, NativeFunction, Return } from "../../structures"
+import { ArgType, NativeFunction } from "../../structures"
 
 export default new NativeFunction({
     name: "$botTags",
@@ -18,6 +18,7 @@ export default new NativeFunction({
             description: "The separator to use for every tag",
             rest: false,
             type: ArgType.String,
+            default: ", "
         },
     ],
     brackets: false,

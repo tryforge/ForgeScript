@@ -30,13 +30,14 @@ exports.default = new structures_1.NativeFunction({
             description: "The separator to use for every member",
             rest: false,
             type: structures_1.ArgType.String,
+            default: ", "
         },
     ],
     output: (0, array_1.default)(),
     unwrap: true,
     async execute(ctx, [guild, sep]) {
         guild ??= ctx.guild;
-        return this.success(guild?.roles.premiumSubscriberRole?.members.map(member => member.id).join(sep ?? ", "));
+        return this.success(guild?.roles.premiumSubscriberRole?.members.map((x) => x.id).join(sep ?? ", "));
     },
 });
 //# sourceMappingURL=guildBoosterIDs.js.map

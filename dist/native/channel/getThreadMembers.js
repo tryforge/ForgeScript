@@ -26,16 +26,17 @@ exports.default = new structures_1.NativeFunction({
         },
         {
             name: "separator",
-            description: "The separator for every id",
+            description: "The separator to use for every id",
             rest: false,
             type: structures_1.ArgType.String,
+            default: ", "
         },
     ],
     output: (0, array_1.default)(),
     async execute(ctx, [channel, sep]) {
         const thread = channel;
         const success = await thread.members.fetch().catch(ctx.noop);
-        return this.success(success && success.size ? success.map((x) => x.id).join(sep || ", ") : undefined);
+        return this.success(success && success.size ? success.map((x) => x.id).join(sep ?? ", ") : undefined);
     },
 });
 //# sourceMappingURL=getThreadMembers.js.map

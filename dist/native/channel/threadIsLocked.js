@@ -18,7 +18,7 @@ exports.default = new structures_1.NativeFunction({
     args: [
         {
             name: "channel ID",
-            description: "The thread to check if its locked",
+            description: "The thread to check if it's locked",
             rest: false,
             required: true,
             type: structures_1.ArgType.Channel,

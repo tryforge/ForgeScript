@@ -3,7 +3,7 @@
 * Copyright © 2026 BotForge
 */
 
-import { ArgType, NativeFunction, Return } from "../../structures"
+import { ArgType, NativeFunction } from "../../structures"
 
 export default new NativeFunction({
     name: "$modulo",
@@ -11,16 +11,16 @@ export default new NativeFunction({
     description: "Returns the remainder of multiple numbers",
     brackets: true,
     unwrap: true,
-    output: ArgType.Number,
     args: [
         {
             name: "numbers",
-            description: "Numbers to get their remainders",
+            description: "The numbers to get their remainders",
             rest: true,
             type: ArgType.Number,
             required: true,
         },
     ],
+    output: ArgType.Number,
     execute(ctx, [numbers]) {
         return this.success(numbers.reduce((x, y) => x % y))
     },

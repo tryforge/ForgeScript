@@ -12,26 +12,25 @@ const structures_1 = require("../../structures");
 exports.default = new structures_1.NativeFunction({
     name: "$platform",
     version: "1.0.0",
-    description: "Returns the member platforms",
-    brackets: false,
+    description: "Returns the platforms of a member",
     aliases: [
         "$memberPlatforms",
         "$platforms",
         "$memberPlatform"
     ],
+    brackets: false,
     unwrap: true,
-    output: (0, array_1.default)(),
     args: [
         {
             name: "guild ID",
-            description: "The guild id to return the member from",
+            description: "The guild to pull member from",
             rest: false,
             type: structures_1.ArgType.Guild,
             required: true,
         },
         {
             name: "user ID",
-            description: "The member id return its platform",
+            description: "The member to return its platforms",
             rest: false,
             type: structures_1.ArgType.Member,
             pointer: 0,
@@ -39,13 +38,15 @@ exports.default = new structures_1.NativeFunction({
         },
         {
             name: "separator",
-            description: "The separator for each platform",
+            description: "The separator to use for each platform",
             rest: false,
             type: structures_1.ArgType.String,
+            default: ", "
         },
     ],
+    output: (0, array_1.default)(),
     execute(ctx, [, member, sep]) {
-        return this.success(Object.keys((member ?? ctx.member)?.presence?.clientStatus ?? {}).join(sep || ", "));
+        return this.success(Object.keys((member ?? ctx.member)?.presence?.clientStatus ?? {}).join(sep ?? ", "));
     },
 });
 //# sourceMappingURL=platform.js.map
