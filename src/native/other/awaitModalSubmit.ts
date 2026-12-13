@@ -65,8 +65,9 @@ export default new NativeFunction({
                 const res = await this["resolveCondition"](
                     ctx.clone({ obj: i }),
                     this.data.fields[3] as IExtendedCompiledFunctionConditionField
-                )
-                if (res.return || res.success) {
+                ).catch(ctx.noop)
+                if (res?.error) ctx.noop(res.value)
+                if (res?.return || res?.success) {
                     return isTrue(res)
                 } else return false
             }

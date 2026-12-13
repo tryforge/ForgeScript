@@ -41,8 +41,11 @@ export default new NativeFunction({
 
         const c = ctx.clone(ctx.cloneRuntime())
         const data = setTimeout(async () => {
-            await this["resolveCode"](c, code).catch(ctx.noop)
-            if (name) ctx.client.timeouts.delete(name)
+            if (name && ctx.client.timeouts.get(name) === data)
+                ctx.client.timeouts.delete(name)
+
+            const result = await this["resolveCode"](c, code).catch(ctx.noop)
+            if (result?.error) ctx.noop(result.value)
         }, time || undefined)
 
         if (name) ctx.client.timeouts.set(name, data)
