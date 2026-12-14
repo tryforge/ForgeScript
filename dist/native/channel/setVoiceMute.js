@@ -8,12 +8,10 @@ const structures_1 = require("../../structures");
 exports.default = new structures_1.NativeFunction({
     name: "$setVoiceMute",
     version: "1.4.0",
-    description: "Mutes a member from voice channel",
+    description: "Mutes a member from a voice channel, returns bool",
+    aliases: ["$voiceMute"],
     brackets: true,
-    aliases: [
-        "$voiceMute"
-    ],
-    output: structures_1.ArgType.Boolean,
+    unwrap: true,
     args: [
         {
             name: "guild ID",
@@ -24,11 +22,11 @@ exports.default = new structures_1.NativeFunction({
         },
         {
             name: "user ID",
+            description: "The user to mute",
             rest: false,
             required: true,
             type: structures_1.ArgType.Member,
             pointer: 0,
-            description: "The user to mute"
         },
         {
             name: "reason",
@@ -38,7 +36,7 @@ exports.default = new structures_1.NativeFunction({
             type: structures_1.ArgType.String
         }
     ],
-    unwrap: true,
+    output: structures_1.ArgType.Boolean,
     async execute(ctx, [, member, reason]) {
         return this.success(!!(await member.voice.setMute(true, reason || ctx.reason).catch(ctx.noop)));
     },

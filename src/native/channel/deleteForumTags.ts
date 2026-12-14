@@ -3,7 +3,7 @@
 * Copyright © 2026 BotForge
 */
 
-import { BaseChannel, ThreadOnlyChannel } from "discord.js"
+import type { BaseChannel, ThreadOnlyChannel } from "discord.js"
 import { ArgType, NativeFunction } from "../../structures"
 
 export default new NativeFunction({
@@ -32,7 +32,7 @@ export default new NativeFunction({
         },
     ],
     output: ArgType.Boolean,
-    async execute(ctx, [ channel, tags ]) {
+    async execute(ctx, [channel, tags]) {
         const forum = channel as ThreadOnlyChannel
         const newTags = forum.availableTags.filter((x) => !tags.some((tag) => x.id === tag.id))
         return this.success(!!(await forum.setAvailableTags(newTags).catch(ctx.noop)))

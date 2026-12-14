@@ -9,7 +9,7 @@ const structures_1 = require("../../structures");
 exports.default = new structures_1.NativeFunction({
     name: "$setDefaultSortOrder",
     version: "2.2.0",
-    description: "Sets a forum's default sort order of posts",
+    description: "Sets a forum's default sort order of posts, returns bool",
     unwrap: true,
     brackets: true,
     args: [

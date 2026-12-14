@@ -3,19 +3,16 @@
 * Copyright © 2026 BotForge
 */
 
-import { BaseChannel, TextChannel } from "discord.js"
+import type { BaseChannel, TextChannel } from "discord.js"
 import { ArgType, NativeFunction } from "../../structures"
 
 export default new NativeFunction({
     name: "$lastPinTimestamp",
     version: "1.5.0",
-    aliases: [
-        "$channelLastPinTimestamp"
-    ],
+    description: "Returns the latest pin timestamp of a channel",
+    aliases: ["$channelLastPinTimestamp"],
     unwrap: true,
     brackets: false,
-    output: ArgType.Number,
-    description: "Returns the latest pin timestamp of a channel",
     args: [
         {
             name: "channel ID",
@@ -26,8 +23,9 @@ export default new NativeFunction({
             check: (i: BaseChannel) => "lastPinTimestamp" in i
         },
     ],
-    async execute(ctx, [ch]) {
+    output: ArgType.Number,
+    execute(ctx, [ch]) {
         ch ??= ctx.channel!
-        return this.success((ch as TextChannel).lastPinTimestamp)
+        return this.success((ch as TextChannel)?.lastPinTimestamp)
     },
 })

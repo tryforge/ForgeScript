@@ -8,13 +8,10 @@ const structures_1 = require("../../structures");
 exports.default = new structures_1.NativeFunction({
     name: "$lastPinTimestamp",
     version: "1.5.0",
-    aliases: [
-        "$channelLastPinTimestamp"
-    ],
+    description: "Returns the latest pin timestamp of a channel",
+    aliases: ["$channelLastPinTimestamp"],
     unwrap: true,
     brackets: false,
-    output: structures_1.ArgType.Number,
-    description: "Returns the latest pin timestamp of a channel",
     args: [
         {
             name: "channel ID",
@@ -25,9 +22,10 @@ exports.default = new structures_1.NativeFunction({
             check: (i) => "lastPinTimestamp" in i
         },
     ],
-    async execute(ctx, [ch]) {
+    output: structures_1.ArgType.Number,
+    execute(ctx, [ch]) {
         ch ??= ctx.channel;
-        return this.success(ch.lastPinTimestamp);
+        return this.success(ch?.lastPinTimestamp);
     },
 });
 //# sourceMappingURL=lastPinTimestamp.js.map

@@ -1,1 +1,1 @@
-{"version":3,"file":"lastMessageID.d.ts","sourceRoot":"","sources":["../../../src/native/channel/lastMessageID.ts"],"names":[],"mappings":"AAKA,OAAO,EAAE,WAAW,EAAiC,MAAM,YAAY,CAAA;AACvE,OAAO,EAAE,OAAO,EAAE,cAAc,EAAE,MAAM,kBAAkB,CAAA;;;;;;;eAmBnC,WAAW;;;;;;;;AAjBlC,wBAmCE"}
+{"version":3,"file":"lastMessageID.d.ts","sourceRoot":"","sources":["../../../src/native/channel/lastMessageID.ts"],"names":[],"mappings":"AAKA,OAAO,KAAK,EAAE,WAAW,EAAiC,MAAM,YAAY,CAAA;AAC5E,OAAO,EAAE,OAAO,EAAE,cAAc,EAAE,MAAM,kBAAkB,CAAA;;;;;;;eAgBnC,WAAW;;;;;;;;AAdlC,wBAiCE"}

@@ -11,7 +11,6 @@ exports.default = new structures_1.NativeFunction({
     description: "Removes a member from a thread, returns bool",
     brackets: true,
     unwrap: true,
-    output: structures_1.ArgType.Boolean,
     args: [
         {
             name: "guild ID",
@@ -30,17 +29,16 @@ exports.default = new structures_1.NativeFunction({
         },
         {
             name: "user ID",
-            pointer: 0,
             description: "The member to remove",
+            pointer: 0,
             rest: false,
             required: true,
             type: structures_1.ArgType.Member,
         },
     ],
+    output: structures_1.ArgType.Boolean,
     async execute(ctx, [, channel, member]) {
-        const thread = channel;
-        const success = await thread.members.remove(member.id).catch(ctx.noop);
-        return this.success(!!success);
+        return this.success(!!(await channel.members.remove(member.id).catch(ctx.noop)));
     },
 });
 //# sourceMappingURL=removeThreadMember.js.map

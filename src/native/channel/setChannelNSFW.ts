@@ -3,7 +3,7 @@
 * Copyright © 2026 BotForge
 */
 
-import { BaseChannel, TextChannel } from "discord.js"
+import type { BaseChannel, TextChannel } from "discord.js"
 import { ArgType, NativeFunction } from "../../structures"
 
 export default new NativeFunction({
@@ -12,7 +12,6 @@ export default new NativeFunction({
     description: "Sets a channel nsfw state, returns bool",
     brackets: true,
     unwrap: true,
-    output: ArgType.Boolean,
     args: [
         {
             name: "channel ID",
@@ -24,12 +23,14 @@ export default new NativeFunction({
         },
         {
             name: "state",
-            description: "The state to set",
+            description: "The state to set, omit to enable",
             rest: false,
             type: ArgType.Boolean,
+            default: true
         },
     ],
+    output: ArgType.Boolean,
     async execute(ctx, [channel, state]) {
-        return this.success(!!(await (channel as TextChannel).setNSFW(state || false, ctx.reason).catch(ctx.noop)))
+        return this.success(!!(await (channel as TextChannel).setNSFW(state ?? true, ctx.reason).catch(ctx.noop)))
     },
 })

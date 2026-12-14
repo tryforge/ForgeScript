@@ -24,7 +24,7 @@ export default new NativeFunction({
     ],
     output: ArgType.Message,
     async execute(ctx, [channel]) {
-        const thread = (channel ?? ctx.channel) as ThreadChannel
+        const thread = (channel ?? ctx.channel) as ThreadChannel | null
         if (!thread?.isThread()) return this.success()
 
         const message = await thread.fetchStarterMessage().catch(ctx.noop)

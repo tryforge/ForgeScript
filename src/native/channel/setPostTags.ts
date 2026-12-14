@@ -3,7 +3,7 @@
 * Copyright © 2026 BotForge
 */
 
-import { BaseChannel, ThreadChannel } from "discord.js"
+import type { BaseChannel, ThreadChannel } from "discord.js"
 import { ArgType, NativeFunction } from "../../structures"
 
 export default new NativeFunction({
@@ -11,15 +11,15 @@ export default new NativeFunction({
     version: "2.5.0",
     description: "Sets tags to a forum post, returns bool",
     unwrap: true,
-    output: ArgType.Boolean,
+    brackets: true,
     args: [
         {
             name: "channel ID",
+            description: "The post to set tags on",
             rest: false,
             required: true,
             type: ArgType.Channel,
             check: (i: BaseChannel) => i.isThread(),
-            description: "The post to set tags on",
         },
         {
             name: "reason",
@@ -34,9 +34,10 @@ export default new NativeFunction({
             type: ArgType.String,
         }
     ],
-    brackets: true,
-    async execute(ctx, [ channel, reason, tags ]) {
-        const post = channel as ThreadChannel
-        return this.success(!!(await post.setAppliedTags(tags, reason || ctx.reason).catch(ctx.noop)))
+    output: ArgType.Boolean,
+    async execute(ctx, [channel, reason, tags]) {
+        return this.success(
+            !!(await (channel as ThreadChannel).setAppliedTags(tags, reason || ctx.reason).catch(ctx.noop))
+        )
     },
 })

@@ -10,8 +10,8 @@ import { ArgType, IExtendedCompiledFunctionField, NativeFunction } from "../../s
 export default new NativeFunction({
     name: "$transcript",
     version: "1.4.0",
-    aliases: ["$channelTranscript", "$createTranscript"],
     description: "Creates a channel transcript",
+    aliases: ["$channelTranscript", "$createTranscript"],
     brackets: true,
     unwrap: false,
     args: [

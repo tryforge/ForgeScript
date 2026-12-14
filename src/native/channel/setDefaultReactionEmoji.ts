@@ -3,14 +3,14 @@
 * Copyright © 2026 BotForge
 */
 
-import { BaseChannel, DefaultReactionEmoji, ThreadOnlyChannel } from "discord.js"
+import type { BaseChannel, DefaultReactionEmoji, ThreadOnlyChannel } from "discord.js"
 import { ArgType, NativeFunction } from "../../structures"
 import { parseSingleEmoji } from "../../functions/parseSingleEmoji"
 
 export default new NativeFunction({
     name: "$setDefaultReactionEmoji",
     version: "2.2.0",
-    description: "Sets a forum's default reaction emoji for posts",
+    description: "Sets a forum's default reaction emoji for posts, returns bool",
     unwrap: true,
     brackets: true,
     args: [
@@ -36,7 +36,7 @@ export default new NativeFunction({
         }
     ],
     output: ArgType.Boolean,
-    async execute(ctx, [ chan, emoji, reason ]) {
+    async execute(ctx, [chan, emoji, reason]) {
         return this.success(!!(await (chan as ThreadOnlyChannel).setDefaultReactionEmoji(
             parseSingleEmoji(ctx, emoji) as DefaultReactionEmoji,
             reason || ctx.reason

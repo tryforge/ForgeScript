@@ -3,7 +3,7 @@
 * Copyright © 2026 BotForge
 */
 
-import { BaseChannel, TextChannel } from "discord.js"
+import type { BaseChannel, GuildChannel } from "discord.js"
 import { ArgType, NativeFunction } from "../../structures"
 
 export default new NativeFunction({
@@ -12,7 +12,6 @@ export default new NativeFunction({
     description: "Sets a channel name, returns bool",
     brackets: true,
     unwrap: true,
-    output: ArgType.Boolean,
     args: [
         {
             name: "channel ID",
@@ -30,7 +29,8 @@ export default new NativeFunction({
             type: ArgType.String,
         },
     ],
+    output: ArgType.Boolean,
     async execute(ctx, [channel, name]) {
-        return this.success(!!(await (channel as TextChannel).setName(name, ctx.reason).catch(ctx.noop)))
+        return this.success(!!(await (channel as GuildChannel).setName(name, ctx.reason).catch(ctx.noop)))
     },
 })

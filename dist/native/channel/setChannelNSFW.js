@@ -11,7 +11,6 @@ exports.default = new structures_1.NativeFunction({
     description: "Sets a channel nsfw state, returns bool",
     brackets: true,
     unwrap: true,
-    output: structures_1.ArgType.Boolean,
     args: [
         {
             name: "channel ID",
@@ -23,13 +22,15 @@ exports.default = new structures_1.NativeFunction({
         },
         {
             name: "state",
-            description: "The state to set",
+            description: "The state to set, omit to enable",
             rest: false,
             type: structures_1.ArgType.Boolean,
+            default: true
         },
     ],
+    output: structures_1.ArgType.Boolean,
     async execute(ctx, [channel, state]) {
-        return this.success(!!(await channel.setNSFW(state || false, ctx.reason).catch(ctx.noop)));
+        return this.success(!!(await channel.setNSFW(state ?? true, ctx.reason).catch(ctx.noop)));
     },
 });
 //# sourceMappingURL=setChannelNSFW.js.map
