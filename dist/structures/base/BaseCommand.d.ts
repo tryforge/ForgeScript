@@ -4,7 +4,7 @@ import { Context } from "..";
 export type CommandType = keyof ClientEvents;
 export type RawExecutableCode = (ctx: Context) => Promise<unknown[] | null>;
 export declare const COMMAND_INTERACTION_TYPES: readonly ["button", "modal", "slashCommand", "autocomplete", "contextMenu", "userContextMenu", "messageContextMenu", "selectMenu", "userSelectMenu", "roleSelectMenu", "channelSelectMenu", "mentionableSelectMenu", "activityCommand", "messageComponent"];
-export type CommandInteractionTypes = typeof COMMAND_INTERACTION_TYPES[number];
+export type CommandInteractionTypes = (typeof COMMAND_INTERACTION_TYPES)[number];
 export declare enum PrefixMode {
     /**
      * The command requires a prefix to be executed. This is the default mode.

@@ -260,7 +260,7 @@ export class CompiledFunction<
 
     private resolveNumber(ctx: Context, arg: IArg, str: string, ref: Array<unknown>) {
         const value = Number(str)
-        if (isNaN(value as number)) return
+        if (isNaN(value)) return
         return value
     }
 
@@ -288,7 +288,7 @@ export class CompiledFunction<
     private resolveTime(ctx: Context, arg: IArg, str: string, ref: Array<unknown>) {
         try {
             return !isNaN(Number(str)) ? Number(str) : TimeParser.parseToMS(str)
-        } catch (error: any) {
+        } catch {
             return
         }
     }
@@ -549,7 +549,7 @@ export class CompiledFunction<
         return this.fn.data.execute.call(this, ctx, args.value ?? [])
     }
 
-    protected isValidReturnType(rt: Return) {
+    protected isValidReturnType(rt: Return): rt is Return<ReturnType.Success> {
         return rt.success
     }
 
@@ -597,7 +597,11 @@ export class CompiledFunction<
     }
 
     public successJSON(value: ReturnValue<ReturnType.Success>) {
-        return this.success(typeof value !== "string" ? JSON.stringify(value, (key, val) => (typeof val === "bigint" ? val.toString() : val), 4) : value)
+        return this.success(
+            typeof value !== "string"
+                ? JSON.stringify(value, (_, val) => (typeof val === "bigint" ? val.toString() : val), 4)
+                : value
+        )
     }
 
     public successFormatted(value: ReturnValue<ReturnType.Success>) {
@@ -609,6 +613,13 @@ export class CompiledFunction<
     }
 
     public success(value: ReturnValue<ReturnType.Success> = null) {
-        return new Return(ReturnType.Success, this.data.negated ? null : this.data.count !== null && typeof value === "string" ? (value !== "" ? value.split(this.data.count).length : 0) : value)
+        return new Return(
+            ReturnType.Success,
+            this.data.negated
+                ? null
+                : this.data.count !== null && typeof value === "string"
+                    ? (value !== "" ? value.split(this.data.count).length : 0)
+                    : value
+        )
     }
 }

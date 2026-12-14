@@ -3,8 +3,8 @@
 * Copyright © 2026 BotForge
 */
 
-import { ClientEvents, GatewayIntentsString } from "discord.js"
-import { type ForgeClient } from "../../core/ForgeClient"
+import type { GatewayIntentsString } from "discord.js"
+import type { ForgeClient } from "../../core/ForgeClient"
 
 export type AssertArgs<T> = T extends unknown[] ? T : never
 
@@ -18,7 +18,7 @@ export interface IEvent<Events, T extends keyof Events> {
 }
 
 export class BaseEventHandler<Events = Record<string, unknown[]>, T extends keyof Events = keyof Events> {
-    public constructor(public readonly data: IEvent<Events, T>) {}
+    public constructor(public readonly data: IEvent<Events, T>) { }
 
     public get listener() {
         return this.data.listener
@@ -32,5 +32,5 @@ export class BaseEventHandler<Events = Record<string, unknown[]>, T extends keyo
         return this.data.name
     }
 
-    public register(client: ForgeClient) {}
+    public register(client: ForgeClient) { }
 }

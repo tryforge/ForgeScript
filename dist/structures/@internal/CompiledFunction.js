@@ -206,7 +206,7 @@ class CompiledFunction {
         try {
             return !isNaN(Number(str)) ? Number(str) : constants_1.TimeParser.parseToMS(str);
         }
-        catch (error) {
+        catch {
             return;
         }
     }
@@ -464,7 +464,9 @@ class CompiledFunction {
         return new Return_1.Return(Return_1.ReturnType.Continue, null);
     }
     successJSON(value) {
-        return this.success(typeof value !== "string" ? JSON.stringify(value, (key, val) => (typeof val === "bigint" ? val.toString() : val), 4) : value);
+        return this.success(typeof value !== "string"
+            ? JSON.stringify(value, (_, val) => (typeof val === "bigint" ? val.toString() : val), 4)
+            : value);
     }
     successFormatted(value) {
         return this.success(typeof value !== "string" ? (0, util_1.inspect)(value, { depth: Infinity }) : value);
@@ -473,7 +475,11 @@ class CompiledFunction {
         return new Return_1.Return(Return_1.ReturnType.Success, value);
     }
     success(value = null) {
-        return new Return_1.Return(Return_1.ReturnType.Success, this.data.negated ? null : this.data.count !== null && typeof value === "string" ? (value !== "" ? value.split(this.data.count).length : 0) : value);
+        return new Return_1.Return(Return_1.ReturnType.Success, this.data.negated
+            ? null
+            : this.data.count !== null && typeof value === "string"
+                ? (value !== "" ? value.split(this.data.count).length : 0)
+                : value);
     }
 }
 exports.CompiledFunction = CompiledFunction;
