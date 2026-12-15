@@ -8,14 +8,10 @@ import { ArgType, NativeFunction } from "../../structures"
 export default new NativeFunction({
     name: "$pruneMembers",
     version: "1.5.0",
-    aliases: [
-        "$prune",
-        "$membersPrune"
-    ],
     description: "Prunes inactive members from the guild, returns number of kicked members",
+    aliases: ["$prune", "$membersPrune"],
     unwrap: true,
     brackets: true,
-    output: ArgType.Number,
     args: [
         {
             name: "guild ID",
@@ -47,16 +43,18 @@ export default new NativeFunction({
             description: "The roles to include when pruning",
             rest: true,
             type: ArgType.Role,
+            pointer: 0,
         },
     ],
-    async execute(ctx, [ guild, days, dry, reason, roles ]) {
+    output: ArgType.Number,
+    async execute(ctx, [guild, days, dry, reason, roles]) {
         return this.success(
             (await guild.members
                 .prune({
                     count: true,
                     days: days || 7,
                     dry: dry || false,
-                    roles: roles,
+                    roles: roles.filter(Boolean),
                     reason: reason || ctx.reason,
                 }).catch(ctx.noop))
         )

@@ -3,37 +3,34 @@
 * Copyright © 2026 BotForge
 */
 
-import { BaseChannel, TextChannel } from "discord.js"
+import type { BaseChannel, TextChannel } from "discord.js"
 import { ArgType, NativeFunction } from "../../structures"
 
 export default new NativeFunction({
     name: "$deleteMessage",
     version: "1.0.0",
+    description: "Deletes given messages, returns the count of messages deleted",
+    aliases: ["$deleteMessages"],
     brackets: true,
     unwrap: true,
-    output: ArgType.Number,
-    aliases: [
-        "$deleteMessages"
-    ],
-    description: "Deletes given messages, returns the count of messages deleted",
     args: [
         {
             name: "channel ID",
             description: "The channel to delete this message from",
             rest: false,
             required: true,
-            check: (i: BaseChannel) => i.isTextBased(),
             type: ArgType.Channel,
+            check: (i: BaseChannel) => i.isTextBased(),
         },
         {
             name: "messages",
             description: "The message ids to delete",
             rest: true,
             required: true,
-            pointer: 0,
             type: ArgType.String,
         },
     ],
+    output: ArgType.Number,
     async execute(ctx, [channel, messages]) {
         const ch = (channel as TextChannel)
         if (!messages.length) return this.success(0)

@@ -35,6 +35,7 @@ export default new NativeFunction({
             required: true,
             rest: false,
             type: ArgType.Member,
+            pointer: 0,
         },
         {
             name: "type",

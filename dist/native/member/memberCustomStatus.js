@@ -36,6 +36,7 @@ exports.default = new structures_1.NativeFunction({
             required: true,
             rest: false,
             type: structures_1.ArgType.Member,
+            pointer: 0,
         },
         {
             name: "type",

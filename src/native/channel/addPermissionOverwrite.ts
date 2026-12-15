@@ -17,18 +17,16 @@ export default new NativeFunction({
         {
             name: "roleOrUser",
             description: "The role or member to set perms for",
-            type: ArgType.RoleOrUser,
             rest: false,
             required: true,
-            pointer: 0,
-            pointerProperty: "guild"
+            type: ArgType.RoleOrUser,
         },
         {
             name: "perms",
             description: "The permissions to allow or disallow, (+,-)Perm",
-            type: ArgType.OverwritePermission,
             rest: true,
             required: true,
+            type: ArgType.OverwritePermission,
             enum: PermissionFlagsBits
         }
     ],

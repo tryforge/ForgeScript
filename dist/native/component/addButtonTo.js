@@ -6,11 +6,10 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 const discord_js_1 = require("discord.js");
 const structures_1 = require("../../structures");
-const enum_1 = require("../../functions/enum");
 exports.default = new structures_1.NativeFunction({
     name: "$addButtonTo",
     version: "1.5.0",
-    description: "Adds a button component to the newest row in a message",
+    description: "Adds a button component to the newest row in a message, returns bool",
     unwrap: true,
     brackets: true,
     args: [
@@ -33,40 +32,39 @@ exports.default = new structures_1.NativeFunction({
             name: "custom ID",
             description: "The custom id for this component",
             rest: false,
-            type: structures_1.ArgType.String,
             required: true,
+            type: structures_1.ArgType.String,
         },
         {
             name: "label",
             description: "The button label",
             rest: false,
-            type: structures_1.ArgType.String,
             required: true,
+            type: structures_1.ArgType.String,
         },
         {
             name: "style",
             description: "The style for this button",
-            enum: discord_js_1.ButtonStyle,
-            type: structures_1.ArgType.Enum,
-            required: true,
             rest: false,
+            required: true,
+            type: structures_1.ArgType.Enum,
+            enum: discord_js_1.ButtonStyle,
         },
         {
             name: "emoji",
+            description: "The emoji for this button",
             rest: false,
             type: structures_1.ArgType.String,
-            description: "The emoji for this button",
         },
         {
             name: "disabled",
+            description: "Whether to disable the button",
             rest: false,
             type: structures_1.ArgType.Boolean,
-            description: "Whether to disable the button",
         },
     ],
     output: structures_1.ArgType.Boolean,
     async execute(ctx, [, m, id, label, style, emoji, disabled]) {
-        style = (0, enum_1.resolveNumericEnum)(discord_js_1.ButtonStyle, style);
         const btn = new discord_js_1.ButtonBuilder()
             .setDisabled(disabled || false)
             .setStyle(style);
@@ -81,11 +79,11 @@ exports.default = new structures_1.NativeFunction({
             if (emoji)
                 btn.setEmoji(emoji);
         }
-        const components = m.components.map(x => (0, discord_js_1.createComponentBuilder)(x.toJSON()));
+        const components = m.components.map((x) => (0, discord_js_1.createComponentBuilder)(x.toJSON()));
         const comp = components.at(-1);
-        if (comp instanceof discord_js_1.ActionRowBuilder)
+        if (comp && "addComponents" in comp)
             comp.addComponents(btn);
-        return this.success(!!(await m.edit({ components: components.map(x => x.toJSON()) }).catch(ctx.noop)));
+        return this.success(!!(await m.edit({ components: components.map((x) => x.toJSON()) }).catch(ctx.noop)));
     },
 });
 //# sourceMappingURL=addButtonTo.js.map

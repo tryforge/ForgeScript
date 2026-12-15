@@ -25,7 +25,6 @@ export default new NativeFunction({
             rest: false,
             required: true,
             type: ArgType.String,
-            pointer: 2,
         },
         {
             name: "flags",

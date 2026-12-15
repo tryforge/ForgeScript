@@ -5,7 +5,6 @@
 
 import { ActionRowBuilder, ButtonBuilder, ButtonStyle, ContainerBuilder } from "discord.js"
 import { ArgType, NativeFunction } from "../../structures"
-import { resolveNumericEnum } from "../../functions/enum"
 
 export default new NativeFunction({
     name: "$editButton",
@@ -18,15 +17,15 @@ export default new NativeFunction({
             name: "custom ID",
             description: "The custom id to find the component",
             rest: false,
-            type: ArgType.String,
             required: true,
+            type: ArgType.String,
         },
         {
             name: "new custom ID",
             description: "The new custom id for this component",
             rest: false,
-            type: ArgType.String,
             required: true,
+            type: ArgType.String,
         },
         {
             name: "label",
@@ -37,21 +36,21 @@ export default new NativeFunction({
         {
             name: "style",
             description: "The new style for this button",
-            enum: ButtonStyle,
-            type: ArgType.Enum,
             rest: false,
+            type: ArgType.Enum,
+            enum: ButtonStyle,
         },
         {
             name: "emoji",
+            description: "The new emoji for this button",
             rest: false,
             type: ArgType.String,
-            description: "The new emoji for this button",
         },
         {
             name: "disabled",
+            description: "Whether to disable the button",
             rest: false,
             type: ArgType.Boolean,
-            description: "Whether to disable the button",
         },
     ],
     execute(ctx, [oldId, id, label, style, emoji, disabled]) {
@@ -69,7 +68,7 @@ export default new NativeFunction({
         ) as ButtonBuilder
 
         if (!btn) return this.success()
-        style = (style ? resolveNumericEnum(ButtonStyle, style) : btn.data.style)
+        style ||= btn.data.style!
 
         if (label) btn.setLabel(label)
         if (style) btn.setStyle(style)

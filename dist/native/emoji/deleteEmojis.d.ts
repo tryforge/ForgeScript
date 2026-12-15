@@ -9,9 +9,8 @@ declare const _default: NativeFunction<[{
     name: string;
     description: string;
     rest: true;
-    pointer: number;
     required: true;
-    type: ArgType.GuildEmoji;
+    type: ArgType.String;
 }], true, true>;
 export default _default;
 //# sourceMappingURL=deleteEmojis.d.ts.map

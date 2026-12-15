@@ -2,17 +2,15 @@ import { ArgType, NativeFunction } from "../../structures";
 declare const _default: NativeFunction<[{
     name: string;
     description: string;
-    type: ArgType.RoleOrUser;
     rest: false;
     required: true;
-    pointer: number;
-    pointerProperty: string;
+    type: ArgType.RoleOrUser;
 }, {
     name: string;
     description: string;
-    type: ArgType.OverwritePermission;
     rest: true;
     required: true;
+    type: ArgType.OverwritePermission;
     enum: {
         readonly CreateInstantInvite: bigint;
         readonly KickMembers: bigint;

@@ -3,14 +3,13 @@
 * Copyright © 2026 BotForge
 */
 
-import { ActionRowBuilder, ButtonBuilder, ButtonStyle, createComponentBuilder } from "discord.js"
+import { ButtonBuilder, ButtonStyle, createComponentBuilder } from "discord.js"
 import { ArgType, NativeFunction } from "../../structures"
-import { resolveNumericEnum } from "../../functions/enum"
 
 export default new NativeFunction({
     name: "$addButtonTo",
     version: "1.5.0",
-    description: "Adds a button component to the newest row in a message",
+    description: "Adds a button component to the newest row in a message, returns bool",
     unwrap: true,
     brackets: true,
     args: [
@@ -33,41 +32,39 @@ export default new NativeFunction({
             name: "custom ID",
             description: "The custom id for this component",
             rest: false,
-            type: ArgType.String,
             required: true,
+            type: ArgType.String,
         },
         {
             name: "label",
             description: "The button label",
             rest: false,
-            type: ArgType.String,
             required: true,
+            type: ArgType.String,
         },
         {
             name: "style",
             description: "The style for this button",
-            enum: ButtonStyle,
-            type: ArgType.Enum,
-            required: true,
             rest: false,
+            required: true,
+            type: ArgType.Enum,
+            enum: ButtonStyle,
         },
         {
             name: "emoji",
+            description: "The emoji for this button",
             rest: false,
             type: ArgType.String,
-            description: "The emoji for this button",
         },
         {
             name: "disabled",
+            description: "Whether to disable the button",
             rest: false,
             type: ArgType.Boolean,
-            description: "Whether to disable the button",
         },
     ],
     output: ArgType.Boolean,
     async execute(ctx, [, m, id, label, style, emoji, disabled]) {
-        style = resolveNumericEnum(ButtonStyle, style)
-
         const btn = new ButtonBuilder()
             .setDisabled(disabled || false)
             .setStyle(style)
@@ -81,12 +78,12 @@ export default new NativeFunction({
             if (emoji) btn.setEmoji(emoji)
         }
 
-        const components = m.components.map(x => createComponentBuilder(x.toJSON()))
+        const components = m.components.map((x) => createComponentBuilder(x.toJSON()))
         const comp = components.at(-1)
-        if (comp instanceof ActionRowBuilder) comp.addComponents(btn)
+        if (comp && "addComponents" in comp) comp.addComponents(btn)
 
         return this.success(
-            !!(await m.edit({ components: components.map(x => x.toJSON()) }).catch(ctx.noop))
+            !!(await m.edit({ components: components.map((x) => x.toJSON()) }).catch(ctx.noop))
         )
     },
 })

@@ -3,15 +3,15 @@
 * Copyright © 2026 BotForge
 */
 
-import { ArgType, NativeFunction } from "../../structures"
+import { parseEmoji } from "discord.js"
+import { ArgType, CompiledFunction, NativeFunction } from "../../structures"
 
 export default new NativeFunction({
     name: "$deleteEmojis",
     version: "1.0.0",
+    description: "Deletes given emojis from a guild, returns the count of emotes deleted",
     brackets: true,
     unwrap: true,
-    output: ArgType.Number,
-    description: "Deletes given emojis from a guild, returns the count of emotes deleted",
     args: [
         {
             name: "guild ID",
@@ -24,16 +24,17 @@ export default new NativeFunction({
             name: "emojis",
             description: "The emojis to delete",
             rest: true,
-            pointer: 0,
             required: true,
-            type: ArgType.GuildEmoji,
+            type: ArgType.String,
         },
     ],
-    async execute(ctx, [, emotes]) {
+    output: ArgType.Number,
+    async execute(ctx, [guild, emotes]) {
         let count = 0
         for (let i = 0, len = emotes.length; i < len; i++) {
             const emote = emotes[i]
-            const success = await emote.delete(ctx.reason).catch(ctx.noop)
+            const id = CompiledFunction.CDNIdRegex.exec(emote)?.[2] ?? parseEmoji(emote)?.id ?? emote
+            const success = await guild.emojis.delete(id, ctx.reason).then(() => true).catch(ctx.noop)
             if (success) count++
         }
 
