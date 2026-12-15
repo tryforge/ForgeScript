@@ -8,12 +8,12 @@ import { ArgType, NativeFunction } from "../../structures"
 export default new NativeFunction({
     name: "$ping",
     version: "1.0.0",
-    description: "The current bot ping",
-    unwrap: false,
+    description: "Returns the current client ping",
     aliases: [
         "$clientPing",
         "$botPing"
     ],
+    unwrap: false,
     output: ArgType.Number,
     execute(ctx) {
         return this.success(ctx.client.ws.ping)

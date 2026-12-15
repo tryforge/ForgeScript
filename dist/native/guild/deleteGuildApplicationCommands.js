@@ -11,11 +11,18 @@ exports.default = new structures_1.NativeFunction({
     description: "Deletes all guild commands of your bot from a guild",
     unwrap: true,
     brackets: false,
-    args: [structures_1.Arg.requiredGuild(undefined, "The guild to delete commands from")],
+    args: [
+        {
+            name: "guild ID",
+            description: "The guild to delete commands from",
+            rest: false,
+            required: true,
+            type: structures_1.ArgType.Guild,
+        },
+    ],
     output: structures_1.ArgType.Boolean,
-    async execute(ctx, [g]) {
-        g ??= ctx.guild;
-        return this.success(!!(await g.commands.set([]).catch(ctx.noop)));
+    async execute(ctx, [guild]) {
+        return this.success(!!(await (guild ?? ctx.guild)?.commands.set([]).catch(ctx.noop)));
     },
 });
 //# sourceMappingURL=deleteGuildApplicationCommands.js.map

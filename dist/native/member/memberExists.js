@@ -11,7 +11,6 @@ exports.default = new structures_1.NativeFunction({
     description: "Returns whether a member id exists on a guild",
     unwrap: true,
     brackets: true,
-    output: structures_1.ArgType.Boolean,
     args: [
         {
             name: "guild ID",
@@ -28,6 +27,7 @@ exports.default = new structures_1.NativeFunction({
             type: structures_1.ArgType.String,
         },
     ],
+    output: structures_1.ArgType.Boolean,
     async execute(ctx, [guild, id]) {
         return this.success(structures_1.CompiledFunction.IdRegex.test(id) && (await guild.members.fetch(id).catch(() => false)) !== false);
     },

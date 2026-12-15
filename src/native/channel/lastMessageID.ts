@@ -3,7 +3,7 @@
 * Copyright © 2026 BotForge
 */
 
-import type { BaseChannel, TextBasedChannel, TextChannel } from "discord.js"
+import type { BaseChannel, TextBasedChannel } from "discord.js"
 import { ArgType, NativeFunction } from "../../structures"
 
 export default new NativeFunction({
@@ -31,12 +31,12 @@ export default new NativeFunction({
         }
     ],
     output: ArgType.Message,
-    async execute(ctx, [ch, user]) {
-        ch ??= ctx.channel!
+    async execute(ctx, [channel, user]) {
+        const chan = (channel ?? ctx.channel) as TextBasedChannel | null
         if (user) {
-            const messages = await (ch as TextBasedChannel)?.messages.fetch({ limit: 100 }).catch(ctx.noop)
+            const messages = await chan?.messages.fetch({ limit: 100 }).catch(ctx.noop)
             return this.success(messages ? messages.find((x) => x.author.id === user.id)?.id : null)
         }
-        return this.success((ch as TextChannel)?.lastMessageId)
+        return this.success(chan?.lastMessageId)
     },
 })

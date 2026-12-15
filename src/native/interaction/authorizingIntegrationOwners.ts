@@ -32,7 +32,10 @@ export default new NativeFunction({
         ArgType.Guild
     ],
     execute(ctx, [type]) {
-        const owners = ctx.interaction && "authorizingIntegrationOwners" in ctx.interaction ? ctx.interaction.authorizingIntegrationOwners : undefined
-        return this.successJSON(owners && this.hasFields ? owners[type] : owners)
+        const owners = ctx.interaction && "authorizingIntegrationOwners" in ctx.interaction
+            ? ctx.interaction.authorizingIntegrationOwners
+            : null
+
+        return this.successJSON(owners && type ? owners[type] : owners)
     },
 })

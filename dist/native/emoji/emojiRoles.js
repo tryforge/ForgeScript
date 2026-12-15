@@ -7,8 +7,9 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
     return (mod && mod.__esModule) ? mod : { "default": mod };
 };
 Object.defineProperty(exports, "__esModule", { value: true });
-const array_1 = __importDefault(require("../../functions/array"));
+const discord_js_1 = require("discord.js");
 const structures_1 = require("../../structures");
+const array_1 = __importDefault(require("../../functions/array"));
 exports.default = new structures_1.NativeFunction({
     name: "$emojiRoles",
     version: "1.0.0",
@@ -34,7 +35,9 @@ exports.default = new structures_1.NativeFunction({
     output: (0, array_1.default)(),
     execute(ctx, [em, sep]) {
         const emoji = em ?? ctx.emoji;
-        return this.success(emoji && "roles" in emoji ? emoji.roles.cache.map((x) => x.id).join(sep ?? ", ") : undefined);
+        return this.success(emoji instanceof discord_js_1.GuildEmoji
+            ? emoji.roles.cache.map((x) => x.id).join(sep ?? ", ")
+            : null);
     },
 });
 //# sourceMappingURL=emojiRoles.js.map

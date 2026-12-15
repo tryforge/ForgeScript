@@ -12,7 +12,6 @@ export default new NativeFunction({
     description: "Returns the timestamp the member joined at",
     unwrap: true,
     brackets: false,
-    output: ArgType.Number,
     args: [
         {
             name: "guild ID",
@@ -30,12 +29,13 @@ export default new NativeFunction({
             required: true,
         },
     ],
+    output: ArgType.Number,
     execute(ctx, [, user]) {
         const member = user ?? ctx.member ?? ctx.interaction?.member
         return this.success(
             member instanceof GuildMember
-                ? member?.joinedTimestamp
-                : ("joined_at" in (ctx.interaction?.member ?? {}) ? new Date((ctx.interaction?.member as APIInteractionGuildMember).joined_at!).getTime() : null)
+                ? member.joinedTimestamp
+                : (member?.joined_at ? new Date(member.joined_at).getTime() : null)
         )
     },
 })

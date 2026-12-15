@@ -30,7 +30,6 @@ export default new NativeFunction({
     ],
     output: ArgType.Boolean,
     execute(ctx, [, sound]) {
-        sound ??= ctx.sound!
-        return this.success(sound?.available)
+        return this.success((sound ?? ctx.sound)?.available)
     },
 })

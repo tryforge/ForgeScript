@@ -11,10 +11,10 @@ import { MessageFlags } from "discord.js"
 export default new NativeFunction({
     name: "$getComponents",
     version: "1.4.0",
-    description: "Retrieves data of a component, not providing any property returns component json",
+    description: "Retrieves data of a component, not providing any property returns component JSON",
+    aliases: ["$getComponent"],
     unwrap: true,
     brackets: false,
-    aliases: ["$getComponent"],
     args: [
         {
             name: "channel ID",
@@ -78,17 +78,19 @@ export default new NativeFunction({
         ArgType.Json,
         ArgType.Unknown
     ],
-    execute(ctx, [, m, rowIndex, compIndex1, prop1, sep, compIndex2, prop2]) {
-        m ??= ctx.message!
-        let isV2 = m.flags.has(MessageFlags.IsComponentsV2)
+    execute(ctx, [, msg, rowIndex, compIndex1, prop1, sep, compIndex2, prop2]) {
+        msg ??= ctx.message
+        if (!msg) return this.success()
+
+        let isV2 = msg.flags.has(MessageFlags.IsComponentsV2)
 
         if (typeof rowIndex !== "number") {
-            return this.successJSON(m?.components.map((x) =>
+            return this.successJSON(msg.components.map((x) =>
                 isV2 ? x.toJSON() : (x as ActionRow<MessageActionRowComponent>).components
             ))
         }
 
-        const row = m.components[rowIndex]
+        const row = msg.components[rowIndex]
         const comps = "components" in row ? row.components : undefined
         const comp = (typeof compIndex1 === "number" ? comps?.[compIndex1] : undefined)
 

@@ -3,7 +3,7 @@
 * Copyright © 2026 BotForge
 */
 
-import { APIInteractionGuildMember, GuildMember } from "discord.js"
+import { GuildMemberRoleManager } from "discord.js"
 import { ArgType, NativeFunction } from "../../structures"
 import array from "../../functions/array"
 
@@ -40,10 +40,12 @@ export default new NativeFunction({
     output: array<ArgType.Role>(),
     execute(ctx, [, user, sep]) {
         const member = user ?? ctx.member ?? ctx.interaction?.member
+        const roles = member?.roles
+
         return this.success(
-            (member instanceof GuildMember
-                ? member?.roles.cache.filter((r) => r.id !== r.guild.id).map((x) => x.id)
-                : (ctx.interaction?.member as APIInteractionGuildMember)?.roles
+            (roles instanceof GuildMemberRoleManager
+                ? roles.cache.filter((r) => r.id !== r.guild.id).map((x) => x.id)
+                : roles
             )?.join(sep ?? ", ")
         )
     },

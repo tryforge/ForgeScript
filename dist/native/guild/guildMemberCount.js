@@ -17,12 +17,12 @@ exports.default = new structures_1.NativeFunction({
     name: "$guildMemberCount",
     version: "1.0.0",
     description: "Returns the user count of a guild",
-    brackets: false,
     aliases: [
         "$serverMemberCount",
         "$serverMembersCount"
     ],
-    output: structures_1.ArgType.Number,
+    brackets: false,
+    unwrap: true,
     args: [
         {
             name: "guild ID",
@@ -45,17 +45,19 @@ exports.default = new structures_1.NativeFunction({
             type: structures_1.ArgType.Boolean,
         },
     ],
-    unwrap: true,
+    output: structures_1.ArgType.Number,
     execute(ctx, [guild, presence, bots]) {
         guild ??= ctx.guild;
         bots ??= true;
         if (presence) {
-            return this.success(guild?.members.cache.filter(member => {
+            return this.success(guild?.members.cache.filter((member) => {
                 const status = member.presence?.status;
-                return (presence === PresenceStatus.offline ? status === "offline" || !status : status === presence) && (bots || !member.user.bot);
+                return (presence === PresenceStatus.offline
+                    ? status === "offline" || !status
+                    : status === presence) && (bots || !member.user.bot);
             }).size);
         }
-        return this.success(bots ? guild?.memberCount : guild?.members.cache.filter(member => !member.user.bot).size);
+        return this.success(bots ? guild?.memberCount : guild?.members.cache.filter((member) => !member.user.bot).size);
     },
 });
 //# sourceMappingURL=guildMemberCount.js.map

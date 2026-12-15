@@ -8,14 +8,14 @@ const structures_1 = require("../../structures");
 exports.default = new structures_1.NativeFunction({
     name: "$isKickable",
     version: "2.7.0",
-    aliases: ["$memberIsKickable"],
     description: "Returns whether a member is kickable",
+    aliases: ["$memberIsKickable"],
     brackets: false,
     unwrap: true,
     args: [
         {
             name: "guild ID",
-            description: "The guild to pull the member from",
+            description: "The guild to pull member from",
             rest: false,
             type: structures_1.ArgType.Guild,
             required: true,
@@ -31,8 +31,7 @@ exports.default = new structures_1.NativeFunction({
     ],
     output: structures_1.ArgType.Boolean,
     execute(ctx, [, member]) {
-        member ??= ctx.member;
-        return this.success(member?.kickable ?? false);
+        return this.success((member ?? ctx.member)?.kickable ?? false);
     },
 });
 //# sourceMappingURL=isKickable.js.map

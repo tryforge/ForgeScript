@@ -9,12 +9,9 @@ export default new NativeFunction({
     name: "$isSelfDeaf",
     version: "1.0.0",
     description: "Returns whether a member is self deafened",
+    aliases: ["$memberIsSelfDeaf"],
     brackets: false,
     unwrap: true,
-    aliases: [
-        "$memberIsSelfDeaf"
-    ],
-    output: ArgType.Boolean,
     args: [
         {
             name: "guild ID",
@@ -32,8 +29,8 @@ export default new NativeFunction({
             required: true,
         },
     ],
+    output: ArgType.Boolean,
     execute(ctx, [, member]) {
-        member ??= ctx.member!
-        return this.success(member?.voice.selfDeaf ?? false)
+        return this.success((member ?? ctx.member)?.voice.selfDeaf ?? false)
     },
 })

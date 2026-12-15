@@ -3,15 +3,15 @@
 * Copyright © 2026 BotForge
 */
 
+import { GuildEmoji } from "discord.js"
 import { ArgType, NativeFunction } from "../../structures"
 
 export default new NativeFunction({
     name: "$emojiGuildID",
     version: "1.0.0",
-    description: "Returns the emoji guild id",
+    description: "Returns the guild id of an emoji",
     brackets: false,
     unwrap: true,
-    output: ArgType.Guild,
     args: [
         {
             name: "emoji ID",
@@ -21,7 +21,9 @@ export default new NativeFunction({
             required: true,
         },
     ],
-    execute(ctx, [emoji]) {
-        return this.success((emoji ?? ctx.emoji)?.guild.id)
+    output: ArgType.Guild,
+    execute(ctx, [em]) {
+        const emoji = em ?? ctx.emoji
+        return this.success(emoji instanceof GuildEmoji ? emoji.guild.id : null)
     },
 })

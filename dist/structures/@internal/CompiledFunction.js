@@ -239,6 +239,11 @@ class CompiledFunction {
     resolveJson(ctx, arg, str, ref) {
         return (0, parseJSON_1.default)(str, false);
     }
+    resolveApplicationCommand(ctx, arg, str, ref) {
+        if (!CompiledFunction.IdRegex.test(str))
+            return;
+        return ctx.client.application.commands.fetch(str).catch(ctx.noop);
+    }
     resolveUser(ctx, arg, str, ref) {
         if (!CompiledFunction.IdRegex.test(str))
             return;

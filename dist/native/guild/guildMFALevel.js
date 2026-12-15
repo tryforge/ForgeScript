@@ -9,12 +9,10 @@ const structures_1 = require("../../structures");
 exports.default = new structures_1.NativeFunction({
     name: "$guildMFALevel",
     version: "1.3.0",
-    description: "Returns the mfa level for this guild",
+    description: "Returns the MFA level of a guild",
+    aliases: ["$serverMFALevel"],
     brackets: false,
-    aliases: [
-        "$serverMFALevel"
-    ],
-    output: discord_js_1.GuildMFALevel,
+    unwrap: true,
     args: [
         {
             name: "guild ID",
@@ -24,9 +22,10 @@ exports.default = new structures_1.NativeFunction({
             type: structures_1.ArgType.Guild,
         },
     ],
-    unwrap: true,
+    output: discord_js_1.GuildMFALevel,
     execute(ctx, [guild]) {
-        return this.success(discord_js_1.GuildMFALevel[(guild ?? ctx.guild)?.mfaLevel]);
+        guild ??= ctx.guild;
+        return this.success(guild ? discord_js_1.GuildMFALevel[guild.mfaLevel] : null);
     },
 });
 //# sourceMappingURL=guildMFALevel.js.map

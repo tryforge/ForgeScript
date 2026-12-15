@@ -3,19 +3,16 @@
 * Copyright © 2026 BotForge
 */
 
-import { BaseChannel, TextBasedChannel } from "discord.js"
+import type { BaseChannel, TextBasedChannel } from "discord.js"
 import { ArgType, NativeFunction } from "../../structures"
 
 export default new NativeFunction({
     name: "$firstMessageID",
     version: "1.5.0",
     description: "Returns the first message sent in a channel",
+    aliases: ["$channelFirstMessageID"],
     brackets: false,
-    aliases: [
-        "$channelFirstMessageID"
-    ],
     unwrap: true,
-    output: ArgType.Message,
     args: [
         {
             name: "channel ID",
@@ -26,9 +23,10 @@ export default new NativeFunction({
             check: (i: BaseChannel) => "messages" in i
         },
     ],
-    async execute(ctx, [ channel ]) {
-        channel ??= ctx.channel!
-        const message = await (channel as TextBasedChannel)?.messages.fetch({ after: "0", limit: 1 }).catch(ctx.noop)
+    output: ArgType.Message,
+    async execute(ctx, [channel]) {
+        channel ??= ctx.channel
+        const message = await (channel as TextBasedChannel | null)?.messages.fetch({ after: "0", limit: 1 }).catch(ctx.noop)
         return this.success(message ? message.firstKey() : null)
     },
 })

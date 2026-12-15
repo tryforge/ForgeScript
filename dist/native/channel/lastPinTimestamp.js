@@ -23,9 +23,9 @@ exports.default = new structures_1.NativeFunction({
         },
     ],
     output: structures_1.ArgType.Number,
-    execute(ctx, [ch]) {
-        ch ??= ctx.channel;
-        return this.success(ch?.lastPinTimestamp);
+    execute(ctx, [chan]) {
+        chan ??= ctx.channel;
+        return this.success(chan?.lastPinTimestamp);
     },
 });
 //# sourceMappingURL=lastPinTimestamp.js.map

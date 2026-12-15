@@ -8,12 +8,10 @@ const structures_1 = require("../../structures");
 exports.default = new structures_1.NativeFunction({
     name: "$guildVanityCode",
     version: "1.0.0",
-    description: "Returns the guilds vanity code",
+    description: "Returns the vanity code of a guild",
+    aliases: ["$serverVanityCode"],
     unwrap: true,
-    aliases: [
-        "$serverVanityCode"
-    ],
-    output: structures_1.ArgType.Invite,
+    brackets: false,
     args: [
         {
             name: "guild ID",
@@ -23,7 +21,7 @@ exports.default = new structures_1.NativeFunction({
             required: true,
         },
     ],
-    brackets: false,
+    output: structures_1.ArgType.Invite,
     async execute(ctx, [guild]) {
         guild ??= ctx.guild;
         return this.success(guild?.vanityURLCode ?? (await guild?.fetchVanityData().catch(ctx.noop))?.code);

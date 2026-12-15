@@ -10,11 +10,11 @@ import array from "../../functions/array"
 export default new NativeFunction({
     name: "$shardStatus",
     version: "2.1.0",
+    description: "Returns the shard status of the client",
     aliases: [
         "$botShardStatus",
         "$clientShardStatus"
     ],
-    description: "Returns the shard status of the client",
     unwrap: true,
     brackets: false,
     args: [
@@ -28,6 +28,6 @@ export default new NativeFunction({
     ],
     output: array(Status),
     execute(ctx, [sep]) {
-        return this.success(ctx.client.ws.shards.map(shard => Status[shard.status]).join(sep ?? ", "))
+        return this.success(ctx.client.ws.shards.map((x) => Status[x.status]).join(sep ?? ", "))
     },
 })

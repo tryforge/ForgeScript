@@ -30,13 +30,13 @@ exports.default = new structures_1.NativeFunction({
         }
     ],
     output: structures_1.ArgType.Message,
-    async execute(ctx, [ch, user]) {
-        ch ??= ctx.channel;
+    async execute(ctx, [channel, user]) {
+        const chan = (channel ?? ctx.channel);
         if (user) {
-            const messages = await ch?.messages.fetch({ limit: 100 }).catch(ctx.noop);
+            const messages = await chan?.messages.fetch({ limit: 100 }).catch(ctx.noop);
             return this.success(messages ? messages.find((x) => x.author.id === user.id)?.id : null);
         }
-        return this.success(ch?.lastMessageId);
+        return this.success(chan?.lastMessageId);
     },
 });
 //# sourceMappingURL=lastMessageID.js.map

@@ -3,7 +3,7 @@
 * Copyright © 2026 BotForge
 */
 
-import { BaseChannel } from "discord.js"
+import type { BaseChannel } from "discord.js"
 import { ArgType, NativeFunction } from "../../structures"
 import { MessageProperties, MessageProperty } from "../../properties/message"
 import array from "../../functions/array"
@@ -57,8 +57,9 @@ export default new NativeFunction({
         ArgType.Json,
         array<ArgType.Unknown>()
     ],
-    execute(ctx, [, m, index, prop, sep]) {
-        const snapshots = (m ?? ctx.message)?.messageSnapshots.toJSON()
+    execute(ctx, [, message, index, prop, sep]) {
+        const snapshots = (message ?? ctx.message)?.messageSnapshots.toJSON()
+        if (!snapshots) return this.success()
 
         if (typeof index !== "number") return this.successJSON(snapshots)
         if (!prop) return this.successJSON(snapshots[index])

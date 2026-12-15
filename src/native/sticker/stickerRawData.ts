@@ -14,15 +14,14 @@ export default new NativeFunction({
     args: [
         {
             name: "sticker ID",
+            description: "The sticker to get raw data from",
             rest: false,
             required: true,
-            description: "The sticker to get raw data from",
             type: ArgType.Sticker,
         },
     ],
     output: ArgType.Json,
     execute(ctx, [sticker]) {
-        sticker ??= ctx.sticker!
-        return this.successJSON(sticker?.toJSON())
+        return this.successJSON((sticker ?? ctx.sticker)?.toJSON())
     },
 })

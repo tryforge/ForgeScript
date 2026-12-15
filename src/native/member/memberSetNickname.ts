@@ -8,9 +8,8 @@ import { ArgType, NativeFunction } from "../../structures"
 export default new NativeFunction({
     name: "$memberSetNickname",
     version: "1.0.7",
-    description: "Edits a member's nickname, returns bool",
+    description: "Edits the nickname of a member, returns bool",
     brackets: true,
-    output: ArgType.Boolean,
     unwrap: true,
     args: [
         {
@@ -35,10 +34,11 @@ export default new NativeFunction({
             type: ArgType.String,
         },
     ],
-    async execute(ctx, [g, m, nick]) {
-        const edit = m.id === ctx.client.user.id
-            ? g.members.editMe({ nick, reason: ctx.reason })
-            : m.setNickname(nick, ctx.reason)
+    output: ArgType.Boolean,
+    async execute(ctx, [guild, member, nick]) {
+        const edit = member.id === ctx.client.user.id
+            ? guild.members.editMe({ nick, reason: ctx.reason })
+            : member.setNickname(nick, ctx.reason)
 
         return this.success(!!(await edit.catch(ctx.noop)))
     },

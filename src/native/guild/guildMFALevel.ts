@@ -9,12 +9,10 @@ import { ArgType, NativeFunction } from "../../structures"
 export default new NativeFunction({
     name: "$guildMFALevel",
     version: "1.3.0",
-    description: "Returns the mfa level for this guild",
+    description: "Returns the MFA level of a guild",
+    aliases: ["$serverMFALevel"],
     brackets: false,
-    aliases: [
-        "$serverMFALevel"
-    ],
-    output: GuildMFALevel,
+    unwrap: true,
     args: [
         {
             name: "guild ID",
@@ -24,8 +22,9 @@ export default new NativeFunction({
             type: ArgType.Guild,
         },
     ],
-    unwrap: true,
+    output: GuildMFALevel,
     execute(ctx, [guild]) {
-        return this.success(GuildMFALevel[(guild ?? ctx.guild)?.mfaLevel])
+        guild ??= ctx.guild
+        return this.success(guild ? GuildMFALevel[guild.mfaLevel] : null)
     },
 })

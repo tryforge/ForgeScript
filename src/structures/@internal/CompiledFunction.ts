@@ -60,9 +60,13 @@ export interface IExtendedCompiledFunctionField extends Omit<ICompiledFunctionFi
     resolveArg?: (ctx: Context, arg: IArg, value: string, ref: Array<unknown>) => unknown | Promise<unknown>
 }
 
-export interface IMultipleArgResolve<T extends [...IArg[]], X extends [...number[]]> {
+export interface IMultipleArgResolve<
+    T extends [...IArg[]],
+    X extends [...number[]],
+    Brackets extends boolean | undefined = undefined
+> {
     args: {
-        [P in keyof X]: UnwrapArgs<T>[X[P]]
+        [P in keyof X]: UnwrapArgs<T, Brackets>[X[P]]
     }
     return: Return
 }
@@ -161,8 +165,8 @@ export class CompiledFunction<
     protected async resolveMultipleArgs<X extends [...number[]]>(
         ctx: Context,
         ...indexes: [...X]
-    ): Promise<IMultipleArgResolve<T, X>> {
-        const args = new Array(indexes.length) as IMultipleArgResolve<T, X>["args"]
+    ): Promise<IMultipleArgResolve<T, X, Brackets>> {
+        const args = new Array(indexes.length) as IMultipleArgResolve<T, X, Brackets>["args"]
 
         for (let i = 0, len = indexes.length; i < len; i++) {
             const index = indexes[i]
@@ -172,7 +176,7 @@ export class CompiledFunction<
                     args,
                     return: arg,
                 }
-            args[i] = arg.value as IMultipleArgResolve<T, X>["args"][number]
+            args[i] = arg.value as IMultipleArgResolve<T, X, Brackets>["args"][number]
         }
 
         return {
@@ -325,6 +329,11 @@ export class CompiledFunction<
 
     private resolveJson(ctx: Context, arg: IArg, str: string, ref: Array<unknown>) {
         return parseJSON(str, false)
+    }
+
+    private resolveApplicationCommand(ctx: Context, arg: IArg, str: string, ref: Array<unknown>) {
+        if (!CompiledFunction.IdRegex.test(str)) return
+        return ctx.client.application.commands.fetch(str).catch(ctx.noop)
     }
 
     private resolveUser(ctx: Context, arg: IArg, str: string, ref: Array<unknown>) {

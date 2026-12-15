@@ -8,14 +8,14 @@ import { ArgType, NativeFunction } from "../../structures"
 export default new NativeFunction({
     name: "$isKickable",
     version: "2.7.0",
-    aliases: ["$memberIsKickable"],
     description: "Returns whether a member is kickable",
+    aliases: ["$memberIsKickable"],
     brackets: false,
     unwrap: true,
     args: [
         {
             name: "guild ID",
-            description: "The guild to pull the member from",
+            description: "The guild to pull member from",
             rest: false,
             type: ArgType.Guild,
             required: true,
@@ -31,7 +31,6 @@ export default new NativeFunction({
     ],
     output: ArgType.Boolean,
     execute(ctx, [, member]) {
-        member ??= ctx.member!
-        return this.success(member?.kickable ?? false)
+        return this.success((member ?? ctx.member)?.kickable ?? false)
     },
 })

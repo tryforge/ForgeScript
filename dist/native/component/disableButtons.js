@@ -11,6 +11,7 @@ exports.default = new structures_1.NativeFunction({
     version: "2.2.0",
     description: "Disables all buttons on the current message",
     aliases: ["$disableAllButtons"],
+    brackets: false,
     unwrap: true,
     args: [
         {
@@ -21,7 +22,6 @@ exports.default = new structures_1.NativeFunction({
             type: structures_1.ArgType.Number,
         },
     ],
-    brackets: false,
     execute(ctx, [index]) {
         const data = ctx.container.components;
         const components = Number.isFinite(index) ? new Array(data[index]) : data;

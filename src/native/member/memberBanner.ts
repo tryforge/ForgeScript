@@ -9,9 +9,9 @@ import { ArgType, NativeFunction } from "../../structures"
 export default new NativeFunction({
     name: "$memberBanner",
     version: "2.1.0",
-    description: "Returns the member banner",
+    description: "Returns the banner of a member",
     brackets: false,
-    output: ArgType.URL,
+    unwrap: true,
     args: [
         {
             name: "guild ID",
@@ -22,7 +22,7 @@ export default new NativeFunction({
         },
         {
             name: "user ID",
-            description: "The user to retrieve the banner",
+            description: "The member to retrieve the banner",
             rest: false,
             required: true,
             pointer: 0,
@@ -41,25 +41,32 @@ export default new NativeFunction({
             type: ArgType.String,
         },
     ],
-    unwrap: true,
+    output: ArgType.URL,
     async execute(ctx, [guild, user, size, ext]) {
-        const memb = user ?? ctx.member ?? ctx.interaction?.member
-        const member = memb instanceof GuildMember && memb.banner == null ? await memb.fetch() : memb
+        guild ??= ctx.guild ?? ctx.interaction?.guild ?? null
+        const member = user ?? ctx.member ?? ctx.interaction?.member
+        if (!member) return this.success()
 
-        if (member.banner) {
-            return this.success(new CDN().guildMemberBanner(guild?.id ?? ctx.guild?.id ?? ctx.interaction?.guildId, member.user.id, member.banner, {
+        if (member instanceof GuildMember) {
+            if (member.displayBannerURL() === null) await member.fetch()
+            return this.success(member.displayBannerURL())
+        }
+
+        if (guild && member.banner) {
+            return this.success(new CDN().guildMemberBanner(guild.id, member.user.id, member.banner, {
                 extension: (ext as ImageExtension) || undefined,
                 size: (size as ImageSize) || 2048,
             }))
         }
 
         const banner = member.user.banner ?? (await ctx.client.users.fetch(member.user.id)).banner
-        return this.success(banner
-            ? new CDN().banner(member.user.id, banner, {
-                extension: (ext as ImageExtension) || undefined,
-                size: (size as ImageSize) || 2048,
-            })
-            : null
+        return this.success(
+            banner
+                ? new CDN().banner(member.user.id, banner, {
+                    extension: (ext as ImageExtension) || undefined,
+                    size: (size as ImageSize) || 2048,
+                })
+                : null
         )
     },
 })

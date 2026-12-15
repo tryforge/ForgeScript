@@ -8,9 +8,9 @@ import { ArgType, NativeFunction } from "../../structures"
 export default new NativeFunction({
     name: "$replaceRegex",
     version: "1.0.0",
-    description: "Replace text in a string using regex",
+    description: "Replaces text in a string using regex",
+    brackets: true,
     unwrap: true,
-    output: ArgType.String,
     args: [
         {
             name: "text",
@@ -21,7 +21,7 @@ export default new NativeFunction({
         },
         {
             name: "match",
-            description: "Regex to match in base",
+            description: "The regex to match in base",
             rest: false,
             required: true,
             type: ArgType.String,
@@ -48,7 +48,7 @@ export default new NativeFunction({
             type: ArgType.Number,
         },
     ],
-    brackets: true,
+    output: ArgType.String,
     execute(ctx, [text, raw, flags, replacement, amount]) {
         amount ??= -1
         const regex = new RegExp(raw, flags)
@@ -57,6 +57,6 @@ export default new NativeFunction({
             return this.success(text.replace(regex, replacement))
         }
         let i = 0
-        return this.success(text.replace(regex, (m) => (++i <= amount! ? replacement : m)))
+        return this.success(text.replace(regex, (m) => (++i <= amount ? replacement : m)))
     },
 })

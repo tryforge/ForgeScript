@@ -3,7 +3,7 @@
 * Copyright © 2026 BotForge
 */
 
-import { BaseChannel, ThreadManager } from "discord.js"
+import type { BaseChannel, ThreadManager } from "discord.js"
 import { ArgType, NativeFunction } from "../../structures"
 
 export default new NativeFunction({
@@ -34,13 +34,13 @@ export default new NativeFunction({
             type: ArgType.Boolean,
         },
     ],
-    async execute(ctx, [channel, archived, priv]) {
-        const chan = channel ?? ctx.channel
+    async execute(ctx, [chan, archived, priv]) {
+        chan ??= ctx.channel
 
-        if ("threads" in chan) {
+        if (chan && "threads" in chan) {
             const threads = chan.threads as ThreadManager
-            
-            if (archived) await threads.fetchArchived({ type: priv ? "private" : undefined, fetchAll: true }).catch(ctx.noop)
+            if (archived)
+                await threads.fetchArchived({ type: priv ? "private" : undefined, fetchAll: true }).catch(ctx.noop)
             else await threads.fetchActive().catch(ctx.noop)
         }
 

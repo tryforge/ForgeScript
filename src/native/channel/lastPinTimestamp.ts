@@ -24,8 +24,8 @@ export default new NativeFunction({
         },
     ],
     output: ArgType.Number,
-    execute(ctx, [ch]) {
-        ch ??= ctx.channel!
-        return this.success((ch as TextChannel)?.lastPinTimestamp)
+    execute(ctx, [chan]) {
+        chan ??= ctx.channel
+        return this.success((chan as TextChannel | null)?.lastPinTimestamp)
     },
 })

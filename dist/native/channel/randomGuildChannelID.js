@@ -30,12 +30,12 @@ exports.default = new structures_1.NativeFunction({
         }
     ],
     output: structures_1.ArgType.Channel,
-    execute(ctx, [g, types]) {
-        g ??= ctx.guild;
+    execute(ctx, [guild, types]) {
+        guild ??= ctx.guild;
         types ??= [];
         return this.success(types.length === 0
-            ? g?.channels.cache.randomKey()
-            : g?.channels.cache.filter((x) => types.includes(x.type)).randomKey());
+            ? guild?.channels.cache.randomKey()
+            : guild?.channels.cache.filter((x) => types.includes(x.type)).randomKey());
     },
 });
 //# sourceMappingURL=randomGuildChannelID.js.map

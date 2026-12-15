@@ -8,8 +8,7 @@ const structures_1 = require("../../structures");
 exports.default = new structures_1.NativeFunction({
     name: "$messageAttachmentCount",
     version: "1.4.0",
-    output: structures_1.ArgType.Number,
-    description: "Retrieve the amount of attachments in this message",
+    description: "Returns the amount of attachments in a message",
     brackets: false,
     unwrap: true,
     args: [
@@ -30,6 +29,7 @@ exports.default = new structures_1.NativeFunction({
             type: structures_1.ArgType.Message,
         }
     ],
+    output: structures_1.ArgType.Number,
     execute(ctx, [, message]) {
         return this.success((message ?? ctx.message)?.attachments.size);
     },

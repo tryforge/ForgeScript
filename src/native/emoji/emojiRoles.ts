@@ -3,8 +3,9 @@
 * Copyright © 2026 BotForge
 */
 
-import array from "../../functions/array"
+import { GuildEmoji } from "discord.js"
 import { ArgType, NativeFunction } from "../../structures"
+import array from "../../functions/array"
 
 export default new NativeFunction({
     name: "$emojiRoles",
@@ -31,6 +32,10 @@ export default new NativeFunction({
     output: array<ArgType.Role>(),
     execute(ctx, [em, sep]) {
         const emoji = em ?? ctx.emoji
-        return this.success(emoji && "roles" in emoji ? emoji.roles.cache.map((x) => x.id).join(sep ?? ", ") : undefined)
+        return this.success(
+            emoji instanceof GuildEmoji
+                ? emoji.roles.cache.map((x) => x.id).join(sep ?? ", ")
+                : null
+        )
     },
 })

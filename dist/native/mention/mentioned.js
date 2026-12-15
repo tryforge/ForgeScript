@@ -12,10 +12,9 @@ const structures_1 = require("../../structures");
 exports.default = new structures_1.NativeFunction({
     name: "$mentioned",
     version: "1.0.0",
-    brackets: false,
     description: "Returns the mentioned users",
+    brackets: false,
     unwrap: true,
-    output: (0, array_1.default)(),
     args: [
         {
             name: "index",
@@ -26,16 +25,17 @@ exports.default = new structures_1.NativeFunction({
         },
         {
             name: "return author",
-            description: "Return author ID if not found",
+            description: "Whether to return the author ID if not found",
             rest: false,
             type: structures_1.ArgType.Boolean,
         },
     ],
-    execute(ctx, [i, rt]) {
+    output: (0, array_1.default)(),
+    execute(ctx, [index, rt]) {
         const id = this.hasFields
-            ? ctx.message?.mentions.users.at(i)?.id
+            ? ctx.message?.mentions.users.at(index)?.id
             : ctx.message?.mentions.users.map((x) => x.id).join(", ");
-        return this.success(id ?? (rt ? ctx.user?.id : undefined));
+        return this.success(id ?? (rt ? ctx.user?.id : null));
     },
 });
 //# sourceMappingURL=mentioned.js.map

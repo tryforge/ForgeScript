@@ -9,12 +9,9 @@ exports.default = new structures_1.NativeFunction({
     name: "$isSelfMuted",
     version: "1.0.0",
     description: "Returns whether a member is self muted",
+    aliases: ["$memberIsSelfMuted"],
     brackets: false,
     unwrap: true,
-    aliases: [
-        "$memberIsSelfMuted"
-    ],
-    output: structures_1.ArgType.Boolean,
     args: [
         {
             name: "guild ID",
@@ -32,9 +29,9 @@ exports.default = new structures_1.NativeFunction({
             required: true,
         },
     ],
+    output: structures_1.ArgType.Boolean,
     execute(ctx, [, member]) {
-        member ??= ctx.member;
-        return this.success(member?.voice.selfMute ?? false);
+        return this.success((member ?? ctx.member)?.voice.selfMute ?? false);
     },
 });
 //# sourceMappingURL=isSelfMuted.js.map

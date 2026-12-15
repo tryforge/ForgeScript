@@ -23,14 +23,14 @@ export default new NativeFunction({
         {
             name: "user ID",
             pointer: 0,
-            description: "The user to get its display name",
+            description: "The member to get its display name",
             rest: false,
             type: ArgType.Member,
             required: true,
         },
     ],
     execute(ctx, [, member]) {
-        member ??= ctx.member!
+        member ??= ctx.member
         return this.success(member?.displayName)
     },
 })

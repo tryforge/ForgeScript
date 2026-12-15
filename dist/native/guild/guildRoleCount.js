@@ -9,11 +9,8 @@ exports.default = new structures_1.NativeFunction({
     name: "$guildRoleCount",
     version: "1.0.0",
     description: "Returns the role count of a guild",
+    aliases: ["$serverRoleCount"],
     brackets: false,
-    aliases: [
-        "$serverRoleCount"
-    ],
-    output: structures_1.ArgType.Number,
     unwrap: true,
     args: [
         {
@@ -24,9 +21,9 @@ exports.default = new structures_1.NativeFunction({
             required: true,
         },
     ],
+    output: structures_1.ArgType.Number,
     execute(ctx, [guild]) {
-        guild ??= ctx.guild;
-        return this.success(guild.roles.cache.size);
+        return this.success((guild ?? ctx.guild)?.roles.cache.size);
     },
 });
 //# sourceMappingURL=guildRoleCount.js.map

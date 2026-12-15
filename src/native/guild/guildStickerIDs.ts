@@ -31,7 +31,7 @@ export default new NativeFunction({
     ],
     output: array<ArgType.Sticker>(),
     execute(ctx, [guild, sep]) {
-        guild ??= ctx.guild!
+        guild ??= ctx.guild
         return this.success(guild?.stickers.cache.map((x) => x.id).join(sep ?? ", "))
     },
 })

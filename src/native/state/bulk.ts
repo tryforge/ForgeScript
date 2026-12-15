@@ -34,7 +34,7 @@ export default new NativeFunction({
     ],
     execute(ctx, [prop, sep]) {
         const bulk = ctx.states?.bulk?.new
-        if (this.hasFields) return this.success(BulkProperties[prop](bulk, sep))
+        if (prop) return this.success(BulkProperties[prop](bulk, sep))
         return this.successJSON(bulk)
     },
 })

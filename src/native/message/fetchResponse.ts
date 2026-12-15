@@ -10,9 +10,10 @@ import { buildComponent } from "../../functions/components"
 export default new NativeFunction({
     name: "$fetchResponse",
     version: "1.4.0",
+    description:
+        "Fetches all data from the message and loads it to the next response, this includes: embeds, components, attachments, stickers",
     brackets: false,
     unwrap: true,
-    description: "Fetches all data from the message and loads it to the next response, this includes: embeds, components, attachments, stickers",
     args: [
         {
             name: "channel ID",
@@ -30,13 +31,13 @@ export default new NativeFunction({
             type: ArgType.Message,
         },
     ],
-    execute(ctx, [, msg ]) {
-        msg ??= ctx.message!
+    execute(ctx, [, msg]) {
+        msg ??= ctx.message
         if (msg) {
-            ctx.container.embeds.push(...msg.embeds.map(x => EmbedBuilder.from(x)))
-            ctx.container.components.push(...msg.components.map(x => buildComponent(x, ctx)))
-            ctx.container.files.push(...msg.attachments.map(x => new AttachmentBuilder(x.url, { name: x.name })))
-            ctx.container.stickers.push(...msg.stickers.map(x => x.id))
+            ctx.container.embeds.push(...msg.embeds.map((x) => EmbedBuilder.from(x)))
+            ctx.container.components.push(...msg.components.map((x) => buildComponent(x, ctx)))
+            ctx.container.files.push(...msg.attachments.map((x) => new AttachmentBuilder(x.url, { name: x.name })))
+            ctx.container.stickers.push(...msg.stickers.map((x) => x.id))
         }
         return this.success()
     },

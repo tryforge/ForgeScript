@@ -9,12 +9,9 @@ export default new NativeFunction({
     name: "$isSelfMuted",
     version: "1.0.0",
     description: "Returns whether a member is self muted",
+    aliases: ["$memberIsSelfMuted"],
     brackets: false,
     unwrap: true,
-    aliases: [
-        "$memberIsSelfMuted"
-    ],
-    output: ArgType.Boolean,
     args: [
         {
             name: "guild ID",
@@ -32,8 +29,8 @@ export default new NativeFunction({
             required: true,
         },
     ],
+    output: ArgType.Boolean,
     execute(ctx, [, member]) {
-        member ??= ctx.member!
-        return this.success(member?.voice.selfMute ?? false)
+        return this.success((member ?? ctx.member)?.voice.selfMute ?? false)
     },
 })

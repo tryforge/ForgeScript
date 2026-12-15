@@ -9,16 +9,13 @@ exports.default = new structures_1.NativeFunction({
     name: "$isGuildDeaf",
     version: "1.0.0",
     description: "Returns whether a member is server deafened",
+    aliases: ["$memberIsGuildDeaf"],
     brackets: false,
-    aliases: [
-        "$memberIsGuildDeaf"
-    ],
     unwrap: true,
-    output: structures_1.ArgType.Boolean,
     args: [
         {
             name: "guild ID",
-            description: "The guild to pull the member from",
+            description: "The guild to pull member from",
             rest: false,
             type: structures_1.ArgType.Guild,
             required: true,
@@ -32,9 +29,9 @@ exports.default = new structures_1.NativeFunction({
             required: true,
         },
     ],
+    output: structures_1.ArgType.Boolean,
     execute(ctx, [, member]) {
-        member ??= ctx.member;
-        return this.success(member?.voice.serverDeaf ?? false);
+        return this.success((member ?? ctx.member)?.voice.serverDeaf ?? false);
     },
 });
 //# sourceMappingURL=isGuildDeaf.js.map

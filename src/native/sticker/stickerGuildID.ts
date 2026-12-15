@@ -8,7 +8,7 @@ import { ArgType, NativeFunction } from "../../structures"
 export default new NativeFunction({
     name: "$stickerGuildID",
     version: "1.4.0",
-    description: "Returns a sticker's guild id",
+    description: "Returns the guild id of a sticker",
     brackets: false,
     unwrap: true,
     args: [
@@ -21,8 +21,7 @@ export default new NativeFunction({
         }
     ],
     output: ArgType.Guild,
-    execute(ctx, [ s ]) {
-        s ??= ctx.sticker!
-        return this.success(s?.guildId)
+    execute(ctx, [sticker]) {
+        return this.success((sticker ?? ctx.sticker)?.guildId)
     },
 })

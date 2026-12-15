@@ -8,7 +8,7 @@ import { ArgType, NativeFunction } from "../../structures"
 export default new NativeFunction({
     name: "$stickerURL",
     version: "2.3.0",
-    description: "Returns a sticker url",
+    description: "Returns the url of a sticker",
     brackets: false,
     unwrap: true,
     args: [
@@ -21,8 +21,7 @@ export default new NativeFunction({
         }
     ],
     output: ArgType.URL,
-    execute(ctx, [ s ]) {
-        s ??= ctx.sticker!
-        return this.success(s?.url)
+    execute(ctx, [sticker]) {
+        return this.success((sticker ?? ctx.sticker)?.url)
     },
 })

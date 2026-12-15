@@ -10,11 +10,8 @@ export default new NativeFunction({
     name: "$guildEmojiCount",
     version: "1.0.0",
     description: "Returns the emoji count of a guild",
+    aliases: ["$serverEmojiCount"],
     brackets: false,
-    aliases: [
-        "$serverEmojiCount"
-    ],
-    output: ArgType.Number,
     unwrap: true,
     args: [
         {
@@ -32,16 +29,20 @@ export default new NativeFunction({
             enum: EmojiType
         },
     ],
+    output: ArgType.Number,
     execute(ctx, [guild, type]) {
-        guild ??= ctx.guild!
-        const emojis = guild.emojis.cache
+        const emojis = (guild ?? ctx.guild)?.emojis.cache
 
-        return this.success(!type ? emojis.size : emojis.filter(emoji =>
-            type === EmojiType.normal
-                ? !emoji.animated
-                : type === EmojiType.animated
-                    ? emoji.animated
-                    : (true as never)
-        ).size)
+        return this.success(
+            !type
+                ? emojis?.size
+                : emojis?.filter((emoji) =>
+                    type === EmojiType.normal
+                        ? !emoji.animated
+                        : type === EmojiType.animated
+                            ? emoji.animated
+                            : (true as never)
+                ).size
+        )
     },
 })

@@ -32,13 +32,10 @@ exports.default = new structures_1.NativeFunction({
     ],
     output: structures_1.ArgType.Number,
     execute(ctx, [, user]) {
-        const member = user ?? ctx.member;
-        const intMember = ctx.interaction?.member;
+        const member = user ?? ctx.member ?? ctx.interaction?.member;
         return this.success(member instanceof discord_js_1.GuildMember
             ? member.communicationDisabledUntil?.getTime() ?? 0
-            : ((!(intMember instanceof discord_js_1.GuildMember) && intMember?.communication_disabled_until)
-                ? new Date(intMember.communication_disabled_until).getTime()
-                : 0));
+            : member?.communication_disabled_until ? new Date(member.communication_disabled_until).getTime() : 0);
     },
 });
 //# sourceMappingURL=memberTimedOutUntil.js.map
