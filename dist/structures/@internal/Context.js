@@ -187,7 +187,7 @@ class Context {
     }
     alert(content) {
         if (this.runtime.redirectErrorsToConsole) {
-            Logger_1.Logger.error(content);
+            this.noop(content);
             return Promise.resolve();
         }
         this.container.reset();

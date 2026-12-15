@@ -317,7 +317,7 @@ export class Context {
 
     public alert(content: string) {
         if (this.runtime.redirectErrorsToConsole) {
-            Logger.error(content)
+            this.noop(content)
             return Promise.resolve()
         }
 
