@@ -4,14 +4,14 @@
 * Copyright © 2026 BotForge
 */
 Object.defineProperty(exports, "__esModule", { value: true });
+const discord_js_1 = require("discord.js");
 const structures_1 = require("../../structures");
 exports.default = new structures_1.NativeFunction({
     name: "$emojiGuildID",
     version: "1.0.0",
-    description: "Returns the emoji guild id",
+    description: "Returns the guild id of an emoji",
     brackets: false,
     unwrap: true,
-    output: structures_1.ArgType.Guild,
     args: [
         {
             name: "emoji ID",
@@ -21,8 +21,10 @@ exports.default = new structures_1.NativeFunction({
             required: true,
         },
     ],
-    execute(ctx, [emoji]) {
-        return this.success((emoji ?? ctx.emoji)?.guild.id);
+    output: structures_1.ArgType.Guild,
+    execute(ctx, [em]) {
+        const emoji = em ?? ctx.emoji;
+        return this.success(emoji instanceof discord_js_1.GuildEmoji ? emoji.guild.id : null);
     },
 });
 //# sourceMappingURL=emojiGuildID.js.map

@@ -11,7 +11,6 @@ export default new NativeFunction({
     description: "Sets roles to a member, returns bool",
     unwrap: true,
     brackets: true,
-    output: ArgType.Boolean,
     args: [
         {
             name: "guild ID",
@@ -22,7 +21,7 @@ export default new NativeFunction({
         },
         {
             name: "user ID",
-            description: "The user to set roles to",
+            description: "The member to set roles to",
             rest: false,
             type: ArgType.Member,
             pointer: 0,
@@ -36,10 +35,8 @@ export default new NativeFunction({
             pointer: 0,
         },
     ],
+    output: ArgType.Boolean,
     async execute(ctx, [, member, roles]) {
-        member ??= ctx.member!
-        const d = await member.roles.set(roles, ctx.reason).catch(ctx.noop)
-
-        return this.success(!!d)
+        return this.success(!!(await member.roles.set(roles, ctx.reason).catch(ctx.noop)))
     },
 })

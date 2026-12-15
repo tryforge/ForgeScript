@@ -9,12 +9,9 @@ export default new NativeFunction({
     name: "$voiceID",
     version: "1.0.3",
     description: "Returns the voice channel id a member is connected to",
+    aliases: ["$memberVoiceID"],
     unwrap: true,
-    aliases: [
-        "$memberVoiceID"
-    ],
     brackets: false,
-    output: ArgType.Channel,
     args: [
         {
             name: "guild ID",
@@ -32,8 +29,8 @@ export default new NativeFunction({
             required: true,
         },
     ],
-    execute(ctx, [, m]) {
-        m ??= ctx.member!
-        return this.success(m?.voice.channelId)
+    output: ArgType.Channel,
+    execute(ctx, [, member]) {
+        return this.success((member ?? ctx.member)?.voice.channelId)
     },
 })

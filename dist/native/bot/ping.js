@@ -8,12 +8,12 @@ const structures_1 = require("../../structures");
 exports.default = new structures_1.NativeFunction({
     name: "$ping",
     version: "1.0.0",
-    description: "The current bot ping",
-    unwrap: false,
+    description: "Returns the current client ping",
     aliases: [
         "$clientPing",
         "$botPing"
     ],
+    unwrap: false,
     output: structures_1.ArgType.Number,
     execute(ctx) {
         return this.success(ctx.client.ws.ping);

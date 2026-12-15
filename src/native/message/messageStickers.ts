@@ -3,7 +3,7 @@
 * Copyright © 2026 BotForge
 */
 
-import { BaseChannel } from "discord.js"
+import type { BaseChannel } from "discord.js"
 import { ArgType, NativeFunction } from "../../structures"
 import array from "../../functions/array"
 
@@ -15,7 +15,7 @@ export enum StickerReturnType {
 export default new NativeFunction({
     name: "$messageStickers",
     version: "1.4.0",
-    description: "Retrieves all stickers of this message",
+    description: "Retrieves all stickers of a message",
     aliases: ["$stickers"],
     brackets: false,
     unwrap: true,
@@ -54,6 +54,8 @@ export default new NativeFunction({
     ],
     output: array<ArgType.Sticker>(),
     execute(ctx, [, message, sep, type]) {
-        return this.success((message ?? ctx.message)?.stickers.map((x) => x[type || StickerReturnType.url]).join(sep ?? ", "))
+        return this.success(
+            (message ?? ctx.message)?.stickers.map((x) => x[type || StickerReturnType.url]).join(sep ?? ", ")
+        )
     },
 })

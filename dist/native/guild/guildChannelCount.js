@@ -9,12 +9,9 @@ const structures_1 = require("../../structures");
 exports.default = new structures_1.NativeFunction({
     name: "$guildChannelCount",
     version: "1.0.0",
-    description: "Returns the server channel count",
+    description: "Returns the channel count of a guild",
+    aliases: ["$serverChannelCount"],
     brackets: false,
-    aliases: [
-        "$serverChannelCount"
-    ],
-    output: structures_1.ArgType.Number,
     unwrap: true,
     args: [
         {
@@ -32,10 +29,12 @@ exports.default = new structures_1.NativeFunction({
             type: structures_1.ArgType.Enum,
         },
     ],
+    output: structures_1.ArgType.Number,
     execute(ctx, [guild, categories]) {
         guild ??= ctx.guild;
-        return this.success((this.hasFields ? categories.length === 0 ? guild.channels.cache : guild.channels.cache.filter((x) => categories.includes(x.type)) : guild.channels.cache)
-            .size);
+        return this.success((categories.length === 0
+            ? guild?.channels.cache
+            : guild?.channels.cache.filter((x) => categories.includes(x.type)))?.size);
     },
 });
 //# sourceMappingURL=guildChannelCount.js.map

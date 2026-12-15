@@ -9,10 +9,8 @@ exports.default = new structures_1.NativeFunction({
     name: "$startTyping",
     version: "1.0.0",
     description: "Starts typing in a channel",
+    aliases: ["$channelStartTyping"],
     unwrap: true,
-    aliases: [
-        "$channelStartTyping"
-    ],
     brackets: false,
     args: [
         {

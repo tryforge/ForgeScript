@@ -13,10 +13,9 @@ exports.default = new structures_1.NativeFunction({
     name: "$guildBoosterIDs",
     version: "1.5.0",
     description: "Returns all current boosters of a guild",
+    aliases: ["$serverBoosterIDs"],
     brackets: false,
-    aliases: [
-        "$serverBoosterIDs"
-    ],
+    unwrap: true,
     args: [
         {
             name: "guild ID",
@@ -34,7 +33,6 @@ exports.default = new structures_1.NativeFunction({
         },
     ],
     output: (0, array_1.default)(),
-    unwrap: true,
     async execute(ctx, [guild, sep]) {
         guild ??= ctx.guild;
         return this.success(guild?.roles.premiumSubscriberRole?.members.map((x) => x.id).join(sep ?? ", "));

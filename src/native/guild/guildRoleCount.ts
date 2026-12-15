@@ -9,11 +9,8 @@ export default new NativeFunction({
     name: "$guildRoleCount",
     version: "1.0.0",
     description: "Returns the role count of a guild",
+    aliases: ["$serverRoleCount"],
     brackets: false,
-    aliases: [
-        "$serverRoleCount"
-    ],
-    output: ArgType.Number,
     unwrap: true,
     args: [
         {
@@ -24,8 +21,8 @@ export default new NativeFunction({
             required: true,
         },
     ],
+    output: ArgType.Number,
     execute(ctx, [guild]) {
-        guild ??= ctx.guild!
-        return this.success(guild.roles.cache.size)
+        return this.success((guild ?? ctx.guild)?.roles.cache.size)
     },
 })

@@ -9,11 +9,9 @@ exports.default = new structures_1.NativeFunction({
     name: "$guildLeave",
     version: "1.0.0",
     description: "Leaves a guild",
+    aliases: ["$serverLeave"],
     brackets: false,
-    aliases: [
-        "$serverLeave"
-    ],
-    output: structures_1.ArgType.Boolean,
+    unwrap: true,
     args: [
         {
             name: "guild ID",
@@ -23,10 +21,9 @@ exports.default = new structures_1.NativeFunction({
             type: structures_1.ArgType.Guild,
         },
     ],
-    unwrap: true,
-    async execute(ctx, [g]) {
-        g ??= ctx.guild;
-        return this.success(!!(await g?.leave().catch(ctx.noop)));
+    output: structures_1.ArgType.Boolean,
+    async execute(ctx, [guild]) {
+        return this.success(!!(await (guild ?? ctx.guild)?.leave().catch(ctx.noop)));
     },
 });
 //# sourceMappingURL=guildLeave.js.map

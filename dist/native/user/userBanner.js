@@ -10,7 +10,7 @@ exports.default = new structures_1.NativeFunction({
     version: "1.0.0",
     description: "Returns the banner of a user",
     brackets: false,
-    output: structures_1.ArgType.URL,
+    unwrap: true,
     args: [
         {
             name: "user ID",
@@ -32,11 +32,11 @@ exports.default = new structures_1.NativeFunction({
             type: structures_1.ArgType.String,
         },
     ],
-    unwrap: true,
+    output: structures_1.ArgType.URL,
     async execute(ctx, [user, size, ext]) {
         user ??= ctx.user;
         if (!user?.banner)
-            await user.fetch();
+            await user?.fetch();
         return this.success(user?.bannerURL({
             extension: ext || undefined,
             size: size || 2048,

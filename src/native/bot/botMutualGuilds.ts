@@ -32,7 +32,7 @@ export default new NativeFunction({
     ],
     output: array<ArgType.Guild>(),
     async execute(ctx, [user, sep]) {
-        user ??= ctx.user!
+        user ??= ctx.user
         if (!user) return this.success()
 
         const guilds = await Promise.all(

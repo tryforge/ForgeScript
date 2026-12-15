@@ -3,17 +3,16 @@
 * Copyright © 2026 BotForge
 */
 
-import { APIInteractionGuildMember, GuildMember } from "discord.js"
+import { GuildMember } from "discord.js"
 import { ArgType, NativeFunction } from "../../structures"
 
 export default new NativeFunction({
     name: "$nickname",
     version: "1.0.0",
-    description: "Returns the member nickname",
-    brackets: false,
+    description: "Returns the nickname of a member",
     aliases: ["$memberNickname"],
     unwrap: true,
-    output: ArgType.String,
+    brackets: false,
     args: [
         {
             name: "guild ID",
@@ -31,8 +30,9 @@ export default new NativeFunction({
             required: true,
         },
     ],
+    output: ArgType.String,
     execute(ctx, [, user]) {
         const member = user ?? ctx.member ?? ctx.interaction?.member
-        return this.success(member instanceof GuildMember ? member?.nickname : (ctx.interaction?.member as APIInteractionGuildMember)?.nick)
+        return this.success(member instanceof GuildMember ? member.nickname : member?.nick)
     },
 })

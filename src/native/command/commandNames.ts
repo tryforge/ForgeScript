@@ -10,7 +10,7 @@ import array from "../../functions/array"
 export default new NativeFunction({
     name: "$commandNames",
     version: "1.0.6",
-    description: "Return commands with given type",
+    description: "Returns commands with given type",
     brackets: true,
     unwrap: true,
     args: [

@@ -14,7 +14,7 @@ export default new NativeFunction({
     args: [
         {
             name: "guild ID",
-            description: "The guild to get sound from",
+            description: "The guild to pull sound from",
             rest: false,
             type: ArgType.Guild,
             required: true,
@@ -31,7 +31,7 @@ export default new NativeFunction({
     async execute(ctx, [guild, args]) {
         if (this.hasFields) {
             const name = args.join(";")
-            const sounds = await guild.soundboardSounds.fetch().catch(ctx.noop)
+            const sounds = await guild?.soundboardSounds.fetch().catch(ctx.noop)
             return this.success(sounds?.find((x) => x.name === name)?.soundId)
         }
         return this.success(ctx.sound?.soundId)

@@ -9,6 +9,7 @@ const structures_1 = require("../../structures");
 exports.default = new structures_1.NativeFunction({
     name: "$memberBoostingSince",
     version: "1.5.0",
+    description: "Returns when the member started boosting the guild",
     aliases: [
         "$boostingSince",
         "$boosterSince",
@@ -16,8 +17,6 @@ exports.default = new structures_1.NativeFunction({
     ],
     brackets: false,
     unwrap: true,
-    output: structures_1.ArgType.Number,
-    description: "Returns when the member started boosting the guild",
     args: [
         {
             name: "guild ID",
@@ -28,18 +27,19 @@ exports.default = new structures_1.NativeFunction({
         },
         {
             name: "user ID",
-            description: "The user to check boost status for",
+            description: "The member to check boost status for",
             rest: false,
             type: structures_1.ArgType.Member,
             pointer: 0,
             required: true,
         },
     ],
+    output: structures_1.ArgType.Number,
     execute(ctx, [, user]) {
         const member = user ?? ctx.member ?? ctx.interaction?.member;
         return this.success(member instanceof discord_js_1.GuildMember
-            ? member?.premiumSinceTimestamp || 0
-            : ("premium_since" in (ctx.interaction?.member ?? {}) ? new Date((ctx.interaction?.member).premium_since).getTime() : 0));
+            ? member.premiumSinceTimestamp || 0
+            : (member?.premium_since ? new Date(member.premium_since).getTime() : 0));
     },
 });
 //# sourceMappingURL=memberBoostingSince.js.map

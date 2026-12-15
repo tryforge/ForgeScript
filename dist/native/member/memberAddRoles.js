@@ -11,7 +11,6 @@ exports.default = new structures_1.NativeFunction({
     description: "Adds roles to a member, returns bool",
     unwrap: true,
     brackets: true,
-    output: structures_1.ArgType.Boolean,
     args: [
         {
             name: "guild ID",
@@ -22,7 +21,7 @@ exports.default = new structures_1.NativeFunction({
         },
         {
             name: "user ID",
-            description: "The user to add roles to",
+            description: "The member to add roles to",
             rest: false,
             type: structures_1.ArgType.Member,
             required: true,
@@ -36,10 +35,9 @@ exports.default = new structures_1.NativeFunction({
             pointer: 0,
         },
     ],
+    output: structures_1.ArgType.Boolean,
     async execute(ctx, [, member, roles]) {
-        member ??= ctx.member;
-        const d = await member.roles.add(roles, ctx.reason).catch(ctx.noop);
-        return this.success(!!d);
+        return this.success(!!(await member.roles.add(roles, ctx.reason).catch(ctx.noop)));
     },
 });
 //# sourceMappingURL=memberAddRoles.js.map

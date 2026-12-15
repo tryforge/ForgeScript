@@ -8,11 +8,11 @@ const structures_1 = require("../../structures");
 exports.default = new structures_1.NativeFunction({
     name: "$shardCount",
     version: "2.1.0",
+    description: "Returns the shard count of the client",
     aliases: [
         "$botShardCount",
         "$clientShardCount"
     ],
-    description: "Returns the shard count of the client",
     unwrap: false,
     output: structures_1.ArgType.Number,
     execute(ctx) {

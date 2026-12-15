@@ -3,18 +3,16 @@
 * Copyright © 2026 BotForge
 */
 
-import { BaseChannel, Message } from "discord.js"
+import type { BaseChannel, Message } from "discord.js"
 import { ArgType, NativeFunction } from "../../structures"
 
 export default new NativeFunction({
     name: "$sendMessage",
-    aliases: [
-        "$channelSendMessage"
-    ],
     version: "1.0.0",
     description: "Sends a message to a channel",
+    aliases: ["$channelSendMessage"],
     unwrap: true,
-    output: ArgType.Message,
+    brackets: true,
     args: [
         {
             name: "channel ID",
@@ -22,7 +20,7 @@ export default new NativeFunction({
             required: true,
             type: ArgType.Channel,
             rest: false,
-            check: (i: BaseChannel) => i.isTextBased(),
+            check: (i: BaseChannel) => i.isSendable(),
         },
         {
             name: "content",
@@ -37,10 +35,10 @@ export default new NativeFunction({
             type: ArgType.Boolean,
         },
     ],
-    brackets: true,
+    output: ArgType.Message,
     async execute(ctx, [channel, content, returnMessageID]) {
         ctx.container.content = content || undefined
         const msg = await ctx.container.send<Message<true>>(channel)
-        return this.success(returnMessageID ? msg?.id : undefined)
+        return this.success(returnMessageID ? msg?.id : null)
     },
 })

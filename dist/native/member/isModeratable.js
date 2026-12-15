@@ -8,8 +8,8 @@ const structures_1 = require("../../structures");
 exports.default = new structures_1.NativeFunction({
     name: "$isModeratable",
     version: "2.7.0",
-    aliases: ["$memberIsModeratable"],
     description: "Returns whether a member is moderatable",
+    aliases: ["$memberIsModeratable"],
     brackets: false,
     unwrap: true,
     args: [
@@ -31,8 +31,7 @@ exports.default = new structures_1.NativeFunction({
     ],
     output: structures_1.ArgType.Boolean,
     execute(ctx, [, member]) {
-        member ??= ctx.member;
-        return this.success(member?.moderatable ?? false);
+        return this.success((member ?? ctx.member)?.moderatable ?? false);
     },
 });
 //# sourceMappingURL=isModeratable.js.map

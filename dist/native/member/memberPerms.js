@@ -50,8 +50,12 @@ exports.default = new structures_1.NativeFunction({
     output: (0, array_1.default)(discord_js_1.PermissionFlagsBits),
     execute(ctx, [, user, sep, int]) {
         const member = user ?? ctx.member ?? ctx.interaction?.member;
-        const perms = new discord_js_1.PermissionsBitField(member?.permissions);
-        return this.success(int ? perms.bitfield : perms.toArray().join(sep ?? ", "));
+        const perms = member
+            ? new discord_js_1.PermissionsBitField(typeof member.permissions === "string"
+                ? BigInt(member.permissions)
+                : member.permissions)
+            : null;
+        return this.success(int ? perms?.bitfield : perms?.toArray().join(sep ?? ", "));
     },
 });
 //# sourceMappingURL=memberPerms.js.map

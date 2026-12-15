@@ -9,7 +9,7 @@ const structures_1 = require("../../structures");
 exports.default = new structures_1.NativeFunction({
     name: "$setDefaultForumLayout",
     version: "2.2.0",
-    description: "Sets a forum's default layout of posts",
+    description: "Sets a forum's default layout of posts, returns bool",
     unwrap: true,
     brackets: true,
     args: [

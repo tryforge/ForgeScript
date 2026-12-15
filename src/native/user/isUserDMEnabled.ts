@@ -23,7 +23,7 @@ export default new NativeFunction({
         }
     ],
     async execute(ctx, [user]) {
-        user ??= ctx.user!
+        user ??= ctx.user
         return this.success(
             !!(await user?.send("").catch((err) => (err instanceof DiscordAPIError && Number(err.code) === 50006)))
         )

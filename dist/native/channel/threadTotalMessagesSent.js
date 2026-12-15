@@ -9,9 +9,7 @@ exports.default = new structures_1.NativeFunction({
     name: "$threadTotalMessagesSent",
     version: "1.5.0",
     description: "Returns the total count of sent messages in a thread",
-    aliases: [
-        "$threadTotalMessagesCount"
-    ],
+    aliases: ["$threadTotalMessagesCount"],
     brackets: false,
     unwrap: true,
     output: structures_1.ArgType.Number,
@@ -27,7 +25,7 @@ exports.default = new structures_1.NativeFunction({
     ],
     async execute(ctx, [channel]) {
         const thread = (channel ?? ctx.channel);
-        return this.success(thread?.totalMessageSent ?? 0);
+        return this.success((thread?.isThread() ? thread.totalMessageSent : null) ?? 0);
     },
 });
 //# sourceMappingURL=threadTotalMessagesSent.js.map

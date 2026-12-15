@@ -10,6 +10,7 @@ exports.LinkRegex = /(https?:\/\/(?:www\.|(?!www))[a-zA-Z0-9][a-zA-Z0-9-]+[a-zA-
 exports.default = new structures_1.NativeFunction({
     name: "$isValidLink",
     version: "1.0.0",
+    description: "Checks whether a link is valid, this will not make sure that a site actually exists or returns success HTTP responses",
     brackets: true,
     unwrap: true,
     output: structures_1.ArgType.Boolean,
@@ -22,7 +23,6 @@ exports.default = new structures_1.NativeFunction({
             type: structures_1.ArgType.String,
         },
     ],
-    description: "Checks whether a link is valid, this will not make sure that a site actually exists or returns success HTTP responses",
     execute(ctx, [link]) {
         return this.success(exports.LinkRegex.test(link));
     },

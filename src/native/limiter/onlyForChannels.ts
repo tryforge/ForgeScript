@@ -21,7 +21,6 @@ export default new NativeFunction({
         },
         {
             name: "channels",
-            pointer: 0,
             description: "The channels to check for",
             rest: true,
             required: true,
@@ -32,7 +31,7 @@ export default new NativeFunction({
         const code = this.data.fields[0] as IExtendedCompiledFunctionField
         let ok = false
 
-        if (ctx.guild) {
+        if (ctx.channel) {
             const { args, return: rt } = await this["resolveMultipleArgs"](ctx, 1)
             if (!this["isValidReturnType"](rt)) return rt
             ok = args[0].some((x) => x.id === ctx.channel?.id) ?? false

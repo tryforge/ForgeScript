@@ -11,6 +11,8 @@ export const LinkRegex =
 export default new NativeFunction({
     name: "$isValidLink",
     version: "1.0.0",
+    description:
+        "Checks whether a link is valid, this will not make sure that a site actually exists or returns success HTTP responses",
     brackets: true,
     unwrap: true,
     output: ArgType.Boolean,
@@ -23,7 +25,6 @@ export default new NativeFunction({
             type: ArgType.String,
         },
     ],
-    description: "Checks whether a link is valid, this will not make sure that a site actually exists or returns success HTTP responses",
     execute(ctx, [link]) {
         return this.success(LinkRegex.test(link))
     },

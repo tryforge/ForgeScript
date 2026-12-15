@@ -30,8 +30,10 @@ exports.default = new structures_1.NativeFunction({
         },
     ],
     output: structures_1.ArgType.Invite,
-    execute(ctx, [guild, user]) {
-        return this.success(InviteTracker_1.InviteTracker.Inviters.get(guild?.id ?? ctx.guild?.id)?.get(user?.id ?? ctx.user?.id)?.code);
+    execute(ctx, [guild, member]) {
+        guild ??= ctx.guild;
+        member ??= ctx.member;
+        return this.success(this.hasFields ? InviteTracker_1.InviteTracker.Inviters.get(guild.id)?.get(member.id)?.code : null);
     },
 });
 //# sourceMappingURL=inviterCode.js.map

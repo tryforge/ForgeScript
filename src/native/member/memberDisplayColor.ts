@@ -11,7 +11,6 @@ export default new NativeFunction({
     description: "Returns the display color of a member",
     unwrap: true,
     brackets: false,
-    output: ArgType.Color,
     args: [
         {
             name: "guild ID",
@@ -23,14 +22,15 @@ export default new NativeFunction({
         {
             name: "user ID",
             pointer: 0,
-            description: "The user to get its color",
+            description: "The member to get its color",
             rest: false,
             type: ArgType.Member,
             required: true,
         },
     ],
+    output: ArgType.Color,
     execute(ctx, [, member]) {
-        member ??= ctx.member!
+        member ??= ctx.member
         return this.success(member?.displayHexColor)
     },
 })

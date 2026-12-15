@@ -3,7 +3,7 @@
 * Copyright © 2026 BotForge
 */
 
-import { BaseChannel, ThreadChannel } from "discord.js"
+import type { BaseChannel, ThreadChannel } from "discord.js"
 import { ArgType, NativeFunction } from "../../structures"
 import array from "../../functions/array"
 
@@ -32,7 +32,7 @@ export default new NativeFunction({
     ],
     output: array<ArgType.ForumTag>(),
     execute(ctx, [ch, sep]) {
-        const channel = (ch ?? ctx.channel) as ThreadChannel | undefined
-        return this.success(channel?.appliedTags?.join(sep ?? ", "))
+        const thread = (ch ?? ctx.channel) as ThreadChannel | null
+        return this.success(thread?.isThread() ? thread.appliedTags.join(sep ?? ", ") : null)
     },
 })

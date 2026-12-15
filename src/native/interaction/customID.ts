@@ -8,10 +8,10 @@ import { ArgType, NativeFunction } from "../../structures/@internal/NativeFuncti
 export default new NativeFunction({
     name: "$customID",
     version: "1.0.0",
-    description: "Retrieves the custom id of the interaction",
+    description: "Returns the custom id of this interaction",
     unwrap: true,
     output: ArgType.String,
-    execute: async function (ctx) {
+    execute: function (ctx) {
         return this.success(ctx.interaction && "customId" in ctx.interaction ? ctx.interaction.customId : undefined)
     },
 })

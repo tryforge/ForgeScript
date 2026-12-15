@@ -9,11 +9,9 @@ export default new NativeFunction({
     name: "$guildLowestRoleID",
     version: "1.5.0",
     description: "Returns the lowest role id of a guild",
-    aliases: [
-        "$serverLowestRoleID"
-    ],
+    aliases: ["$serverLowestRoleID"],
     brackets: false,
-    output: ArgType.Role,
+    unwrap: true,
     args: [
         {
             name: "guild ID",
@@ -23,10 +21,14 @@ export default new NativeFunction({
             type: ArgType.Guild,
         },
     ],
-    unwrap: true,
+    output: ArgType.Role,
     execute(ctx, [guild]) {
-        guild ??= ctx.guild!
-        const lowest = guild?.roles.cache.filter(role => role.id !== guild.id).sort((a, b) => a.position - b.position).first()
+        guild ??= ctx.guild
+
+        const lowest = guild?.roles.cache
+            .filter((x) => x.id !== guild.id)
+            .sort((a, b) => a.position - b.position)
+            .first()
 
         return this.success(lowest?.id ?? guild?.id)
     },

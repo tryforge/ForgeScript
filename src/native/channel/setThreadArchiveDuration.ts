@@ -9,12 +9,9 @@ import { ArgType, NativeFunction } from "../../structures"
 export default new NativeFunction({
     name: "$setThreadArchiveDuration",
     version: "1.5.0",
-    description: "Sets a thread's auto archive duration",
+    description: "Sets a thread's auto archive duration, returns bool",
+    aliases: ["$setThreadAutoArchiveDuration"],
     unwrap: true,
-    output: ArgType.Boolean,
-    aliases: [
-        "$setThreadAutoArchiveDuration"
-    ],
     brackets: true,
     args: [
         {
@@ -40,7 +37,10 @@ export default new NativeFunction({
             type: ArgType.String
         }
     ],
-    async execute(ctx, [ ch, dur, reason ]) {
-        return this.success(!!(await (ch as ThreadChannel).setAutoArchiveDuration(dur, reason || ctx.reason).catch(ctx.noop)))
+    output: ArgType.Boolean,
+    async execute(ctx, [ch, dur, reason]) {
+        return this.success(
+            !!(await (ch as ThreadChannel).setAutoArchiveDuration(dur, reason || ctx.reason).catch(ctx.noop))
+        )
     },
 })

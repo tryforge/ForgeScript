@@ -3,17 +3,17 @@
 * Copyright © 2026 BotForge
 */
 
-import { BaseChannel, ThreadChannel } from "discord.js"
+import type { BaseChannel, ThreadChannel } from "discord.js"
 import { ArgType, NativeFunction } from "../../structures"
 
 export default new NativeFunction({
     name: "$threadIsLocked",
     version: "2.7.0",
+    description: "Returns whether a thread is locked",
     aliases: [
         "$isLocked",
         "$threadLocked"
     ],
-    description: "Returns whether a thread is locked",
     brackets: false,
     unwrap: true,
     args: [
@@ -28,7 +28,7 @@ export default new NativeFunction({
     ],
     output: ArgType.Boolean,
     async execute(ctx, [channel]) {
-        const thread = (channel ?? ctx.channel) as ThreadChannel
-        return this.success(!!thread?.locked)
+        const thread = (channel ?? ctx.channel) as ThreadChannel | null
+        return this.success(thread?.isThread() ? !!thread.locked : false)
     },
 })

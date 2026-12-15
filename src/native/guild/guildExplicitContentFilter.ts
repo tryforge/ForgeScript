@@ -9,12 +9,10 @@ import { ArgType, NativeFunction } from "../../structures"
 export default new NativeFunction({
     name: "$guildExplicitContentFilter",
     version: "1.3.0",
-    description: "Returns the explicit content filter level for this guild",
+    description: "Returns the explicit content filter level of a guild",
+    aliases: ["$serverExplicitContentFilter"],
     brackets: false,
-    aliases: [
-        "$serverExplicitContentFilter"
-    ],
-    output: GuildExplicitContentFilter,
+    unwrap: true,
     args: [
         {
             name: "guild ID",
@@ -24,8 +22,9 @@ export default new NativeFunction({
             type: ArgType.Guild,
         },
     ],
-    unwrap: true,
+    output: GuildExplicitContentFilter,
     execute(ctx, [guild]) {
-        return this.success(GuildExplicitContentFilter[(guild ?? ctx.guild)?.explicitContentFilter])
+        guild ??= ctx.guild
+        return this.success(guild ? GuildExplicitContentFilter[guild.explicitContentFilter] : null)
     },
 })

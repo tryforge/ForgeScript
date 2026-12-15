@@ -12,10 +12,8 @@ const structures_1 = require("../../structures");
 exports.default = new structures_1.NativeFunction({
     name: "$guildBannedMembers",
     version: "1.4.0",
-    description: "Returns banned member ids of a guild",
-    aliases: [
-        "$serverBannedMembers"
-    ],
+    description: "Returns all banned member ids of a guild",
+    aliases: ["$serverBannedMembers"],
     unwrap: true,
     brackets: false,
     args: [
@@ -35,12 +33,12 @@ exports.default = new structures_1.NativeFunction({
         }
     ],
     output: (0, array_1.default)(),
-    async execute(ctx, [g, sep]) {
-        g ??= ctx.guild;
+    async execute(ctx, [guild, sep]) {
+        guild ??= ctx.guild;
         const ids = [];
         let after;
         do {
-            const bans = await g?.bans.fetch({ limit: 1000, after }).catch(ctx.noop);
+            const bans = await guild?.bans.fetch({ limit: 1000, after }).catch(ctx.noop);
             if (!bans)
                 break;
             ids.push(...bans.keys());

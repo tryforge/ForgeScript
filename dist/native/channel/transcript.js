@@ -13,8 +13,8 @@ const structures_1 = require("../../structures");
 exports.default = new structures_1.NativeFunction({
     name: "$transcript",
     version: "1.4.0",
-    aliases: ["$channelTranscript", "$createTranscript"],
     description: "Creates a channel transcript",
+    aliases: ["$channelTranscript", "$createTranscript"],
     brackets: true,
     unwrap: false,
     args: [

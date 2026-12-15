@@ -8,9 +8,9 @@ const structures_1 = require("../../structures");
 exports.default = new structures_1.NativeFunction({
     name: "$setVoiceUserLimit",
     version: "1.4.0",
-    description: "Sets the limit of users that can connect to this voice channel",
+    description: "Sets the limit of users that can connect to this voice channel, returns bool",
     brackets: true,
-    output: structures_1.ArgType.Boolean,
+    unwrap: true,
     args: [
         {
             name: "channel ID",
@@ -22,10 +22,10 @@ exports.default = new structures_1.NativeFunction({
         },
         {
             name: "limit",
+            description: "The new user limit",
             rest: false,
             type: structures_1.ArgType.Number,
             required: true,
-            description: "The new user limit"
         },
         {
             name: "reason",
@@ -35,7 +35,7 @@ exports.default = new structures_1.NativeFunction({
             type: structures_1.ArgType.String
         }
     ],
-    unwrap: true,
+    output: structures_1.ArgType.Boolean,
     async execute(ctx, [channel, limit, reason]) {
         return this.success(!!(await channel.setUserLimit(limit, reason || ctx.reason).catch(ctx.noop)));
     },

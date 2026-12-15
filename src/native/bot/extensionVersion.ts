@@ -8,10 +8,9 @@ import { ArgType, NativeFunction } from "../../structures"
 export default new NativeFunction({
     name: "$extensionVersion",
     version: "1.4.0",
+    description: "Returns the version an extension is running on",
     brackets: true,
     unwrap: true,
-    description: "Returns the version an extension is running on",
-    output: ArgType.String,
     args: [
         {
             name: "name",
@@ -21,7 +20,8 @@ export default new NativeFunction({
             type: ArgType.String
         }
     ],
-    execute(ctx, [ name ]) {
+    output: ArgType.String,
+    execute(ctx, [name]) {
         return this.success(ctx.client.getExtension(name)?.version)
     }
 })

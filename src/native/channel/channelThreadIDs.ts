@@ -3,7 +3,7 @@
 * Copyright © 2026 BotForge
 */
 
-import { BaseChannel, ThreadManager } from "discord.js"
+import type { BaseChannel, ThreadManager } from "discord.js"
 import { ArgType, NativeFunction } from "../../structures"
 import array from "../../functions/array"
 
@@ -31,10 +31,10 @@ export default new NativeFunction({
         },
     ],
     output: array<ArgType.Channel>(),
-    execute(ctx, [channel, sep]) {
-        const chan = channel ?? ctx.channel
+    execute(ctx, [chan, sep]) {
+        chan ??= ctx.channel
         return this.success(
-            "threads" in chan
+            chan && "threads" in chan
                 ? (chan.threads as ThreadManager).cache.map((x) => x.id).join(sep ?? ", ")
                 : null
         )

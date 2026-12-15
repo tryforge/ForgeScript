@@ -1,5 +1,5 @@
-import { ArgType, NativeFunction } from "../../structures";
 import { BaseChannel, VideoQualityMode } from "discord.js";
+import { ArgType, NativeFunction } from "../../structures";
 declare const _default: NativeFunction<[{
     name: string;
     description: string;
@@ -9,11 +9,11 @@ declare const _default: NativeFunction<[{
     check: (i: BaseChannel) => i is import("discord.js").VoiceBasedChannel;
 }, {
     name: string;
+    description: string;
     rest: false;
     required: true;
     type: ArgType.Enum;
     enum: typeof VideoQualityMode;
-    description: string;
 }, {
     name: string;
     description: string;

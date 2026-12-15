@@ -3,7 +3,7 @@
 * Copyright © 2026 BotForge
 */
 
-import { BaseChannel, ThreadChannel } from "discord.js"
+import type { BaseChannel, ThreadChannel } from "discord.js"
 import { ArgType, NativeFunction } from "../../structures"
 
 export default new NativeFunction({
@@ -12,7 +12,6 @@ export default new NativeFunction({
     description: "Removes a member from a thread, returns bool",
     brackets: true,
     unwrap: true,
-    output: ArgType.Boolean,
     args: [
         {
             name: "guild ID",
@@ -31,17 +30,15 @@ export default new NativeFunction({
         },
         {
             name: "user ID",
-            pointer: 0,
             description: "The member to remove",
+            pointer: 0,
             rest: false,
             required: true,
             type: ArgType.Member,
         },
     ],
+    output: ArgType.Boolean,
     async execute(ctx, [, channel, member]) {
-        const thread = channel as ThreadChannel
-        const success = await thread.members.remove(member.id).catch(ctx.noop)
-
-        return this.success(!!success)
+        return this.success(!!(await (channel as ThreadChannel).members.remove(member.id).catch(ctx.noop)))
     },
 })

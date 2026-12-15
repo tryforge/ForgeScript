@@ -3,7 +3,7 @@
 * Copyright © 2026 BotForge
 */
 
-import { BaseChannel, TextChannel } from "discord.js"
+import type { BaseChannel, TextChannel } from "discord.js"
 import { ArgType, NativeFunction } from "../../structures"
 
 export default new NativeFunction({
@@ -16,7 +16,7 @@ export default new NativeFunction({
     args: [
         {
             name: "channel ID",
-            description: "The channel to set its nsfw state",
+            description: "The channel to set slowmode for",
             rest: false,
             check: (i: BaseChannel) => "setRateLimitPerUser" in i,
             type: ArgType.Channel,
@@ -24,12 +24,15 @@ export default new NativeFunction({
         },
         {
             name: "seconds",
-            description: "The number of seconds per message",
+            description: "The number of seconds per message, omit to clear",
             rest: false,
             type: ArgType.Number,
+            default: 0
         },
     ],
     async execute(ctx, [channel, seconds]) {
-        return this.success(!!(await (channel as TextChannel).setRateLimitPerUser(seconds || 0, ctx.reason).catch(ctx.noop)))
+        return this.success(
+            !!(await (channel as TextChannel).setRateLimitPerUser(seconds || 0, ctx.reason).catch(ctx.noop))
+        )
     },
 })

@@ -9,7 +9,7 @@ import { ArgType, NativeFunction } from "../../structures"
 export default new NativeFunction({
     name: "$setDefaultForumLayout",
     version: "2.2.0",
-    description: "Sets a forum's default layout of posts",
+    description: "Sets a forum's default layout of posts, returns bool",
     unwrap: true,
     brackets: true,
     args: [
@@ -37,7 +37,9 @@ export default new NativeFunction({
         }
     ],
     output: ArgType.Boolean,
-    async execute(ctx, [ chan, layout, reason ]) {
-        return this.success(!!(await (chan as ForumChannel).setDefaultForumLayout(layout, reason || ctx.reason).catch(ctx.noop)))
+    async execute(ctx, [chan, layout, reason]) {
+        return this.success(
+            !!(await (chan as ForumChannel).setDefaultForumLayout(layout, reason || ctx.reason).catch(ctx.noop))
+        )
     },
 })

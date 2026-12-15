@@ -9,7 +9,7 @@ import { ArgType, NativeFunction } from "../../structures"
 export default new NativeFunction({
     name: "$stickerFormat",
     version: "1.4.0",
-    description: "Returns a sticker's format",
+    description: "Returns the format of a sticker",
     brackets: false,
     unwrap: true,
     args: [
@@ -22,8 +22,8 @@ export default new NativeFunction({
         }
     ],
     output: StickerFormatType,
-    execute(ctx, [ s ]) {
-        s ??= ctx.sticker!
-        return this.success(StickerFormatType[s?.format])
+    execute(ctx, [sticker]) {
+        sticker ??= ctx.sticker
+        return this.success(sticker ? StickerFormatType[sticker.format] : null)
     },
 })

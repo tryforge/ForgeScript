@@ -8,13 +8,10 @@ import { ArgType, NativeFunction } from "../../structures"
 
 export default new NativeFunction({
     name: "$mentionedRoles",
-    aliases: [
-        "$mentionedRole"
-    ],
-    output: array<ArgType.Role>(),
     version: "1.0.0",
-    brackets: false,
     description: "Returns the mentioned roles",
+    aliases: ["$mentionedRole"],
+    brackets: false,
     unwrap: true,
     args: [
         {
@@ -25,10 +22,11 @@ export default new NativeFunction({
             required: true,
         },
     ],
-    execute(ctx, [i]) {
+    output: array<ArgType.Role>(),
+    execute(ctx, [index]) {
         return this.success(
             this.hasFields
-                ? ctx.message?.mentions.roles.at(i)?.id
+                ? ctx.message?.mentions.roles.at(index!)?.id
                 : ctx.message?.mentions.roles.map((x) => x.id).join(", ")
         )
     },

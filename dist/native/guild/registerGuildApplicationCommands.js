@@ -11,11 +11,21 @@ exports.default = new structures_1.NativeFunction({
     description: "Registers all application commands with type: 1 to a guild",
     unwrap: true,
     brackets: false,
-    args: [structures_1.Arg.requiredGuild(undefined, "The guild to register commands to")],
+    args: [
+        {
+            name: "guild ID",
+            description: "The guild to register commands to",
+            rest: false,
+            required: true,
+            type: structures_1.ArgType.Guild,
+        },
+    ],
     output: structures_1.ArgType.Boolean,
-    async execute(ctx, [g]) {
-        g ??= ctx.guild;
-        return this.success(!!(await ctx.client.applicationCommands.registerGuild(g)?.catch(ctx.noop)));
+    async execute(ctx, [guild]) {
+        guild ??= ctx.guild;
+        if (!guild)
+            return this.success(false);
+        return this.success(!!(await ctx.client.applicationCommands.registerGuild(guild)?.catch(ctx.noop)));
     },
 });
 //# sourceMappingURL=registerGuildApplicationCommands.js.map

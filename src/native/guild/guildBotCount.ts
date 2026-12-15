@@ -9,10 +9,9 @@ export default new NativeFunction({
     name: "$guildBotCount",
     version: "1.0.0",
     description: "Returns the bot count of a guild",
+    aliases: ["$serverBotCount"],
     brackets: false,
-    aliases: [
-        "$serverBotCount"
-    ],
+    unwrap: true,
     args: [
         {
             name: "guild ID",
@@ -23,9 +22,8 @@ export default new NativeFunction({
         },
     ],
     output: ArgType.Number,
-    unwrap: true,
     execute(ctx, [guild]) {
-        guild ??= ctx.guild!
+        guild ??= ctx.guild
         return this.success(guild?.members.cache.filter((x) => x.user.bot).size)
     },
 })

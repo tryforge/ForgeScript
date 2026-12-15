@@ -9,11 +9,10 @@ const structures_1 = require("../../structures");
 exports.default = new structures_1.NativeFunction({
     name: "$nickname",
     version: "1.0.0",
-    description: "Returns the member nickname",
-    brackets: false,
+    description: "Returns the nickname of a member",
     aliases: ["$memberNickname"],
     unwrap: true,
-    output: structures_1.ArgType.String,
+    brackets: false,
     args: [
         {
             name: "guild ID",
@@ -31,9 +30,10 @@ exports.default = new structures_1.NativeFunction({
             required: true,
         },
     ],
+    output: structures_1.ArgType.String,
     execute(ctx, [, user]) {
         const member = user ?? ctx.member ?? ctx.interaction?.member;
-        return this.success(member instanceof discord_js_1.GuildMember ? member?.nickname : ctx.interaction?.member?.nick);
+        return this.success(member instanceof discord_js_1.GuildMember ? member.nickname : member?.nick);
     },
 });
 //# sourceMappingURL=nickname.js.map

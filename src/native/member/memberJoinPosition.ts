@@ -11,7 +11,6 @@ export default new NativeFunction({
     description: "Returns the position at which the member joined the guild",
     unwrap: true,
     brackets: false,
-    output: ArgType.Number,
     args: [
         {
             name: "guild ID",
@@ -29,9 +28,16 @@ export default new NativeFunction({
             required: true,
         },
     ],
+    output: ArgType.Number,
     execute(ctx, [guild, member]) {
-        guild ??= ctx.guild!
-        member ??= ctx.member!
-        return this.success(guild ? [...guild.members.cache.sort((a, b) => a.joinedTimestamp! - b.joinedTimestamp!).values()].findIndex(x => x.id === member?.id) + 1 : 0)
+        guild ??= ctx.guild
+        member ??= ctx.member
+
+        return this.success(
+            guild
+                ? [...guild.members.cache.sorted((a, b) => a.joinedTimestamp! - b.joinedTimestamp!).values()]
+                    .findIndex((x) => x.id === member?.id) + 1
+                : 0
+        )
     },
 })

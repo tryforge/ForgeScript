@@ -9,12 +9,10 @@ const structures_1 = require("../../structures");
 exports.default = new structures_1.NativeFunction({
     name: "$guildVerificationLevel",
     version: "1.3.0",
-    description: "Returns the server verification level",
+    description: "Returns the verification level of a guild",
+    aliases: ["$serverVerificationLevel"],
     brackets: false,
-    aliases: [
-        "$serverVerificationLevel"
-    ],
-    output: discord_js_1.GuildVerificationLevel,
+    unwrap: true,
     args: [
         {
             name: "guild ID",
@@ -24,9 +22,10 @@ exports.default = new structures_1.NativeFunction({
             type: structures_1.ArgType.Guild,
         },
     ],
-    unwrap: true,
+    output: discord_js_1.GuildVerificationLevel,
     execute(ctx, [guild]) {
-        return this.success(discord_js_1.GuildVerificationLevel[(guild ?? ctx.guild)?.verificationLevel]);
+        guild ??= ctx.guild;
+        return this.success(guild ? discord_js_1.GuildVerificationLevel[guild.verificationLevel] : null);
     },
 });
 //# sourceMappingURL=guildVerificationLevel.js.map

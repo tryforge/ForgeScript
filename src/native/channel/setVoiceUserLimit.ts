@@ -3,15 +3,15 @@
 * Copyright © 2026 BotForge
 */
 
+import type { BaseChannel, VoiceChannel } from "discord.js"
 import { ArgType, NativeFunction } from "../../structures"
-import { BaseChannel, VoiceChannel } from "discord.js"
 
 export default new NativeFunction({
     name: "$setVoiceUserLimit",
     version: "1.4.0",
-    description: "Sets the limit of users that can connect to this voice channel",
+    description: "Sets the limit of users that can connect to this voice channel, returns bool",
     brackets: true,
-    output: ArgType.Boolean,
+    unwrap: true,
     args: [
         {
             name: "channel ID",
@@ -23,10 +23,10 @@ export default new NativeFunction({
         },
         {
             name: "limit",
+            description: "The new user limit",
             rest: false,
             type: ArgType.Number,
             required: true,
-            description: "The new user limit"
         },
         {
             name: "reason",
@@ -36,8 +36,10 @@ export default new NativeFunction({
             type: ArgType.String
         }
     ],
-    unwrap: true,
-    async execute(ctx, [channel, limit, reason ]) {
-        return this.success(!!(await (channel as VoiceChannel).setUserLimit(limit, reason || ctx.reason).catch(ctx.noop)))
+    output: ArgType.Boolean,
+    async execute(ctx, [channel, limit, reason]) {
+        return this.success(
+            !!(await (channel as VoiceChannel).setUserLimit(limit, reason || ctx.reason).catch(ctx.noop))
+        )
     },
 })

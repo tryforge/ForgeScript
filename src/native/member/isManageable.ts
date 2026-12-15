@@ -8,8 +8,8 @@ import { ArgType, NativeFunction } from "../../structures"
 export default new NativeFunction({
     name: "$isManageable",
     version: "2.7.0",
-    aliases: ["$memberIsManageable"],
     description: "Returns whether a member is manageable",
+    aliases: ["$memberIsManageable"],
     brackets: false,
     unwrap: true,
     args: [
@@ -31,7 +31,6 @@ export default new NativeFunction({
     ],
     output: ArgType.Boolean,
     execute(ctx, [, member]) {
-        member ??= ctx.member!
-        return this.success(member?.manageable ?? false)
+        return this.success((member ?? ctx.member)?.manageable ?? false)
     },
 })

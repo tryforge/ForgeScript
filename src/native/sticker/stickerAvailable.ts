@@ -21,8 +21,7 @@ export default new NativeFunction({
         }
     ],
     output: ArgType.Boolean,
-    execute(ctx, [ s ]) {
-        s ??= ctx.sticker!
-        return this.success(s?.available)
+    execute(ctx, [sticker]) {
+        return this.success((sticker ?? ctx.sticker)?.available)
     },
 })

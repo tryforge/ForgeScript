@@ -23,7 +23,7 @@ exports.default = new structures_1.NativeFunction({
     output: structures_1.ArgType.User,
     execute(ctx, [emoji]) {
         emoji ??= ctx.emoji;
-        return this.success(emoji && "author" in emoji ? emoji.author?.id : undefined);
+        return this.success(emoji && "author" in emoji ? emoji.author?.id : null);
     },
 });
 //# sourceMappingURL=emojiAuthorID.js.map

@@ -9,7 +9,7 @@ const structures_1 = require("../../structures");
 exports.default = new structures_1.NativeFunction({
     name: "$stickerFormat",
     version: "1.4.0",
-    description: "Returns a sticker's format",
+    description: "Returns the format of a sticker",
     brackets: false,
     unwrap: true,
     args: [
@@ -22,9 +22,9 @@ exports.default = new structures_1.NativeFunction({
         }
     ],
     output: discord_js_1.StickerFormatType,
-    execute(ctx, [s]) {
-        s ??= ctx.sticker;
-        return this.success(discord_js_1.StickerFormatType[s?.format]);
+    execute(ctx, [sticker]) {
+        sticker ??= ctx.sticker;
+        return this.success(sticker ? discord_js_1.StickerFormatType[sticker.format] : null);
     },
 });
 //# sourceMappingURL=stickerFormat.js.map

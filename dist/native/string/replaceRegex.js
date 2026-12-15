@@ -8,9 +8,9 @@ const structures_1 = require("../../structures");
 exports.default = new structures_1.NativeFunction({
     name: "$replaceRegex",
     version: "1.0.0",
-    description: "Replace text in a string using regex",
+    description: "Replaces text in a string using regex",
+    brackets: true,
     unwrap: true,
-    output: structures_1.ArgType.String,
     args: [
         {
             name: "text",
@@ -21,7 +21,7 @@ exports.default = new structures_1.NativeFunction({
         },
         {
             name: "match",
-            description: "Regex to match in base",
+            description: "The regex to match in base",
             rest: false,
             required: true,
             type: structures_1.ArgType.String,
@@ -48,7 +48,7 @@ exports.default = new structures_1.NativeFunction({
             type: structures_1.ArgType.Number,
         },
     ],
-    brackets: true,
+    output: structures_1.ArgType.String,
     execute(ctx, [text, raw, flags, replacement, amount]) {
         amount ??= -1;
         const regex = new RegExp(raw, flags);

@@ -12,7 +12,9 @@ exports.default = new structures_1.NativeFunction({
     unwrap: false,
     output: structures_1.ArgType.String,
     execute(ctx) {
-        return this.success(ctx.interaction && "options" in ctx.interaction && "getSubcommand" in ctx.interaction.options ? ctx.interaction.options.getSubcommand(false) : undefined);
+        return this.success(ctx.interaction && "options" in ctx.interaction && "getSubcommand" in ctx.interaction.options
+            ? ctx.interaction.options.getSubcommand(false)
+            : null);
     },
 });
 //# sourceMappingURL=applicationSubCommandName.js.map

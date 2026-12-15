@@ -13,10 +13,8 @@ exports.default = new structures_1.NativeFunction({
     name: "$channelPinnedMessages",
     version: "1.5.0",
     description: "Returns the pinned messages of a channel",
+    aliases: ["$pinnedMessages"],
     brackets: false,
-    aliases: [
-        "$pinnedMessages"
-    ],
     unwrap: true,
     args: [
         {
@@ -39,7 +37,7 @@ exports.default = new structures_1.NativeFunction({
     async execute(ctx, [channel, sep]) {
         channel ??= ctx.channel;
         const pins = await channel?.messages.fetchPins().catch(ctx.noop);
-        return this.success(pins ? pins.items.map((pin) => pin.message.id).join(sep ?? ", ") : null);
+        return this.success(pins ? pins.items.map((x) => x.message.id).join(sep ?? ", ") : null);
     },
 });
 //# sourceMappingURL=channelPinnedMessages.js.map

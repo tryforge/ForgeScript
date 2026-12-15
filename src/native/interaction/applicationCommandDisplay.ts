@@ -21,7 +21,7 @@ export default new NativeFunction({
         }
     ],
     output: ArgType.String,
-    execute(ctx, [ suppress ]) {
+    execute(ctx, [suppress]) {
         suppress ??= false
         return this.success(ctx.client.applicationCommands.getDisplay(ctx.interaction, suppress))
     },

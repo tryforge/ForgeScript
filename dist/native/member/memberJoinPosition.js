@@ -11,7 +11,6 @@ exports.default = new structures_1.NativeFunction({
     description: "Returns the position at which the member joined the guild",
     unwrap: true,
     brackets: false,
-    output: structures_1.ArgType.Number,
     args: [
         {
             name: "guild ID",
@@ -29,10 +28,14 @@ exports.default = new structures_1.NativeFunction({
             required: true,
         },
     ],
+    output: structures_1.ArgType.Number,
     execute(ctx, [guild, member]) {
         guild ??= ctx.guild;
         member ??= ctx.member;
-        return this.success(guild ? [...guild.members.cache.sort((a, b) => a.joinedTimestamp - b.joinedTimestamp).values()].findIndex(x => x.id === member?.id) + 1 : 0);
+        return this.success(guild
+            ? [...guild.members.cache.sorted((a, b) => a.joinedTimestamp - b.joinedTimestamp).values()]
+                .findIndex((x) => x.id === member?.id) + 1
+            : 0);
     },
 });
 //# sourceMappingURL=memberJoinPosition.js.map

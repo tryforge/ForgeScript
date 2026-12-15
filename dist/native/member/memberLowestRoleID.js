@@ -10,7 +10,6 @@ exports.default = new structures_1.NativeFunction({
     version: "1.5.0",
     description: "Returns the lowest role id of a member",
     unwrap: true,
-    output: structures_1.ArgType.Role,
     brackets: false,
     args: [
         {
@@ -23,16 +22,20 @@ exports.default = new structures_1.NativeFunction({
         {
             name: "user ID",
             pointer: 0,
-            description: "The user to get its lowest role id",
+            description: "The member to get its lowest role id",
             rest: false,
             type: structures_1.ArgType.Member,
             required: true,
         },
     ],
+    output: structures_1.ArgType.Role,
     execute(ctx, [guild, member]) {
         guild ??= ctx.guild;
         member ??= ctx.member;
-        const lowest = member?.roles.cache.filter(role => role.id !== guild?.id).sort((a, b) => a.position - b.position).first();
+        const lowest = member?.roles.cache
+            .filter((x) => x.id !== guild?.id)
+            .sort((a, b) => a.position - b.position)
+            .first();
         return this.success(lowest?.id ?? guild?.id);
     },
 });

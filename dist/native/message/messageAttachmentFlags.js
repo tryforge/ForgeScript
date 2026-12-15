@@ -13,7 +13,7 @@ const array_1 = __importDefault(require("../../functions/array"));
 exports.default = new structures_1.NativeFunction({
     name: "$messageAttachmentFlags",
     version: "1.5.0",
-    description: "Returns the flags of an attachment from this message",
+    description: "Returns the flags of an attachment from a message",
     brackets: false,
     unwrap: true,
     args: [

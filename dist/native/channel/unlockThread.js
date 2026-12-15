@@ -8,11 +8,10 @@ const structures_1 = require("../../structures");
 exports.default = new structures_1.NativeFunction({
     name: "$unlockThread",
     version: "1.5.0",
-    aliases: ["$unlockPost"],
     description: "Unlocks a thread, returns bool",
+    aliases: ["$unlockPost"],
     brackets: false,
     unwrap: true,
-    output: structures_1.ArgType.Boolean,
     args: [
         {
             name: "channel ID",
@@ -29,12 +28,12 @@ exports.default = new structures_1.NativeFunction({
             type: structures_1.ArgType.String,
         },
     ],
+    output: structures_1.ArgType.Boolean,
     async execute(ctx, [channel, reason]) {
         const thread = (channel ?? ctx.channel);
         if (!thread?.isThread())
             return this.success(false);
-        const success = await thread.setLocked(false, reason || ctx.reason).catch(ctx.noop);
-        return this.success(!!success);
+        return this.success(!!(await thread.setLocked(false, reason || ctx.reason).catch(ctx.noop)));
     },
 });
 //# sourceMappingURL=unlockThread.js.map

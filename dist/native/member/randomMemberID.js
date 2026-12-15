@@ -10,7 +10,6 @@ exports.default = new structures_1.NativeFunction({
     version: "1.0.3",
     description: "Returns a random member ID of a guild",
     unwrap: true,
-    output: structures_1.ArgType.Member,
     brackets: false,
     args: [
         {
@@ -21,9 +20,9 @@ exports.default = new structures_1.NativeFunction({
             type: structures_1.ArgType.Guild,
         },
     ],
-    execute(ctx, [g]) {
-        g ??= ctx.guild;
-        return this.success(g?.members.cache.randomKey());
+    output: structures_1.ArgType.Member,
+    execute(ctx, [guild]) {
+        return this.success((guild ?? ctx.guild)?.members.cache.randomKey());
     },
 });
 //# sourceMappingURL=randomMemberID.js.map

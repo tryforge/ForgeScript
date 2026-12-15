@@ -9,12 +9,12 @@ import { ArgType, NativeFunction } from "../../structures"
 export default new NativeFunction({
     name: "$fetchEmbeds",
     version: "1.4.0",
+    description: "Fetches an embed or all embeds from a message to the next response",
     aliases: [
         "$fetchEmbed",
         "$cloneEmbed",
         "$cloneEmbeds"
     ],
-    description: "Fetches an embed or all embeds from a message to the next response",
     brackets: false,
     unwrap: true,
     args: [
@@ -40,22 +40,20 @@ export default new NativeFunction({
             type: ArgType.Number
         }
     ],
-    execute(ctx, [ , msg, index ]) {
-        msg ??= ctx.message!
-        const embeds = msg?.embeds
-        
+    execute(ctx, [, msg, index]) {
+        const embeds = (msg ?? ctx.message)?.embeds
+
         if (embeds === undefined)
             return this.success()
-        
+
         if (typeof index === "number") {
             const embed = embeds[index]
-            if (!embed)
-                return this.success()
+            if (!embed) return this.success()
             ctx.container.embeds.push(EmbedBuilder.from(embed))
             return this.success()
         }
 
-        ctx.container.embeds.push(...embeds.map(x => EmbedBuilder.from(x)))
+        ctx.container.embeds.push(...embeds.map((x) => EmbedBuilder.from(x)))
         return this.success()
     },
 })

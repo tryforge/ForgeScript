@@ -34,7 +34,7 @@ exports.default = new structures_1.NativeFunction({
     ],
     execute(ctx, [prop, sep]) {
         const bulk = ctx.states?.bulk?.new;
-        if (this.hasFields)
+        if (prop)
             return this.success(bulk_1.BulkProperties[prop](bulk, sep));
         return this.successJSON(bulk);
     },

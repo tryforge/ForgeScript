@@ -11,11 +11,10 @@ exports.default = new structures_1.NativeFunction({
     description: "Returns a role id with given name",
     brackets: false,
     unwrap: true,
-    output: structures_1.ArgType.Role,
     args: [
         {
             name: "guild ID",
-            description: "The guild to pull the role from",
+            description: "The guild to pull role from",
             rest: false,
             type: structures_1.ArgType.Guild,
             required: true,
@@ -29,10 +28,11 @@ exports.default = new structures_1.NativeFunction({
             required: true,
         },
     ],
+    output: structures_1.ArgType.Role,
     execute(ctx, [guild, args]) {
         if (this.hasFields) {
             const name = args.join(";");
-            return this.success(guild.roles.cache.find((x) => x.name === name)?.id);
+            return this.success(guild?.roles.cache.find((x) => x.name === name)?.id);
         }
         return this.success(ctx.role?.id);
     },

@@ -30,7 +30,6 @@ export default new NativeFunction({
     ],
     output: ArgType.Number,
     execute(ctx, [, sound]) {
-        sound ??= ctx.sound!
-        return this.success(sound?.createdTimestamp)
+        return this.success((sound ?? ctx.sound)?.createdTimestamp)
     },
 })

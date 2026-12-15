@@ -9,11 +9,9 @@ export default new NativeFunction({
     name: "$guildLeave",
     version: "1.0.0",
     description: "Leaves a guild",
+    aliases: ["$serverLeave"],
     brackets: false,
-    aliases: [
-        "$serverLeave"
-    ],
-    output: ArgType.Boolean,
+    unwrap: true,
     args: [
         {
             name: "guild ID",
@@ -23,9 +21,8 @@ export default new NativeFunction({
             type: ArgType.Guild,
         },
     ],
-    unwrap: true,
-    async execute(ctx, [g]) {
-        g ??= ctx.guild!
-        return this.success(!!(await g?.leave().catch(ctx.noop)))
+    output: ArgType.Boolean,
+    async execute(ctx, [guild]) {
+        return this.success(!!(await (guild ?? ctx.guild)?.leave().catch(ctx.noop)))
     },
 })

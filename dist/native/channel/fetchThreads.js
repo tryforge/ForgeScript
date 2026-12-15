@@ -33,9 +33,9 @@ exports.default = new structures_1.NativeFunction({
             type: structures_1.ArgType.Boolean,
         },
     ],
-    async execute(ctx, [channel, archived, priv]) {
-        const chan = channel ?? ctx.channel;
-        if ("threads" in chan) {
+    async execute(ctx, [chan, archived, priv]) {
+        chan ??= ctx.channel;
+        if (chan && "threads" in chan) {
             const threads = chan.threads;
             if (archived)
                 await threads.fetchArchived({ type: priv ? "private" : undefined, fetchAll: true }).catch(ctx.noop);

@@ -11,7 +11,6 @@ exports.default = new structures_1.NativeFunction({
     description: "Returns the display color of a member",
     unwrap: true,
     brackets: false,
-    output: structures_1.ArgType.Color,
     args: [
         {
             name: "guild ID",
@@ -23,12 +22,13 @@ exports.default = new structures_1.NativeFunction({
         {
             name: "user ID",
             pointer: 0,
-            description: "The user to get its color",
+            description: "The member to get its color",
             rest: false,
             type: structures_1.ArgType.Member,
             required: true,
         },
     ],
+    output: structures_1.ArgType.Color,
     execute(ctx, [, member]) {
         member ??= ctx.member;
         return this.success(member?.displayHexColor);

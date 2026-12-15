@@ -11,14 +11,13 @@ export default new NativeFunction({
     version: "1.5.0",
     description: "Modifies a channel's archive duration",
     unwrap: true,
-    output: ArgType.Boolean,
     brackets: true,
     args: [
         {
             name: "channel ID",
+            description: "The channel to modify",
             type: ArgType.Channel,
             check: (i: BaseChannel) => "setDefaultAutoArchiveDuration" in i,
-            description: "The channel to modify",
             rest: false,
             required: true
         },
@@ -37,7 +36,10 @@ export default new NativeFunction({
             type: ArgType.String
         }
     ],
-    async execute(ctx, [ ch, dur, reason ]) {
-        return this.success(!!(await (ch as TextChannel).setDefaultAutoArchiveDuration(dur, reason || ctx.reason).catch(ctx.noop)))
+    output: ArgType.Boolean,
+    async execute(ctx, [ch, dur, reason]) {
+        return this.success(
+            !!(await (ch as TextChannel).setDefaultAutoArchiveDuration(dur, reason || ctx.reason).catch(ctx.noop))
+        )
     },
 })

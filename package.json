@@ -6,8 +6,10 @@
   "main": "dist/index.js",
   "scripts": {
     "prepublishOnly": "tsc",
-    "build": "tsc -p tsconfig.build.json && node dist/@build/license && tsc -p tsconfig.json",
-    "docgen": "npm run build && typedoc && node dist/docgen && tsc -p tsconfig.json",
+    "check": "tsc --noEmit",
+    "compile": "tsc -p tsconfig.json",
+    "build": "tsc -p tsconfig.build.json && node dist/@build/license && npm run compile",
+    "docgen": "npm run build && typedoc && node dist/docgen && npm run compile",
     "eslint": "eslint ./src/**/*.ts --fix",
     "commit": "npm run docgen && node dist/@build/commit",
     "test": "npm run build && node dist/__tests__/runner"
