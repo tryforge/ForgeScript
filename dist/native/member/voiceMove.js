@@ -9,33 +9,32 @@ exports.default = new structures_1.NativeFunction({
     name: "$voiceMove",
     version: "1.4.0",
     description: "Moves a member from a voice channel, returns bool",
+    aliases: ["$memberVoiceMove"],
     brackets: true,
-    aliases: [
-        "$memberVoiceMove"
-    ],
-    output: structures_1.ArgType.Boolean,
+    unwrap: true,
     args: [
         {
             name: "guild ID",
             description: "The guild to pull member from",
             rest: false,
             required: true,
-            type: structures_1.ArgType.Guild
+            type: structures_1.ArgType.Guild,
         },
         {
             name: "user ID",
+            description: "The user to move",
             rest: false,
             required: true,
             type: structures_1.ArgType.Member,
             pointer: 0,
-            description: "The user to move"
         },
         {
             name: "channel ID",
-            description: "The voice channel to move this user to",
+            description: "The voice channel to move this user to, disconnects the user if empty",
             rest: false,
             required: false,
             type: structures_1.ArgType.Channel,
+            pointer: 0,
             check: (i) => i.isVoiceBased()
         },
         {
@@ -45,7 +44,7 @@ exports.default = new structures_1.NativeFunction({
             type: structures_1.ArgType.String,
         }
     ],
-    unwrap: true,
+    output: structures_1.ArgType.Boolean,
     async execute(ctx, [, member, voice, reason]) {
         return this.success(!!(await member.voice.setChannel(voice, reason || ctx.reason).catch(ctx.noop)));
     },

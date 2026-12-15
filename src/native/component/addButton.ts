@@ -5,7 +5,6 @@
 
 import { ButtonBuilder, ButtonStyle, ComponentType } from "discord.js"
 import { ArgType, NativeFunction } from "../../structures"
-import { resolveNumericEnum } from "../../functions/enum"
 
 export default new NativeFunction({
     name: "$addButton",
@@ -18,40 +17,38 @@ export default new NativeFunction({
             name: "custom ID",
             description: "The custom id for this component",
             rest: false,
-            type: ArgType.String,
             required: true,
+            type: ArgType.String,
         },
         {
             name: "label",
             description: "The button label",
             rest: false,
-            type: ArgType.String,
             required: true,
+            type: ArgType.String,
         },
         {
             name: "style",
             description: "The style for this button",
-            enum: ButtonStyle,
-            type: ArgType.Enum,
-            required: true,
             rest: false,
+            required: true,
+            type: ArgType.Enum,
+            enum: ButtonStyle,
         },
         {
             name: "emoji",
+            description: "The emoji for this button",
             rest: false,
             type: ArgType.String,
-            description: "The emoji for this button",
         },
         {
             name: "disabled",
+            description: "Whether to disable the button",
             rest: false,
             type: ArgType.Boolean,
-            description: "Whether to disable the button",
         },
     ],
     execute(ctx, [id, label, style, emoji, disabled]) {
-        style = resolveNumericEnum(ButtonStyle, style)
-
         const btn = new ButtonBuilder()
             .setDisabled(disabled || false)
             .setStyle(style)

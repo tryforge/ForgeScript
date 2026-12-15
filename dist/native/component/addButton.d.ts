@@ -4,31 +4,31 @@ declare const _default: NativeFunction<[{
     name: string;
     description: string;
     rest: false;
-    type: ArgType.String;
     required: true;
+    type: ArgType.String;
 }, {
     name: string;
     description: string;
     rest: false;
-    type: ArgType.String;
     required: true;
+    type: ArgType.String;
 }, {
     name: string;
     description: string;
-    enum: typeof ButtonStyle;
+    rest: false;
+    required: true;
     type: ArgType.Enum;
-    required: true;
-    rest: false;
+    enum: typeof ButtonStyle;
 }, {
     name: string;
+    description: string;
     rest: false;
     type: ArgType.String;
-    description: string;
 }, {
     name: string;
+    description: string;
     rest: false;
     type: ArgType.Boolean;
-    description: string;
 }], true, true>;
 export default _default;
 //# sourceMappingURL=addButton.d.ts.map

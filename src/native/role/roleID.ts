@@ -24,7 +24,6 @@ export default new NativeFunction({
             description: "The role name to return its id",
             rest: true,
             type: ArgType.String,
-            pointer: 0,
             required: true,
         },
     ],

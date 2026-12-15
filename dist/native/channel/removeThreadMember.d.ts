@@ -9,6 +9,7 @@ declare const _default: NativeFunction<[{
 }, {
     name: string;
     description: string;
+    pointer: number;
     rest: false;
     required: true;
     type: ArgType.Channel;

@@ -3,40 +3,39 @@
 * Copyright © 2026 BotForge
 */
 
-import { BaseChannel, GuildVoiceChannelResolvable } from "discord.js"
+import type { BaseChannel, GuildVoiceChannelResolvable } from "discord.js"
 import { ArgType, NativeFunction } from "../../structures"
 
 export default new NativeFunction({
     name: "$voiceMove",
     version: "1.4.0",
     description: "Moves a member from a voice channel, returns bool",
+    aliases: ["$memberVoiceMove"],
     brackets: true,
-    aliases: [
-        "$memberVoiceMove"
-    ],
-    output: ArgType.Boolean,
+    unwrap: true,
     args: [
         {
             name: "guild ID",
             description: "The guild to pull member from",
             rest: false,
             required: true,
-            type: ArgType.Guild
+            type: ArgType.Guild,
         },
         {
             name: "user ID",
+            description: "The user to move",
             rest: false,
             required: true,
             type: ArgType.Member,
             pointer: 0,
-            description: "The user to move"
         },
         {
             name: "channel ID",
-            description: "The voice channel to move this user to",
+            description: "The voice channel to move this user to, disconnects the user if empty",
             rest: false,
             required: false,
             type: ArgType.Channel,
+            pointer: 0,
             check: (i: BaseChannel) => i.isVoiceBased()
         },
         {
@@ -46,8 +45,10 @@ export default new NativeFunction({
             type: ArgType.String,
         }
     ],
-    unwrap: true,
-    async execute(ctx, [, member, voice, reason ]) {
-        return this.success(!!(await member.voice.setChannel(voice as GuildVoiceChannelResolvable, reason || ctx.reason).catch(ctx.noop)))
+    output: ArgType.Boolean,
+    async execute(ctx, [, member, voice, reason]) {
+        return this.success(
+            !!(await member.voice.setChannel(voice as GuildVoiceChannelResolvable, reason || ctx.reason).catch(ctx.noop))
+        )
     },
 })

@@ -25,7 +25,6 @@ exports.default = new structures_1.NativeFunction({
             rest: false,
             required: true,
             type: structures_1.ArgType.String,
-            pointer: 2,
         },
         {
             name: "flags",

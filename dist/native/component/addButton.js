@@ -6,7 +6,6 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 const discord_js_1 = require("discord.js");
 const structures_1 = require("../../structures");
-const enum_1 = require("../../functions/enum");
 exports.default = new structures_1.NativeFunction({
     name: "$addButton",
     version: "1.0.0",
@@ -18,39 +17,38 @@ exports.default = new structures_1.NativeFunction({
             name: "custom ID",
             description: "The custom id for this component",
             rest: false,
-            type: structures_1.ArgType.String,
             required: true,
+            type: structures_1.ArgType.String,
         },
         {
             name: "label",
             description: "The button label",
             rest: false,
-            type: structures_1.ArgType.String,
             required: true,
+            type: structures_1.ArgType.String,
         },
         {
             name: "style",
             description: "The style for this button",
-            enum: discord_js_1.ButtonStyle,
-            type: structures_1.ArgType.Enum,
-            required: true,
             rest: false,
+            required: true,
+            type: structures_1.ArgType.Enum,
+            enum: discord_js_1.ButtonStyle,
         },
         {
             name: "emoji",
+            description: "The emoji for this button",
             rest: false,
             type: structures_1.ArgType.String,
-            description: "The emoji for this button",
         },
         {
             name: "disabled",
+            description: "Whether to disable the button",
             rest: false,
             type: structures_1.ArgType.Boolean,
-            description: "Whether to disable the button",
         },
     ],
     execute(ctx, [id, label, style, emoji, disabled]) {
-        style = (0, enum_1.resolveNumericEnum)(discord_js_1.ButtonStyle, style);
         const btn = new discord_js_1.ButtonBuilder()
             .setDisabled(disabled || false)
             .setStyle(style);

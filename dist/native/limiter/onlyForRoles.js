@@ -21,7 +21,6 @@ exports.default = new structures_1.NativeFunction({
         },
         {
             name: "roles",
-            pointer: 0,
             description: "The roles to check for",
             rest: true,
             required: true,

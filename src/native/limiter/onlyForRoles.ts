@@ -21,7 +21,6 @@ export default new NativeFunction({
         },
         {
             name: "roles",
-            pointer: 0,
             description: "The roles to check for",
             rest: true,
             required: true,

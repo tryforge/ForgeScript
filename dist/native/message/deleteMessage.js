@@ -8,31 +8,28 @@ const structures_1 = require("../../structures");
 exports.default = new structures_1.NativeFunction({
     name: "$deleteMessage",
     version: "1.0.0",
+    description: "Deletes given messages, returns the count of messages deleted",
+    aliases: ["$deleteMessages"],
     brackets: true,
     unwrap: true,
-    output: structures_1.ArgType.Number,
-    aliases: [
-        "$deleteMessages"
-    ],
-    description: "Deletes given messages, returns the count of messages deleted",
     args: [
         {
             name: "channel ID",
             description: "The channel to delete this message from",
             rest: false,
             required: true,
-            check: (i) => i.isTextBased(),
             type: structures_1.ArgType.Channel,
+            check: (i) => i.isTextBased(),
         },
         {
             name: "messages",
             description: "The message ids to delete",
             rest: true,
             required: true,
-            pointer: 0,
             type: structures_1.ArgType.String,
         },
     ],
+    output: structures_1.ArgType.Number,
     async execute(ctx, [channel, messages]) {
         const ch = channel;
         if (!messages.length)

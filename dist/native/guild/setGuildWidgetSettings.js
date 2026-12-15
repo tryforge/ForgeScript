@@ -10,24 +10,23 @@ exports.default = new structures_1.NativeFunction({
     name: "$setGuildWidgetSettings",
     version: "2.1.0",
     description: "Sets the widget settings of a guild, returns bool",
+    aliases: ["$setServerWidgetSettings"],
+    brackets: true,
     unwrap: true,
-    aliases: [
-        "$setServerWidgetSettings"
-    ],
-    output: structures_1.ArgType.Boolean,
     args: [
         {
             name: "guild ID",
             description: "The guild to set widget settings on",
             rest: false,
-            type: structures_1.ArgType.Guild,
             required: true,
+            type: structures_1.ArgType.Guild,
         },
         {
             name: "channel ID",
             description: "The invite channel for the widget",
             rest: false,
             type: structures_1.ArgType.Channel,
+            pointer: 0,
             check: (i) => (i instanceof discord_js_1.GuildChannel && !(i instanceof discord_js_1.StageChannel) && !(i instanceof discord_js_1.CategoryChannel))
         },
         {
@@ -43,7 +42,7 @@ exports.default = new structures_1.NativeFunction({
             type: structures_1.ArgType.String,
         },
     ],
-    brackets: true,
+    output: structures_1.ArgType.Boolean,
     async execute(ctx, [guild, chan, enabled, reason]) {
         return this.success((await guild.setWidgetSettings({
             channel: chan || null,

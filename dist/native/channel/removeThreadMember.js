@@ -22,6 +22,7 @@ exports.default = new structures_1.NativeFunction({
         {
             name: "channel ID",
             description: "The thread to remove member from",
+            pointer: 0,
             rest: false,
             required: true,
             type: structures_1.ArgType.Channel,

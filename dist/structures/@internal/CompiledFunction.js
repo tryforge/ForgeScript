@@ -186,13 +186,18 @@ class CompiledFunction {
         return value;
     }
     resolveBigInt(ctx, arg, str, ref) {
-        return BigInt(str);
+        try {
+            return BigInt(str);
+        }
+        catch {
+            return;
+        }
     }
     resolveColor(ctx, arg, str, ref) {
         return (0, hex_1.resolveColor)(str);
     }
     resolvePermission(ctx, arg, str, ref) {
-        if (!(str in discord_js_1.PermissionFlagsBits))
+        if (!Object.hasOwn(discord_js_1.PermissionFlagsBits, str))
             return;
         return str;
     }
@@ -211,7 +216,10 @@ class CompiledFunction {
         }
     }
     resolveEnum(ctx, arg, str, ref) {
-        return arg.enum[str];
+        if (!Object.hasOwn(arg.enum, str))
+            return;
+        const value = arg.enum[str];
+        return typeof value === "string" && typeof arg.enum[value] === "number" ? arg.enum[value] : value;
     }
     resolveBoolean(ctx, arg, str, ref) {
         return str === "true" ? true : str === "false" ? false : undefined;
@@ -225,6 +233,8 @@ class CompiledFunction {
     resolveChannel(ctx, arg, str, ref) {
         if (!CompiledFunction.IdRegex.test(str))
             return;
+        if (arg.pointer !== undefined)
+            return this.resolvePointer(arg, ref, ctx.guild)?.channels.fetch(str).catch(ctx.noop);
         return ctx.client.channels.fetch(str).catch(ctx.noop);
     }
     async resolveTextChannel(ctx, arg, str, ref) {
@@ -255,12 +265,11 @@ class CompiledFunction {
         return this.resolveRole(ctx, arg, str, ref) ?? this.resolveUser(ctx, arg, str, ref);
     }
     resolveGuildEmoji(ctx, arg, str, ref) {
-        const fromUrl = CompiledFunction.CDNIdRegex.exec(str);
-        if (fromUrl !== null)
-            return ctx.client.emojis.cache.get(fromUrl[2]);
-        const parsed = (0, discord_js_1.parseEmoji)(str);
-        const id = parsed?.id ?? str;
-        return ctx.client.emojis.cache.get(id);
+        const id = CompiledFunction.CDNIdRegex.exec(str)?.[2] ?? (0, discord_js_1.parseEmoji)(str)?.id ?? str;
+        const emojis = arg.pointer === undefined
+            ? ctx.client.emojis.cache
+            : this.resolvePointer(arg, ref, ctx.guild)?.emojis.cache;
+        return emojis?.get(id);
     }
     resolveApplicationEmoji(ctx, arg, str, ref) {
         const fromUrl = CompiledFunction.CDNIdRegex.exec(str);
@@ -286,12 +295,12 @@ class CompiledFunction {
         return this.resolvePointer(arg, ref, ctx.channel)?.availableTags.find((x) => x.id === str);
     }
     resolveSticker(ctx, arg, str, ref) {
-        const fromUrl = CompiledFunction.CDNIdRegex.exec(str);
-        if (fromUrl !== null)
-            return ctx.client.fetchSticker(fromUrl[2]).catch(ctx.noop);
-        if (!CompiledFunction.IdRegex.test(str))
+        const id = CompiledFunction.CDNIdRegex.exec(str)?.[2] ?? str;
+        if (!CompiledFunction.IdRegex.test(id))
             return;
-        return ctx.client.fetchSticker(str).catch(ctx.noop);
+        if (arg.pointer !== undefined)
+            return this.resolvePointer(arg, ref, ctx.guild)?.stickers.fetch(id).catch(ctx.noop);
+        return ctx.client.fetchSticker(id).catch(ctx.noop);
     }
     async resolveAttachment(ctx, arg, str, ref) {
         const splits = str.split(/(\\\\|\/)/);
@@ -369,7 +378,7 @@ class CompiledFunction {
         if (!(symbol in CompiledFunction.OverwriteSymbolMapping))
             return;
         const perm = str.slice(1);
-        if (!(perm in discord_js_1.PermissionFlagsBits))
+        if (!Object.hasOwn(discord_js_1.PermissionFlagsBits, perm))
             return;
         return {
             permission: perm,

@@ -8,10 +8,9 @@ const structures_1 = require("../../structures");
 exports.default = new structures_1.NativeFunction({
     name: "$deleteStickers",
     version: "1.0.0",
+    description: "Deletes given stickers, returns the count of stickers deleted",
     brackets: true,
     unwrap: true,
-    output: structures_1.ArgType.Number,
-    description: "Deletes given stickers, returns the count of stickers deleted",
     args: [
         {
             name: "guild ID",
@@ -25,10 +24,10 @@ exports.default = new structures_1.NativeFunction({
             description: "The stickers to delete",
             rest: true,
             required: true,
-            pointer: 0,
             type: structures_1.ArgType.String,
         },
     ],
+    output: structures_1.ArgType.Number,
     async execute(ctx, [g, stickers]) {
         let count = 0;
         for (let i = 0, len = stickers.length; i < len; i++) {

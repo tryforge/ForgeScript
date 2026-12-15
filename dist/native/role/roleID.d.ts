@@ -10,7 +10,6 @@ declare const _default: NativeFunction<[{
     description: string;
     rest: true;
     type: ArgType.String;
-    pointer: number;
     required: true;
 }], true, false>;
 export default _default;

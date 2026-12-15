@@ -269,7 +269,11 @@ export class CompiledFunction<
     }
 
     private resolveBigInt(ctx: Context, arg: IArg, str: string, ref: Array<unknown>) {
-        return BigInt(str)
+        try {
+            return BigInt(str)
+        } catch {
+            return
+        }
     }
 
     private resolveColor(ctx: Context, arg: IArg, str: string, ref: Array<unknown>) {
@@ -277,7 +281,7 @@ export class CompiledFunction<
     }
 
     private resolvePermission(ctx: Context, arg: IArg, str: string, ref: Array<unknown>) {
-        if (!(str in PermissionFlagsBits)) return
+        if (!Object.hasOwn(PermissionFlagsBits, str)) return
         return str
     }
 
@@ -298,7 +302,9 @@ export class CompiledFunction<
     }
 
     private resolveEnum(ctx: Context, arg: IArg, str: string, ref: Array<unknown>) {
-        return arg.enum![str]
+        if (!Object.hasOwn(arg.enum!, str)) return
+        const value = arg.enum![str]
+        return typeof value === "string" && typeof arg.enum![value] === "number" ? arg.enum![value] : value
     }
 
     private resolveBoolean(ctx: Context, arg: IArg, str: string, ref: Array<unknown>) {
@@ -314,6 +320,8 @@ export class CompiledFunction<
 
     private resolveChannel(ctx: Context, arg: IArg, str: string, ref: Array<unknown>) {
         if (!CompiledFunction.IdRegex.test(str)) return
+        if (arg.pointer !== undefined)
+            return this.resolvePointer(arg, ref, ctx.guild)?.channels.fetch(str).catch(ctx.noop)
         return ctx.client.channels.fetch(str).catch(ctx.noop)
     }
 
@@ -347,12 +355,11 @@ export class CompiledFunction<
     }
 
     private resolveGuildEmoji(ctx: Context, arg: IArg, str: string, ref: Array<unknown>) {
-        const fromUrl = CompiledFunction.CDNIdRegex.exec(str)
-        if (fromUrl !== null) return ctx.client.emojis.cache.get(fromUrl[2])
-
-        const parsed = parseEmoji(str)
-        const id = parsed?.id ?? str
-        return ctx.client.emojis.cache.get(id)
+        const id = CompiledFunction.CDNIdRegex.exec(str)?.[2] ?? parseEmoji(str)?.id ?? str
+        const emojis = arg.pointer === undefined
+            ? ctx.client.emojis.cache
+            : this.resolvePointer(arg, ref, ctx.guild)?.emojis.cache
+        return emojis?.get(id)
     }
 
     private resolveApplicationEmoji(ctx: Context, arg: IArg, str: string, ref: Array<unknown>) {
@@ -380,11 +387,11 @@ export class CompiledFunction<
     }
 
     private resolveSticker(ctx: Context, arg: IArg, str: string, ref: Array<unknown>) {
-        const fromUrl = CompiledFunction.CDNIdRegex.exec(str)
-        if (fromUrl !== null) return ctx.client.fetchSticker(fromUrl[2]).catch(ctx.noop)
-
-        if (!CompiledFunction.IdRegex.test(str)) return
-        return ctx.client.fetchSticker(str).catch(ctx.noop)
+        const id = CompiledFunction.CDNIdRegex.exec(str)?.[2] ?? str
+        if (!CompiledFunction.IdRegex.test(id)) return
+        if (arg.pointer !== undefined)
+            return this.resolvePointer(arg, ref, ctx.guild)?.stickers.fetch(id).catch(ctx.noop)
+        return ctx.client.fetchSticker(id).catch(ctx.noop)
     }
 
     private async resolveAttachment(ctx: Context, arg: IArg, str: string, ref: Array<unknown>) {
@@ -474,7 +481,7 @@ export class CompiledFunction<
         const symbol = str[0]
         if (!(symbol in CompiledFunction.OverwriteSymbolMapping)) return
         const perm = str.slice(1)
-        if (!(perm in PermissionFlagsBits)) return
+        if (!Object.hasOwn(PermissionFlagsBits, perm)) return
         return {
             permission: perm as PermissionsString,
             value: CompiledFunction.OverwriteSymbolMapping[

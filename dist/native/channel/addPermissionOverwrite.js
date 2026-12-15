@@ -17,18 +17,16 @@ exports.default = new structures_1.NativeFunction({
         {
             name: "roleOrUser",
             description: "The role or member to set perms for",
-            type: structures_1.ArgType.RoleOrUser,
             rest: false,
             required: true,
-            pointer: 0,
-            pointerProperty: "guild"
+            type: structures_1.ArgType.RoleOrUser,
         },
         {
             name: "perms",
             description: "The permissions to allow or disallow, (+,-)Perm",
-            type: structures_1.ArgType.OverwritePermission,
             rest: true,
             required: true,
+            type: structures_1.ArgType.OverwritePermission,
             enum: discord_js_1.PermissionFlagsBits
         }
     ],

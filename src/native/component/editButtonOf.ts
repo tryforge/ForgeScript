@@ -5,12 +5,11 @@
 
 import { ActionRow, ActionRowBuilder, ButtonBuilder, ButtonStyle, MessageActionRowComponent } from "discord.js"
 import { ArgType, NativeFunction } from "../../structures"
-import { resolveNumericEnum } from "../../functions/enum"
 
 export default new NativeFunction({
     name: "$editButtonOf",
     version: "1.5.0",
-    description: "Edits a button component of a message",
+    description: "Edits a button component of a message, returns bool",
     unwrap: true,
     brackets: true,
     args: [
@@ -33,15 +32,15 @@ export default new NativeFunction({
             name: "custom ID",
             description: "The custom id to find the component",
             rest: false,
-            type: ArgType.String,
             required: true,
+            type: ArgType.String,
         },
         {
             name: "new custom ID",
             description: "The new custom id for this component",
             rest: false,
-            type: ArgType.String,
             required: true,
+            type: ArgType.String,
         },
         {
             name: "label",
@@ -52,26 +51,26 @@ export default new NativeFunction({
         {
             name: "style",
             description: "The new style for this button",
-            enum: ButtonStyle,
-            type: ArgType.Enum,
             rest: false,
+            type: ArgType.Enum,
+            enum: ButtonStyle,
         },
         {
             name: "emoji",
+            description: "The new emoji for this button",
             rest: false,
             type: ArgType.String,
-            description: "The new emoji for this button",
         },
         {
             name: "disabled",
+            description: "Whether to disable the button",
             rest: false,
             type: ArgType.Boolean,
-            description: "Whether to disable the button",
         },
     ],
     output: ArgType.Boolean,
     async execute(ctx, [, m, oldId, id, label, style, emoji, disabled]) {
-        const components = m.components.map(x => ActionRowBuilder.from(x as ActionRow<MessageActionRowComponent>))
+        const components = m.components.map((x) => ActionRowBuilder.from(x as ActionRow<MessageActionRowComponent>))
 
         const rowIndex = components.findIndex((x) =>
             x.components.some((x) => "custom_id" in x.data && x.data.custom_id === oldId)
@@ -83,7 +82,7 @@ export default new NativeFunction({
         ) as ButtonBuilder
 
         if (!btn) return this.success()
-        style = (style ? resolveNumericEnum(ButtonStyle, style) : btn.data.style)
+        style ||= btn.data.style!
 
         if (label) btn.setLabel(label)
         if (style) btn.setStyle(style)

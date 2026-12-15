@@ -24,7 +24,6 @@ exports.default = new structures_1.NativeFunction({
             description: "The role name to return its id",
             rest: true,
             type: structures_1.ArgType.String,
-            pointer: 0,
             required: true,
         },
     ],

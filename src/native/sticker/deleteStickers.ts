@@ -8,10 +8,9 @@ import { ArgType, NativeFunction } from "../../structures"
 export default new NativeFunction({
     name: "$deleteStickers",
     version: "1.0.0",
+    description: "Deletes given stickers, returns the count of stickers deleted",
     brackets: true,
     unwrap: true,
-    output: ArgType.Number,
-    description: "Deletes given stickers, returns the count of stickers deleted",
     args: [
         {
             name: "guild ID",
@@ -25,10 +24,10 @@ export default new NativeFunction({
             description: "The stickers to delete",
             rest: true,
             required: true,
-            pointer: 0,
             type: ArgType.String,
         },
     ],
+    output: ArgType.Number,
     async execute(ctx, [g, stickers]) {
         let count = 0
         for (let i = 0, len = stickers.length; i < len; i++) {
