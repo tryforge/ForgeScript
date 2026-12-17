@@ -8,10 +8,36 @@ const structures_1 = require("../../structures");
 exports.default = new structures_1.NativeFunction({
     name: "$suppressErrors",
     version: "2.9.0",
-    description: "Prevents errors from being sent to the channel, outputs them to console instead",
+    description: "Suppresses possible outcoming errors that are sent to channel",
+    brackets: true,
     unwrap: false,
-    execute(ctx) {
+    args: [
+        {
+            name: "code",
+            description: "The code to execute if an error occurs",
+            rest: false,
+            required: true,
+            type: structures_1.ArgType.String,
+        },
+        {
+            name: "variable",
+            description: "The variable to load the error message to",
+            rest: false,
+            type: structures_1.ArgType.String,
+        },
+    ],
+    async execute(ctx) {
+        const code = this.data.fields[0];
+        const { args, return: rt } = await this["resolveMultipleArgs"](ctx, 1);
+        if (!this["isValidReturnType"](rt))
+            return rt;
+        const [name] = args;
         ctx.runtime.redirectErrorsToConsole = true;
+        ctx.runtime.errorCode = (c, error) => {
+            if (name)
+                c.setEnvironmentKey(name, error);
+            return this["resolveCode"](c, code);
+        };
         return this.success();
     },
 });
