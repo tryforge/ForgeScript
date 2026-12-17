@@ -10,7 +10,7 @@ exports.default = new structures_1.NativeFunction({
     version: "1.5.0",
     description: "Returns the id of the user this message replies to",
     unwrap: true,
-    output: structures_1.ArgType.User,
+    brackets: false,
     args: [
         {
             name: "channel ID",
@@ -29,11 +29,11 @@ exports.default = new structures_1.NativeFunction({
             required: true,
         },
     ],
-    brackets: false,
+    output: structures_1.ArgType.User,
     async execute(ctx, [channel, message]) {
-        channel ??= ctx.channel;
+        const chan = (channel ?? ctx.channel);
         const msg = (message ?? ctx.message)?.reference?.messageId;
-        return this.success(msg ? (await channel.messages.fetch(msg)).author.id : undefined);
+        return this.success(msg ? (await chan?.messages.fetch(msg).catch(() => null))?.author.id : undefined);
     }
 });
 //# sourceMappingURL=userReferenceID.js.map

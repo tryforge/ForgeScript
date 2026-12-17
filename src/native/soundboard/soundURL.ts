@@ -30,7 +30,6 @@ export default new NativeFunction({
     ],
     output: ArgType.URL,
     execute(ctx, [, sound]) {
-        sound ??= ctx.sound!
-        return this.success(sound?.url)
+        return this.success((sound ?? ctx.sound)?.url)
     },
 })

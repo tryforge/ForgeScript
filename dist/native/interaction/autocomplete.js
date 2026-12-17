@@ -8,7 +8,7 @@ const structures_1 = require("../../structures");
 exports.default = new structures_1.NativeFunction({
     name: "$autocomplete",
     version: "1.0.6",
-    description: "Forces autocomplete response",
+    description: "Forces an autocomplete response",
     unwrap: false,
     async execute(ctx) {
         await ctx.container.send(ctx.obj);

@@ -39,10 +39,15 @@ exports.default = new structures_1.NativeFunction({
             required: true,
         },
     ],
-    output: structures_1.ArgType.Unknown,
+    output: [
+        structures_1.ArgType.Json,
+        structures_1.ArgType.Unknown
+    ],
     execute(ctx, [, msg, prop]) {
         const poll = (msg ?? ctx.message)?.poll;
-        return this.success(poll ? poll_1.PollProperties[prop](poll) : null);
+        if (poll && prop)
+            return this.success(poll_1.PollProperties[prop](poll));
+        return this.successJSON(poll);
     },
 });
 //# sourceMappingURL=getPoll.js.map

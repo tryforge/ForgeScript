@@ -77,6 +77,6 @@ export default new NativeFunction({
             }
         }).toJSON().slice(0, limit)
 
-        return this.success(search?.map((x) => RoleProperties[prop!](x)).join(sep ?? ", "))
+        return this.success(search?.map((x) => RoleProperties[prop](x)).join(sep ?? ", "))
     },
 })

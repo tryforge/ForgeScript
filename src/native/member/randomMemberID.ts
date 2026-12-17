@@ -10,7 +10,6 @@ export default new NativeFunction({
     version: "1.0.3",
     description: "Returns a random member ID of a guild",
     unwrap: true,
-    output: ArgType.Member,
     brackets: false,
     args: [
         {
@@ -21,9 +20,8 @@ export default new NativeFunction({
             type: ArgType.Guild,
         },
     ],
-    execute(ctx, [g]) {
-        g ??= ctx.guild!
-
-        return this.success(g?.members.cache.randomKey())
+    output: ArgType.Member,
+    execute(ctx, [guild]) {
+        return this.success((guild ?? ctx.guild)?.members.cache.randomKey())
     },
 })

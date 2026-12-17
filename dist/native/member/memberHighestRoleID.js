@@ -10,7 +10,6 @@ exports.default = new structures_1.NativeFunction({
     version: "1.0.0",
     description: "Returns the highest role id of a member",
     unwrap: true,
-    output: structures_1.ArgType.Role,
     brackets: false,
     args: [
         {
@@ -29,6 +28,7 @@ exports.default = new structures_1.NativeFunction({
             required: true,
         },
     ],
+    output: structures_1.ArgType.Role,
     execute(ctx, [, member]) {
         member ??= ctx.member;
         return this.success(member?.roles.highest.id);

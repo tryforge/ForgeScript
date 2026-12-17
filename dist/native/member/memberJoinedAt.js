@@ -12,7 +12,6 @@ exports.default = new structures_1.NativeFunction({
     description: "Returns the timestamp the member joined at",
     unwrap: true,
     brackets: false,
-    output: structures_1.ArgType.Number,
     args: [
         {
             name: "guild ID",
@@ -30,11 +29,12 @@ exports.default = new structures_1.NativeFunction({
             required: true,
         },
     ],
+    output: structures_1.ArgType.Number,
     execute(ctx, [, user]) {
         const member = user ?? ctx.member ?? ctx.interaction?.member;
         return this.success(member instanceof discord_js_1.GuildMember
-            ? member?.joinedTimestamp
-            : ("joined_at" in (ctx.interaction?.member ?? {}) ? new Date((ctx.interaction?.member).joined_at).getTime() : null));
+            ? member.joinedTimestamp
+            : (member?.joined_at ? new Date(member.joined_at).getTime() : null));
     },
 });
 //# sourceMappingURL=memberJoinedAt.js.map

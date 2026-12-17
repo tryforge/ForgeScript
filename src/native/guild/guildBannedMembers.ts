@@ -9,10 +9,8 @@ import { ArgType, NativeFunction } from "../../structures"
 export default new NativeFunction({
     name: "$guildBannedMembers",
     version: "1.4.0",
-    description: "Returns banned member ids of a guild",
-    aliases: [
-        "$serverBannedMembers"
-    ],
+    description: "Returns all banned member ids of a guild",
+    aliases: ["$serverBannedMembers"],
     unwrap: true,
     brackets: false,
     args: [
@@ -32,14 +30,14 @@ export default new NativeFunction({
         }
     ],
     output: array<ArgType.User>(),
-    async execute(ctx, [g, sep]) {
-        g ??= ctx.guild!
+    async execute(ctx, [guild, sep]) {
+        guild ??= ctx.guild
 
         const ids: string[] = []
         let after: string | undefined
 
         do {
-            const bans = await g?.bans.fetch({ limit: 1000, after }).catch(ctx.noop)
+            const bans = await guild?.bans.fetch({ limit: 1000, after }).catch(ctx.noop)
             if (!bans) break
             ids.push(...bans.keys())
             after = bans.size === 1000 ? bans.lastKey() : undefined

@@ -11,7 +11,7 @@ export default new NativeFunction({
     version: "1.0.0",
     description: "Returns the banner of a user",
     brackets: false,
-    output: ArgType.URL,
+    unwrap: true,
     args: [
         {
             name: "user ID",
@@ -33,11 +33,10 @@ export default new NativeFunction({
             type: ArgType.String,
         },
     ],
-    unwrap: true,
+    output: ArgType.URL,
     async execute(ctx, [user, size, ext]) {
-        user ??= ctx.user!
-
-        if (!user?.banner) await user.fetch()
+        user ??= ctx.user
+        if (!user?.banner) await user?.fetch()
 
         return this.success(
             user?.bannerURL({

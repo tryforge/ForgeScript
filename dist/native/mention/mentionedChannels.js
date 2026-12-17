@@ -11,13 +11,10 @@ const array_1 = __importDefault(require("../../functions/array"));
 const structures_1 = require("../../structures");
 exports.default = new structures_1.NativeFunction({
     name: "$mentionedChannels",
-    aliases: [
-        "$mentionedChannel"
-    ],
-    output: (0, array_1.default)(),
     version: "1.0.0",
-    brackets: false,
     description: "Returns the mentioned channels",
+    aliases: ["$mentionedChannel"],
+    brackets: false,
     unwrap: true,
     args: [
         {
@@ -34,11 +31,12 @@ exports.default = new structures_1.NativeFunction({
             type: structures_1.ArgType.Boolean,
         },
     ],
-    execute(ctx, [i, rt]) {
+    output: (0, array_1.default)(),
+    execute(ctx, [index, rt]) {
         const id = this.hasFields
-            ? ctx.message?.mentions.channels.at(i)?.id
+            ? ctx.message?.mentions.channels.at(index)?.id
             : ctx.message?.mentions.channels.map((x) => x.id).join(", ");
-        return this.success(id ?? (rt ? ctx.channel?.id : undefined));
+        return this.success(id ?? (rt ? ctx.channel?.id : null));
     },
 });
 //# sourceMappingURL=mentionedChannels.js.map

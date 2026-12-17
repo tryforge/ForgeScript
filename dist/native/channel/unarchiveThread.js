@@ -8,11 +8,10 @@ const structures_1 = require("../../structures");
 exports.default = new structures_1.NativeFunction({
     name: "$unarchiveThread",
     version: "1.0.0",
-    aliases: ["$unarchivePost"],
     description: "Unarchives a thread, returns bool",
+    aliases: ["$unarchivePost"],
     brackets: false,
     unwrap: true,
-    output: structures_1.ArgType.Boolean,
     args: [
         {
             name: "channel ID",
@@ -29,12 +28,12 @@ exports.default = new structures_1.NativeFunction({
             type: structures_1.ArgType.String,
         },
     ],
+    output: structures_1.ArgType.Boolean,
     async execute(ctx, [channel, reason]) {
         const thread = (channel ?? ctx.channel);
         if (!thread?.isThread())
             return this.success(false);
-        const success = await thread.setArchived(false, reason || ctx.reason).catch(ctx.noop);
-        return this.success(!!success);
+        return this.success(!!(await thread.setArchived(false, reason || ctx.reason).catch(ctx.noop)));
     },
 });
 //# sourceMappingURL=unarchiveThread.js.map

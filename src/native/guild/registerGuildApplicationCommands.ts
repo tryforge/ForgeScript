@@ -3,7 +3,7 @@
 * Copyright © 2026 BotForge
 */
 
-import { Arg, ArgType, NativeFunction } from "../../structures"
+import { ArgType, NativeFunction } from "../../structures"
 
 export default new NativeFunction({
     name: "$registerGuildApplicationCommands",
@@ -11,10 +11,19 @@ export default new NativeFunction({
     description: "Registers all application commands with type: 1 to a guild",
     unwrap: true,
     brackets: false,
-    args: [Arg.requiredGuild(undefined, "The guild to register commands to")],
+    args: [
+        {
+            name: "guild ID",
+            description: "The guild to register commands to",
+            rest: false,
+            required: true,
+            type: ArgType.Guild,
+        },
+    ],
     output: ArgType.Boolean,
-    async execute(ctx, [g]) {
-        g ??= ctx.guild!
-        return this.success(!!(await ctx.client.applicationCommands.registerGuild(g)?.catch(ctx.noop)))
+    async execute(ctx, [guild]) {
+        guild ??= ctx.guild
+        if (!guild) return this.success(false)
+        return this.success(!!(await ctx.client.applicationCommands.registerGuild(guild)?.catch(ctx.noop)))
     },
 })

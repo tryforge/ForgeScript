@@ -9,16 +9,13 @@ exports.default = new structures_1.NativeFunction({
     name: "$isGuildMuted",
     version: "1.0.0",
     description: "Returns whether a member is server muted",
+    aliases: ["$memberIsGuildMuted"],
     brackets: false,
-    aliases: [
-        "$memberIsGuildMuted"
-    ],
-    output: structures_1.ArgType.Boolean,
     unwrap: true,
     args: [
         {
             name: "guild ID",
-            description: "The guild to pull the member from",
+            description: "The guild to pull member from",
             rest: false,
             type: structures_1.ArgType.Guild,
             required: true,
@@ -32,9 +29,9 @@ exports.default = new structures_1.NativeFunction({
             required: true,
         },
     ],
+    output: structures_1.ArgType.Boolean,
     execute(ctx, [, member]) {
-        member ??= ctx.member;
-        return this.success(member?.voice.serverMute ?? false);
+        return this.success((member ?? ctx.member)?.voice.serverMute ?? false);
     },
 });
 //# sourceMappingURL=isGuildMuted.js.map

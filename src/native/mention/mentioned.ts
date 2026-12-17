@@ -9,10 +9,9 @@ import { ArgType, NativeFunction } from "../../structures"
 export default new NativeFunction({
     name: "$mentioned",
     version: "1.0.0",
-    brackets: false,
     description: "Returns the mentioned users",
+    brackets: false,
     unwrap: true,
-    output: array<ArgType.User>(),
     args: [
         {
             name: "index",
@@ -23,15 +22,17 @@ export default new NativeFunction({
         },
         {
             name: "return author",
-            description: "Return author ID if not found",
+            description: "Whether to return the author ID if not found",
             rest: false,
             type: ArgType.Boolean,
         },
     ],
-    execute(ctx, [i, rt]) {
+    output: array<ArgType.User>(),
+    execute(ctx, [index, rt]) {
         const id: string | undefined = this.hasFields
-            ? ctx.message?.mentions.users.at(i)?.id
+            ? ctx.message?.mentions.users.at(index!)?.id
             : ctx.message?.mentions.users.map((x) => x.id).join(", ")
-        return this.success(id ?? (rt ? ctx.user?.id : undefined))
+
+        return this.success(id ?? (rt ? ctx.user?.id : null))
     },
 })

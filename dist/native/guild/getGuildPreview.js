@@ -39,7 +39,7 @@ exports.default = new structures_1.NativeFunction({
         structures_1.ArgType.Unknown
     ],
     async execute(ctx, [guild, prop, sep]) {
-        const preview = await (this.hasFields ? ctx.client.fetchGuildPreview(guild).catch(ctx.noop) : ctx.guild?.fetchPreview().catch(ctx.noop));
+        const preview = await (guild ? ctx.client.fetchGuildPreview(guild).catch(ctx.noop) : ctx.guild?.fetchPreview().catch(ctx.noop));
         if (preview && prop)
             return this.success(guild_1.GuildPreviewProperties[prop](preview, sep));
         return this.successJSON(preview);

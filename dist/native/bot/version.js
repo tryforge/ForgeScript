@@ -9,11 +9,9 @@ exports.default = new structures_1.NativeFunction({
     name: "$version",
     version: "1.0.0",
     description: "Returns the package version the client is using",
+    aliases: ["$packageVersion"],
     unwrap: false,
     output: structures_1.ArgType.String,
-    aliases: [
-        "$packageVersion"
-    ],
     execute(ctx) {
         return this.success(ctx.client.version);
     },

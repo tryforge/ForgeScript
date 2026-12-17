@@ -3,13 +3,13 @@
 * Copyright © 2026 BotForge
 */
 
-import { BaseChannel, ThreadOnlyChannel } from "discord.js"
+import type { BaseChannel, ThreadOnlyChannel } from "discord.js"
 import { ArgType, NativeFunction } from "../../structures"
 
 export default new NativeFunction({
     name: "$setDefaultThreadSlowmode",
     version: "2.2.0",
-    description: "Sets a forum's default slowmode for posts",
+    description: "Sets a forum's default slowmode for posts, returns bool",
     unwrap: true,
     brackets: true,
     args: [
@@ -36,7 +36,9 @@ export default new NativeFunction({
         }
     ],
     output: ArgType.Boolean,
-    async execute(ctx, [ chan, seconds, reason ]) {
-        return this.success(!!(await (chan as ThreadOnlyChannel).setDefaultThreadRateLimitPerUser(seconds, reason || ctx.reason).catch(ctx.noop)))
+    async execute(ctx, [chan, seconds, reason]) {
+        return this.success(
+            !!(await (chan as ThreadOnlyChannel).setDefaultThreadRateLimitPerUser(seconds, reason || ctx.reason).catch(ctx.noop))
+        )
     },
 })

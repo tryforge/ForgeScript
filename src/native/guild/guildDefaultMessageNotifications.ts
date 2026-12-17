@@ -9,11 +9,10 @@ import { ArgType, NativeFunction } from "../../structures"
 export default new NativeFunction({
     name: "$guildDefaultMessageNotifications",
     version: "1.3.0",
-    description: "Returns the default message notifications for this guild",
+    description: "Returns the default message notifications of a guild",
+    aliases: ["$serverDefaultMessageNotifications"],
     brackets: false,
-    aliases: [
-        "$serverDefaultMessageNotifications"
-    ],
+    unwrap: true,
     args: [
         {
             name: "guild ID",
@@ -24,8 +23,8 @@ export default new NativeFunction({
         },
     ],
     output: GuildDefaultMessageNotifications,
-    unwrap: true,
     execute(ctx, [guild]) {
-        return this.success(GuildDefaultMessageNotifications[(guild ?? ctx.guild)?.defaultMessageNotifications])
+        guild ??= ctx.guild
+        return this.success(guild ? GuildDefaultMessageNotifications[guild.defaultMessageNotifications] : null)
     },
 })

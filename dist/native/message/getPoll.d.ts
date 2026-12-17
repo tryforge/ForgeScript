@@ -1,4 +1,4 @@
-import { BaseChannel } from "discord.js";
+import type { BaseChannel } from "discord.js";
 import { ArgType, NativeFunction } from "../../structures";
 import { PollProperty } from "../../properties/poll";
 declare const _default: NativeFunction<[{

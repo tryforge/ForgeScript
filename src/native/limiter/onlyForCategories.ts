@@ -22,7 +22,6 @@ export default new NativeFunction({
         },
         {
             name: "categories",
-            pointer: 0,
             description: "The category channels to check for",
             rest: true,
             required: true,

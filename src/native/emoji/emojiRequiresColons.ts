@@ -11,7 +11,6 @@ export default new NativeFunction({
     description: "Returns whether the emoji requires colons",
     brackets: false,
     unwrap: true,
-    output: ArgType.Boolean,
     args: [
         {
             name: "emoji ID",
@@ -21,8 +20,9 @@ export default new NativeFunction({
             required: true,
         },
     ],
+    output: ArgType.Boolean,
     execute(ctx, [emoji]) {
-        emoji ??= ctx.emoji!
-        return this.success(emoji && "requiresColons" in emoji ? emoji.requiresColons : undefined)
+        emoji ??= ctx.emoji
+        return this.success(emoji && "requiresColons" in emoji ? emoji.requiresColons : null)
     },
 })

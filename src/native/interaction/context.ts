@@ -14,6 +14,10 @@ export default new NativeFunction({
     unwrap: false,
     output: InteractionContextType,
     execute(ctx) {
-        return this.success(ctx.interaction && "context" in ctx.interaction ? InteractionContextType[ctx.interaction.context!] : undefined)
+        return this.success(
+            ctx.interaction && "context" in ctx.interaction
+                ? InteractionContextType[ctx.interaction.context!]
+                : null
+        )
     },
 })

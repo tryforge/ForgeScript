@@ -8,7 +8,7 @@ const structures_1 = require("../../structures");
 exports.default = new structures_1.NativeFunction({
     name: "$stickerDescription",
     version: "1.4.0",
-    description: "Returns a sticker's description",
+    description: "Returns the description of a sticker",
     brackets: false,
     unwrap: true,
     args: [
@@ -21,9 +21,8 @@ exports.default = new structures_1.NativeFunction({
         }
     ],
     output: structures_1.ArgType.String,
-    execute(ctx, [s]) {
-        s ??= ctx.sticker;
-        return this.success(s?.description);
+    execute(ctx, [sticker]) {
+        return this.success((sticker ?? ctx.sticker)?.description);
     },
 });
 //# sourceMappingURL=stickerDescription.js.map

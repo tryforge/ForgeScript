@@ -1,5 +1,11 @@
 import { ArgType, NativeFunction } from "../../structures";
-declare const _default: NativeFunction<[import("../..").IArg<ArgType.Guild, true, false, import("../..").EnumLike>, {
+declare const _default: NativeFunction<[{
+    name: string;
+    description: string;
+    required: true;
+    rest: false;
+    type: ArgType.Guild;
+}, {
     name: string;
     description: string;
     required: true;

@@ -42,6 +42,7 @@ var ArgType;
     ArgType[ArgType["StageInstance"] = 32] = "StageInstance";
     ArgType[ArgType["SoundboardSound"] = 33] = "SoundboardSound";
     ArgType[ArgType["Template"] = 34] = "Template";
+    ArgType[ArgType["ApplicationCommand"] = 35] = "ApplicationCommand";
 })(ArgType || (exports.ArgType = ArgType = {}));
 class NativeFunction {
     data;

@@ -9,16 +9,13 @@ export default new NativeFunction({
     name: "$isGuildDeaf",
     version: "1.0.0",
     description: "Returns whether a member is server deafened",
+    aliases: ["$memberIsGuildDeaf"],
     brackets: false,
-    aliases: [
-        "$memberIsGuildDeaf"
-    ],
     unwrap: true,
-    output: ArgType.Boolean,
     args: [
         {
             name: "guild ID",
-            description: "The guild to pull the member from",
+            description: "The guild to pull member from",
             rest: false,
             type: ArgType.Guild,
             required: true,
@@ -32,8 +29,8 @@ export default new NativeFunction({
             required: true,
         },
     ],
+    output: ArgType.Boolean,
     execute(ctx, [, member]) {
-        member ??= ctx.member!
-        return this.success(member?.voice.serverDeaf ?? false)
+        return this.success((member ?? ctx.member)?.voice.serverDeaf ?? false)
     },
 })

@@ -8,12 +8,10 @@ import { ArgType, NativeFunction } from "../../structures"
 export default new NativeFunction({
     name: "$setVoiceUndeaf",
     version: "1.4.0",
-    description: "Undeafens a member from voice channel",
+    description: "Undeafens a member from a voice channel, returns bool",
+    aliases: ["$voiceUndeaf"],
     brackets: true,
-    aliases: [
-        "$voiceUndeaf"
-    ],
-    output: ArgType.Boolean,
+    unwrap: true,
     args: [
         {
             name: "guild ID",
@@ -24,11 +22,11 @@ export default new NativeFunction({
         },
         {
             name: "user ID",
+            description: "The user to undeafen",
             rest: false,
             required: true,
             type: ArgType.Member,
             pointer: 0,
-            description: "The user to undeafen"
         },
         {
             name: "reason",
@@ -38,8 +36,8 @@ export default new NativeFunction({
             type: ArgType.String
         }
     ],
-    unwrap: true,
-    async execute(ctx, [, member, reason ]) {
+    output: ArgType.Boolean,
+    async execute(ctx, [, member, reason]) {
         return this.success(!!(await member.voice.setDeaf(false, reason || ctx.reason).catch(ctx.noop)))
     },
 })

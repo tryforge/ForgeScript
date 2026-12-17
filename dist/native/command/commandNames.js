@@ -12,7 +12,7 @@ const array_1 = __importDefault(require("../../functions/array"));
 exports.default = new structures_1.NativeFunction({
     name: "$commandNames",
     version: "1.0.6",
-    description: "Return commands with given type",
+    description: "Returns commands with given type",
     brackets: true,
     unwrap: true,
     args: [

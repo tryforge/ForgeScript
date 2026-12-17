@@ -8,8 +8,7 @@ const structures_1 = require("../../structures");
 exports.default = new structures_1.NativeFunction({
     name: "$messageSticker",
     version: "1.4.0",
-    output: structures_1.ArgType.Sticker,
-    description: "Retrieves a sticker url of this message",
+    description: "Retrieves a sticker url from a message",
     brackets: false,
     unwrap: true,
     args: [
@@ -31,14 +30,15 @@ exports.default = new structures_1.NativeFunction({
         },
         {
             name: "index",
+            description: "The index to get sticker of",
             rest: false,
             required: true,
-            description: "The index to get sticker",
             type: structures_1.ArgType.Number,
         }
     ],
+    output: structures_1.ArgType.Sticker,
     execute(ctx, [, message, index]) {
-        return this.success((message ?? ctx.message)?.stickers.at(index)?.url);
+        return this.success((message ?? ctx.message)?.stickers.at(index ?? 0)?.url);
     },
 });
 //# sourceMappingURL=messageSticker.js.map

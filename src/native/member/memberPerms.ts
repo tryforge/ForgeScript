@@ -47,7 +47,14 @@ export default new NativeFunction({
     output: array(PermissionFlagsBits),
     execute(ctx, [, user, sep, int]) {
         const member = user ?? ctx.member ?? ctx.interaction?.member
-        const perms = new PermissionsBitField(member?.permissions)
-        return this.success(int ? perms.bitfield : perms.toArray().join(sep ?? ", "))
+        const perms = member
+            ? new PermissionsBitField(
+                typeof member.permissions === "string"
+                    ? BigInt(member.permissions)
+                    : member.permissions
+            )
+            : null
+
+        return this.success(int ? perms?.bitfield : perms?.toArray().join(sep ?? ", "))
     },
 })

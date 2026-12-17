@@ -8,7 +8,7 @@ import { ArgType, NativeFunction } from "../../structures"
 export default new NativeFunction({
     name: "$stickerSortValue",
     version: "1.4.0",
-    description: "Returns a sticker's sort value",
+    description: "Returns the sort value of a sticker",
     brackets: false,
     unwrap: true,
     args: [
@@ -21,8 +21,7 @@ export default new NativeFunction({
         }
     ],
     output: ArgType.Number,
-    execute(ctx, [ s ]) {
-        s ??= ctx.sticker!
-        return this.success(s?.sortValue)
+    execute(ctx, [sticker]) {
+        return this.success((sticker ?? ctx.sticker)?.sortValue)
     },
 })

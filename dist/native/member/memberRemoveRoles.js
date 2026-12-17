@@ -11,7 +11,6 @@ exports.default = new structures_1.NativeFunction({
     description: "Removes roles from a member, returns bool",
     unwrap: true,
     brackets: true,
-    output: structures_1.ArgType.Boolean,
     args: [
         {
             name: "guild ID",
@@ -23,7 +22,7 @@ exports.default = new structures_1.NativeFunction({
         {
             name: "user ID",
             pointer: 0,
-            description: "The user to remove roles from",
+            description: "The member to remove roles from",
             rest: false,
             type: structures_1.ArgType.Member,
             required: true,
@@ -36,10 +35,9 @@ exports.default = new structures_1.NativeFunction({
             pointer: 0,
         },
     ],
+    output: structures_1.ArgType.Boolean,
     async execute(ctx, [, member, roles]) {
-        member ??= ctx.member;
-        const d = await member.roles.remove(roles, ctx.reason).catch(ctx.noop);
-        return this.success(!!d);
+        return this.success(!!(await member.roles.remove(roles, ctx.reason).catch(ctx.noop)));
     },
 });
 //# sourceMappingURL=memberRemoveRoles.js.map

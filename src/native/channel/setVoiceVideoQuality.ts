@@ -3,15 +3,15 @@
 * Copyright © 2026 BotForge
 */
 
-import { ArgType, NativeFunction } from "../../structures"
 import { BaseChannel, VideoQualityMode, VoiceChannel } from "discord.js"
+import { ArgType, NativeFunction } from "../../structures"
 
 export default new NativeFunction({
     name: "$setVoiceVideoQuality",
     version: "1.5.0",
     description: "Sets the video quality of a voice channel, returns bool",
     brackets: true,
-    output: ArgType.Boolean,
+    unwrap: true,
     args: [
         {
             name: "channel ID",
@@ -23,11 +23,11 @@ export default new NativeFunction({
         },
         {
             name: "quality",
+            description: "The new video quality",
             rest: false,
             required: true,
             type: ArgType.Enum,
             enum: VideoQualityMode,
-            description: "The new video quality"
         },
         {
             name: "reason",
@@ -37,8 +37,10 @@ export default new NativeFunction({
             type: ArgType.String
         }
     ],
-    unwrap: true,
+    output: ArgType.Boolean,
     async execute(ctx, [channel, quality, reason]) {
-        return this.success(!!(await (channel as VoiceChannel).setVideoQualityMode(quality, reason || ctx.reason).catch(ctx.noop)))
+        return this.success(
+            !!(await (channel as VoiceChannel).setVideoQualityMode(quality, reason || ctx.reason).catch(ctx.noop))
+        )
     },
 })

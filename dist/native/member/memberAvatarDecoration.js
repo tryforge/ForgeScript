@@ -9,7 +9,7 @@ const structures_1 = require("../../structures");
 exports.default = new structures_1.NativeFunction({
     name: "$memberAvatarDecoration",
     version: "2.4.0",
-    description: "Returns the member's avatar decoration",
+    description: "Returns the avatar decoration of a member",
     brackets: false,
     unwrap: true,
     args: [
@@ -22,7 +22,7 @@ exports.default = new structures_1.NativeFunction({
         },
         {
             name: "user ID",
-            description: "The user to get its avatar decoration",
+            description: "The member to get its avatar decoration",
             pointer: 0,
             rest: false,
             type: structures_1.ArgType.Member,
@@ -32,14 +32,9 @@ exports.default = new structures_1.NativeFunction({
     output: structures_1.ArgType.URL,
     execute(ctx, [, user]) {
         const member = user ?? ctx.member ?? ctx.interaction?.member;
-        let decor;
-        if (member instanceof discord_js_1.GuildMember) {
-            decor = member.avatarDecorationData ?? member.user?.avatarDecorationData;
-        }
-        else {
-            const memb = member;
-            decor = memb.avatar_decoration_data ?? memb.user?.avatar_decoration_data;
-        }
+        if (member instanceof discord_js_1.GuildMember)
+            return this.success(member.displayAvatarDecorationURL());
+        const decor = member?.avatar_decoration_data ?? member?.user?.avatar_decoration_data;
         return this.success(decor ? new discord_js_1.CDN().avatarDecoration(decor.asset) : null);
     },
 });

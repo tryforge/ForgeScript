@@ -1,1 +1,1 @@
-{"version":3,"file":"guildChannelID.d.ts","sourceRoot":"","sources":["../../../src/native/channel/guildChannelID.ts"],"names":[],"mappings":"AAKA,OAAO,EAAO,OAAO,EAAE,cAAc,EAAE,MAAM,kBAAkB,CAAA;;;;;;;;AAE/D,wBAqBE"}
+{"version":3,"file":"guildChannelID.d.ts","sourceRoot":"","sources":["../../../src/native/channel/guildChannelID.ts"],"names":[],"mappings":"AAKA,OAAO,EAAE,OAAO,EAAE,cAAc,EAAE,MAAM,kBAAkB,CAAA;;;;;;;;;;;;;;AAE1D,wBA2BE"}

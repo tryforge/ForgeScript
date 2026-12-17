@@ -8,13 +8,10 @@ const structures_1 = require("../../structures");
 exports.default = new structures_1.NativeFunction({
     name: "$lastMessageID",
     version: "1.2.0",
-    brackets: false,
-    aliases: [
-        "$channelLastMessageID"
-    ],
-    unwrap: true,
-    output: structures_1.ArgType.Message,
     description: "Returns the latest message sent in a channel",
+    aliases: ["$channelLastMessageID"],
+    brackets: false,
+    unwrap: true,
     args: [
         {
             name: "channel ID",
@@ -26,19 +23,20 @@ exports.default = new structures_1.NativeFunction({
         },
         {
             name: "user ID",
-            description: "The user id to get its last message sent",
+            description: "The user to get its last message sent",
             rest: false,
             required: false,
             type: structures_1.ArgType.User
         }
     ],
-    async execute(ctx, [ch, user]) {
-        ch ??= ctx.channel;
+    output: structures_1.ArgType.Message,
+    async execute(ctx, [channel, user]) {
+        const chan = (channel ?? ctx.channel);
         if (user) {
-            const messages = await ch.messages.fetch({ limit: 100 }).catch(ctx.noop);
-            return this.success(messages ? messages.find(x => x.author.id === user.id)?.id : undefined);
+            const messages = await chan?.messages.fetch({ limit: 100 }).catch(ctx.noop);
+            return this.success(messages ? messages.find((x) => x.author.id === user.id)?.id : null);
         }
-        return this.success(ch.lastMessageId);
+        return this.success(chan?.lastMessageId);
     },
 });
 //# sourceMappingURL=lastMessageID.js.map

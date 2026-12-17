@@ -28,7 +28,7 @@ export const COMMAND_INTERACTION_TYPES = [
     "messageComponent"
 ] as const
 
-export type CommandInteractionTypes = typeof COMMAND_INTERACTION_TYPES[number]
+export type CommandInteractionTypes = (typeof COMMAND_INTERACTION_TYPES)[number]
 
 export enum PrefixMode {
     /**
@@ -206,6 +206,7 @@ export class BaseCommand<T> {
     }
 
     public matchesInteractionType(i: Interaction) {
+        /* eslint-disable indent */
         return (
             !this.data.name ||
             (
@@ -213,10 +214,10 @@ export class BaseCommand<T> {
                 this.data.name === i.customId
             )
         ) && (
-            !this.data.allowedInteractionTypes?.length || (
-                this.data.allowedInteractionTypes.some(
-                    type =>
-                        (type === "button" && i.isButton()) ||
+                !this.data.allowedInteractionTypes?.length || (
+                    this.data.allowedInteractionTypes.some(
+                        (type) =>
+                            (type === "button" && i.isButton()) ||
                             (type === "modal" && i.isModalSubmit()) ||
                             (type === "slashCommand" && i.isChatInputCommand()) ||
                             (type === "autocomplete" && i.isAutocomplete()) ||
@@ -230,9 +231,9 @@ export class BaseCommand<T> {
                             (type === "messageContextMenu" && i.isMessageContextMenuCommand()) ||
                             (type === "activityCommand" && i.isPrimaryEntryPointCommand()) ||
                             (type === "messageComponent" && i.isMessageComponent())
+                    )
                 )
             )
-        )
     }
 
     private _validateType(key: string, value: unknown, expected: "string" | "boolean") {

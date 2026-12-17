@@ -9,12 +9,9 @@ const structures_1 = require("../../structures");
 exports.default = new structures_1.NativeFunction({
     name: "$setThreadArchiveDuration",
     version: "1.5.0",
-    description: "Sets a thread's auto archive duration",
+    description: "Sets a thread's auto archive duration, returns bool",
+    aliases: ["$setThreadAutoArchiveDuration"],
     unwrap: true,
-    output: structures_1.ArgType.Boolean,
-    aliases: [
-        "$setThreadAutoArchiveDuration"
-    ],
     brackets: true,
     args: [
         {
@@ -40,6 +37,7 @@ exports.default = new structures_1.NativeFunction({
             type: structures_1.ArgType.String
         }
     ],
+    output: structures_1.ArgType.Boolean,
     async execute(ctx, [ch, dur, reason]) {
         return this.success(!!(await ch.setAutoArchiveDuration(dur, reason || ctx.reason).catch(ctx.noop)));
     },

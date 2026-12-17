@@ -33,9 +33,9 @@ exports.default = new structures_1.NativeFunction({
         },
     ],
     output: (0, array_1.default)(),
-    execute(ctx, [channel, sep]) {
-        const chan = channel ?? ctx.channel;
-        return this.success("threads" in chan
+    execute(ctx, [chan, sep]) {
+        chan ??= ctx.channel;
+        return this.success(chan && "threads" in chan
             ? chan.threads.cache.map((x) => x.id).join(sep ?? ", ")
             : null);
     },

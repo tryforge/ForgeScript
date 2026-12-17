@@ -8,8 +8,7 @@ import { ArgType, NativeFunction } from "../../structures"
 export default new NativeFunction({
     name: "$guildBanReason",
     version: "1.4.0",
-    unwrap: true,
-    brackets: false,
+    description: "Returns the ban reason of a user",
     aliases: [
         "$banReason",
         "$serverBanReason",
@@ -17,8 +16,8 @@ export default new NativeFunction({
         "$getGuildBanReason",
         "$getServerBanReason"
     ],
-    output: ArgType.String,
-    description: "Fetches a ban reason of a user",
+    unwrap: true,
+    brackets: false,
     args: [
         {
             name: "guild ID",
@@ -35,11 +34,12 @@ export default new NativeFunction({
             type: ArgType.User
         }
     ],
-    async execute(ctx, [ g, u ]) {
-        if (!this.hasFields) 
+    output: ArgType.String,
+    async execute(ctx, [guild, user]) {
+        if (!this.hasFields)
             return this.success(ctx.runtime.states?.ban?.new?.reason)
 
-        const ban = await g.bans.fetch(u).catch(ctx.noop)
+        const ban = await guild!.bans.fetch(user!).catch(ctx.noop)
         return this.success(ban ? ban.reason : null)
     },
 })

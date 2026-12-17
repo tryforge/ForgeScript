@@ -8,7 +8,7 @@ import { ArgType, NativeFunction } from "../../structures"
 export default new NativeFunction({
     name: "$stickerCreatedAt",
     version: "1.4.0",
-    description: "Returns a sticker's creation timestamp",
+    description: "Returns the creation timestamp of a sticker",
     brackets: false,
     unwrap: true,
     args: [
@@ -21,8 +21,7 @@ export default new NativeFunction({
         }
     ],
     output: ArgType.Number,
-    execute(ctx, [ s ]) {
-        s ??= ctx.sticker!
-        return this.success(s?.createdTimestamp)
+    execute(ctx, [sticker]) {
+        return this.success((sticker ?? ctx.sticker)?.createdTimestamp)
     },
 })

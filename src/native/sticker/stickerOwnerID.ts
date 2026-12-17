@@ -21,8 +21,7 @@ export default new NativeFunction({
         }
     ],
     output: ArgType.User,
-    async execute(ctx, [ s ]) {
-        s ??= ctx.sticker!
-        return this.success(await s?.fetchUser().then(x => x?.id).catch(ctx.noop))
+    async execute(ctx, [sticker]) {
+        return this.success(await (sticker ?? ctx.sticker)?.fetchUser().then((x) => x?.id).catch(ctx.noop))
     },
 })

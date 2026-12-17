@@ -7,13 +7,11 @@ Object.defineProperty(exports, "__esModule", { value: true });
 const structures_1 = require("../../structures");
 exports.default = new structures_1.NativeFunction({
     name: "$sendMessage",
-    aliases: [
-        "$channelSendMessage"
-    ],
     version: "1.0.0",
     description: "Sends a message to a channel",
+    aliases: ["$channelSendMessage"],
     unwrap: true,
-    output: structures_1.ArgType.Message,
+    brackets: true,
     args: [
         {
             name: "channel ID",
@@ -21,7 +19,7 @@ exports.default = new structures_1.NativeFunction({
             required: true,
             type: structures_1.ArgType.Channel,
             rest: false,
-            check: (i) => i.isTextBased(),
+            check: (i) => i.isSendable(),
         },
         {
             name: "content",
@@ -36,11 +34,11 @@ exports.default = new structures_1.NativeFunction({
             type: structures_1.ArgType.Boolean,
         },
     ],
-    brackets: true,
+    output: structures_1.ArgType.Message,
     async execute(ctx, [channel, content, returnMessageID]) {
         ctx.container.content = content || undefined;
         const msg = await ctx.container.send(channel);
-        return this.success(returnMessageID ? msg?.id : undefined);
+        return this.success(returnMessageID ? msg?.id : null);
     },
 });
 //# sourceMappingURL=sendMessage.js.map

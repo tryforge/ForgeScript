@@ -11,6 +11,7 @@ export default new NativeFunction({
     version: "2.2.0",
     description: "Enables all buttons on the current message",
     aliases: ["$enableAllButtons"],
+    brackets: false,
     unwrap: true,
     args: [
         {
@@ -21,10 +22,9 @@ export default new NativeFunction({
             type: ArgType.Number,
         },
     ],
-    brackets: false,
     execute(ctx, [index]) {
         const data = ctx.container.components
-        const components = Number.isFinite(index) ? new Array(data[index]) : data
+        const components = Number.isFinite(index) ? new Array(data[index!]) : data
 
         ctx.container.actionRow?.components.forEach((x) => {
             if (x instanceof ButtonBuilder) x.setDisabled(false)

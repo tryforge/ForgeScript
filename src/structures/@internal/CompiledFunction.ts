@@ -60,9 +60,13 @@ export interface IExtendedCompiledFunctionField extends Omit<ICompiledFunctionFi
     resolveArg?: (ctx: Context, arg: IArg, value: string, ref: Array<unknown>) => unknown | Promise<unknown>
 }
 
-export interface IMultipleArgResolve<T extends [...IArg[]], X extends [...number[]]> {
+export interface IMultipleArgResolve<
+    T extends [...IArg[]],
+    X extends [...number[]],
+    Brackets extends boolean | undefined = undefined
+> {
     args: {
-        [P in keyof X]: UnwrapArgs<T>[X[P]]
+        [P in keyof X]: UnwrapArgs<T, Brackets>[X[P]]
     }
     return: Return
 }
@@ -161,8 +165,8 @@ export class CompiledFunction<
     protected async resolveMultipleArgs<X extends [...number[]]>(
         ctx: Context,
         ...indexes: [...X]
-    ): Promise<IMultipleArgResolve<T, X>> {
-        const args = new Array(indexes.length) as IMultipleArgResolve<T, X>["args"]
+    ): Promise<IMultipleArgResolve<T, X, Brackets>> {
+        const args = new Array(indexes.length) as IMultipleArgResolve<T, X, Brackets>["args"]
 
         for (let i = 0, len = indexes.length; i < len; i++) {
             const index = indexes[i]
@@ -172,7 +176,7 @@ export class CompiledFunction<
                     args,
                     return: arg,
                 }
-            args[i] = arg.value as IMultipleArgResolve<T, X>["args"][number]
+            args[i] = arg.value as IMultipleArgResolve<T, X, Brackets>["args"][number]
         }
 
         return {
@@ -260,7 +264,7 @@ export class CompiledFunction<
 
     private resolveNumber(ctx: Context, arg: IArg, str: string, ref: Array<unknown>) {
         const value = Number(str)
-        if (isNaN(value as number)) return
+        if (isNaN(value)) return
         return value
     }
 
@@ -288,7 +292,7 @@ export class CompiledFunction<
     private resolveTime(ctx: Context, arg: IArg, str: string, ref: Array<unknown>) {
         try {
             return !isNaN(Number(str)) ? Number(str) : TimeParser.parseToMS(str)
-        } catch (error: any) {
+        } catch {
             return
         }
     }
@@ -325,6 +329,11 @@ export class CompiledFunction<
 
     private resolveJson(ctx: Context, arg: IArg, str: string, ref: Array<unknown>) {
         return parseJSON(str, false)
+    }
+
+    private resolveApplicationCommand(ctx: Context, arg: IArg, str: string, ref: Array<unknown>) {
+        if (!CompiledFunction.IdRegex.test(str)) return
+        return ctx.client.application.commands.fetch(str).catch(ctx.noop)
     }
 
     private resolveUser(ctx: Context, arg: IArg, str: string, ref: Array<unknown>) {
@@ -549,7 +558,7 @@ export class CompiledFunction<
         return this.fn.data.execute.call(this, ctx, args.value ?? [])
     }
 
-    protected isValidReturnType(rt: Return) {
+    protected isValidReturnType(rt: Return): rt is Return<ReturnType.Success> {
         return rt.success
     }
 
@@ -597,7 +606,11 @@ export class CompiledFunction<
     }
 
     public successJSON(value: ReturnValue<ReturnType.Success>) {
-        return this.success(typeof value !== "string" ? JSON.stringify(value, (key, val) => (typeof val === "bigint" ? val.toString() : val), 4) : value)
+        return this.success(
+            typeof value !== "string"
+                ? JSON.stringify(value, (_, val) => (typeof val === "bigint" ? val.toString() : val), 4)
+                : value
+        )
     }
 
     public successFormatted(value: ReturnValue<ReturnType.Success>) {
@@ -609,6 +622,13 @@ export class CompiledFunction<
     }
 
     public success(value: ReturnValue<ReturnType.Success> = null) {
-        return new Return(ReturnType.Success, this.data.negated ? null : this.data.count !== null && typeof value === "string" ? (value !== "" ? value.split(this.data.count).length : 0) : value)
+        return new Return(
+            ReturnType.Success,
+            this.data.negated
+                ? null
+                : this.data.count !== null && typeof value === "string"
+                    ? (value !== "" ? value.split(this.data.count).length : 0)
+                    : value
+        )
     }
 }

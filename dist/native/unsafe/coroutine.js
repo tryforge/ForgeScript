@@ -23,9 +23,7 @@ exports.default = new structures_1.NativeFunction({
     brackets: true,
     async execute(ctx) {
         const code = this.displayField(0);
-        return this.success(await ctx.client.threading.run({
-            code
-        }));
+        return this.success(await ctx.client.threading.run({ code }));
     },
 });
 //# sourceMappingURL=coroutine.js.map

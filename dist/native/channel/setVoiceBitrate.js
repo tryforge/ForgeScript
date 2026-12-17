@@ -10,7 +10,7 @@ exports.default = new structures_1.NativeFunction({
     version: "1.4.0",
     description: "Sets the bitrate quality of a voice channel, returns bool",
     brackets: true,
-    output: structures_1.ArgType.Boolean,
+    unwrap: true,
     args: [
         {
             name: "channel ID",
@@ -22,10 +22,10 @@ exports.default = new structures_1.NativeFunction({
         },
         {
             name: "bitrate",
+            description: "The new bitrate",
             rest: false,
             type: structures_1.ArgType.Number,
             required: true,
-            description: "The new bitrate"
         },
         {
             name: "reason",
@@ -35,7 +35,7 @@ exports.default = new structures_1.NativeFunction({
             type: structures_1.ArgType.String
         }
     ],
-    unwrap: true,
+    output: structures_1.ArgType.Boolean,
     async execute(ctx, [channel, bitrate, reason]) {
         return this.success(!!(await channel.setBitrate(bitrate, reason || ctx.reason).catch(ctx.noop)));
     },

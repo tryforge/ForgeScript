@@ -3,7 +3,7 @@
 * Copyright © 2026 BotForge
 */
 
-import { User } from "discord.js"
+import type { User } from "discord.js"
 import { ArgType, NativeFunction } from "../../structures"
 
 export default new NativeFunction({
@@ -23,7 +23,7 @@ export default new NativeFunction({
     ],
     output: ArgType.User,
     execute(ctx, [emoji]) {
-        emoji ??= ctx.emoji!
-        return this.success(emoji && "author" in emoji ? (emoji.author as User | null)?.id : undefined)
+        emoji ??= ctx.emoji
+        return this.success(emoji && "author" in emoji ? (emoji.author as User | null)?.id : null)
     },
 })

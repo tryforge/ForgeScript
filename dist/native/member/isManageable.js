@@ -8,8 +8,8 @@ const structures_1 = require("../../structures");
 exports.default = new structures_1.NativeFunction({
     name: "$isManageable",
     version: "2.7.0",
-    aliases: ["$memberIsManageable"],
     description: "Returns whether a member is manageable",
+    aliases: ["$memberIsManageable"],
     brackets: false,
     unwrap: true,
     args: [
@@ -31,8 +31,7 @@ exports.default = new structures_1.NativeFunction({
     ],
     output: structures_1.ArgType.Boolean,
     execute(ctx, [, member]) {
-        member ??= ctx.member;
-        return this.success(member?.manageable ?? false);
+        return this.success((member ?? ctx.member)?.manageable ?? false);
     },
 });
 //# sourceMappingURL=isManageable.js.map

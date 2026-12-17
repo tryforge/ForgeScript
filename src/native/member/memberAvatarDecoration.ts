@@ -3,13 +3,13 @@
 * Copyright © 2026 BotForge
 */
 
-import { APIInteractionGuildMember, CDN, GuildMember } from "discord.js"
+import { CDN, GuildMember } from "discord.js"
 import { ArgType, NativeFunction } from "../../structures"
 
 export default new NativeFunction({
     name: "$memberAvatarDecoration",
     version: "2.4.0",
-    description: "Returns the member's avatar decoration",
+    description: "Returns the avatar decoration of a member",
     brackets: false,
     unwrap: true,
     args: [
@@ -22,7 +22,7 @@ export default new NativeFunction({
         },
         {
             name: "user ID",
-            description: "The user to get its avatar decoration",
+            description: "The member to get its avatar decoration",
             pointer: 0,
             rest: false,
             type: ArgType.Member,
@@ -32,15 +32,10 @@ export default new NativeFunction({
     output: ArgType.URL,
     execute(ctx, [, user]) {
         const member = user ?? ctx.member ?? ctx.interaction?.member
-        let decor
+        if (member instanceof GuildMember)
+            return this.success(member.displayAvatarDecorationURL())
 
-        if (member instanceof GuildMember) {
-            decor = member.avatarDecorationData ?? member.user?.avatarDecorationData
-        } else {
-            const memb = member as APIInteractionGuildMember
-            decor = memb.avatar_decoration_data ?? memb.user?.avatar_decoration_data
-        }
-
+        const decor = member?.avatar_decoration_data ?? member?.user?.avatar_decoration_data
         return this.success(decor ? new CDN().avatarDecoration(decor.asset) : null)
     },
 })

@@ -48,10 +48,10 @@ exports.default = new structures_1.NativeFunction({
         structures_1.ArgType.Json,
         structures_1.ArgType.Unknown
     ],
-    execute(ctx, [, m, prop, sep]) {
+    execute(ctx, [, message, prop, sep]) {
         if (!prop)
-            return this.successJSON(m);
-        return this.success(message_1.MessageProperties[prop](m, sep ?? ", "));
+            return this.successJSON(message);
+        return this.success(message_1.MessageProperties[prop](message, sep ?? ", "));
     },
 });
 //# sourceMappingURL=getMessage.js.map

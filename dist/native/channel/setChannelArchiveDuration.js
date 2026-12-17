@@ -11,14 +11,13 @@ exports.default = new structures_1.NativeFunction({
     version: "1.5.0",
     description: "Modifies a channel's archive duration",
     unwrap: true,
-    output: structures_1.ArgType.Boolean,
     brackets: true,
     args: [
         {
             name: "channel ID",
+            description: "The channel to modify",
             type: structures_1.ArgType.Channel,
             check: (i) => "setDefaultAutoArchiveDuration" in i,
-            description: "The channel to modify",
             rest: false,
             required: true
         },
@@ -37,6 +36,7 @@ exports.default = new structures_1.NativeFunction({
             type: structures_1.ArgType.String
         }
     ],
+    output: structures_1.ArgType.Boolean,
     async execute(ctx, [ch, dur, reason]) {
         return this.success(!!(await ch.setDefaultAutoArchiveDuration(dur, reason || ctx.reason).catch(ctx.noop)));
     },

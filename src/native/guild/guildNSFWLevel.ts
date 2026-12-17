@@ -9,12 +9,10 @@ import { ArgType, NativeFunction } from "../../structures"
 export default new NativeFunction({
     name: "$guildNSFWLevel",
     version: "1.3.0",
-    description: "Returns the nsfw level for this guild",
+    description: "Returns the NSFW level of a guild",
+    aliases: ["$serverNSFWLevel"],
     brackets: false,
-    aliases: [
-        "$serverNSFWLevel"
-    ],
-    output: GuildNSFWLevel,
+    unwrap: true,
     args: [
         {
             name: "guild ID",
@@ -24,8 +22,9 @@ export default new NativeFunction({
             type: ArgType.Guild,
         },
     ],
-    unwrap: true,
+    output: GuildNSFWLevel,
     execute(ctx, [guild]) {
-        return this.success(GuildNSFWLevel[(guild ?? ctx.guild)?.nsfwLevel])
+        guild ??= ctx.guild
+        return this.success(guild ? GuildNSFWLevel[guild.nsfwLevel] : null)
     },
 })

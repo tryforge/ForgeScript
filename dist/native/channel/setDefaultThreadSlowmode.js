@@ -8,7 +8,7 @@ const structures_1 = require("../../structures");
 exports.default = new structures_1.NativeFunction({
     name: "$setDefaultThreadSlowmode",
     version: "2.2.0",
-    description: "Sets a forum's default slowmode for posts",
+    description: "Sets a forum's default slowmode for posts, returns bool",
     unwrap: true,
     brackets: true,
     args: [

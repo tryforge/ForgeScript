@@ -1,1 +1,1 @@
-{"version":3,"file":"Output.d.ts","sourceRoot":"","sources":["../../../src/structures/@internal/Output.ts"],"names":[],"mappings":"AAKA,OAAO,EAAE,UAAU,EAAE,MAAM,UAAU,CAAA;AAErC,qBAAa,MAAM,CAAC,CAAC,SAAS,CAAC,GAAG,UAAU,EAAE,CAAC;aAEvB,KAAK,EAAE,CAAC;gBAAR,KAAK,EAAE,CAAC;CAI/B"}
+{"version":3,"file":"Output.d.ts","sourceRoot":"","sources":["../../../src/structures/@internal/Output.ts"],"names":[],"mappings":"AAKA,OAAO,KAAK,EAAE,UAAU,EAAE,MAAM,UAAU,CAAA;AAE1C,qBAAa,MAAM,CAAC,CAAC,SAAS,CAAC,GAAG,UAAU,EAAE,CAAC;aAEvB,KAAK,EAAE,CAAC;gBAAR,KAAK,EAAE,CAAC;CAE/B"}

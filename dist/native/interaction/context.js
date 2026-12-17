@@ -14,7 +14,9 @@ exports.default = new structures_1.NativeFunction({
     unwrap: false,
     output: discord_js_1.InteractionContextType,
     execute(ctx) {
-        return this.success(ctx.interaction && "context" in ctx.interaction ? discord_js_1.InteractionContextType[ctx.interaction.context] : undefined);
+        return this.success(ctx.interaction && "context" in ctx.interaction
+            ? discord_js_1.InteractionContextType[ctx.interaction.context]
+            : null);
     },
 });
 //# sourceMappingURL=context.js.map

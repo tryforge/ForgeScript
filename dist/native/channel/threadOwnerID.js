@@ -8,10 +8,9 @@ const structures_1 = require("../../structures");
 exports.default = new structures_1.NativeFunction({
     name: "$threadOwnerID",
     version: "2.2.0",
-    description: "Returns the owner of the thread",
+    description: "Returns the owner of a thread",
     brackets: false,
     unwrap: true,
-    output: structures_1.ArgType.Member,
     args: [
         {
             name: "channel ID",
@@ -22,9 +21,10 @@ exports.default = new structures_1.NativeFunction({
             check: (i) => i.isThread(),
         }
     ],
+    output: structures_1.ArgType.User,
     async execute(ctx, [channel]) {
         const thread = (channel ?? ctx.channel);
-        return this.success(thread?.ownerId);
+        return this.success(thread?.isThread() ? thread.ownerId : null);
     },
 });
 //# sourceMappingURL=threadOwnerID.js.map

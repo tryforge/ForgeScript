@@ -8,25 +8,21 @@ const structures_1 = require("../../structures");
 exports.default = new structures_1.NativeFunction({
     name: "$applicationCommandOptions",
     version: "1.5.0",
-    description: "Returns an application command options in JSON format",
+    description: "Returns the options of an application command in JSON format",
     brackets: false,
+    unwrap: true,
     args: [
         {
-            name: "id",
-            description: "The id of the command to pull its options",
+            name: "command ID",
+            description: "The application command to pull its options",
             rest: false,
             required: true,
-            type: structures_1.ArgType.String,
+            type: structures_1.ArgType.ApplicationCommand,
         },
     ],
     output: structures_1.ArgType.Json,
-    unwrap: true,
-    async execute(ctx, [id]) {
-        if (this.hasFields) {
-            const command = await ctx.client.application.commands.fetch(id).catch(ctx.noop);
-            return this.successJSON(command ? command.options : undefined);
-        }
-        return this.successJSON(ctx.interaction && "command" in ctx.interaction ? ctx.interaction.command?.options : undefined);
+    execute(ctx, [command]) {
+        return this.successJSON((command ?? ctx.command)?.options);
     },
 });
 //# sourceMappingURL=applicationCommandOptions.js.map

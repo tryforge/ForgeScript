@@ -30,8 +30,7 @@ exports.default = new structures_1.NativeFunction({
     ],
     output: structures_1.ArgType.Number,
     execute(ctx, [, sound]) {
-        sound ??= ctx.sound;
-        return this.success(sound?.volume);
+        return this.success((sound ?? ctx.sound)?.volume);
     },
 });
 //# sourceMappingURL=soundVolume.js.map

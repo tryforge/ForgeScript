@@ -31,7 +31,7 @@ export default new NativeFunction({
     ],
     output: array<ArgType.String>(),
     execute(ctx, [guild, sep]) {
-        guild ??= ctx.guild!
+        guild ??= ctx.guild
         return this.success(guild?.emojis.cache.map((x) => x.toString()).join(sep ?? ", "))
     },
 })

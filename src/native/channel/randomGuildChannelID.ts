@@ -12,7 +12,6 @@ export default new NativeFunction({
     description: "Returns a random channel ID of a guild",
     unwrap: true,
     brackets: false,
-    output: ArgType.Channel,
     args: [
         {
             name: "guild ID",
@@ -30,13 +29,15 @@ export default new NativeFunction({
             enum: ChannelType
         }
     ],
-    execute(ctx, [g, types]) {
-        g ??= ctx.guild!
+    output: ArgType.Channel,
+    execute(ctx, [guild, types]) {
+        guild ??= ctx.guild
         types ??= []
-        
+
         return this.success(
-            types.length === 0 ? g?.channels.cache.randomKey() :
-                g?.channels.cache.filter(x => types.includes(x.type)).randomKey()
+            types.length === 0
+                ? guild?.channels.cache.randomKey()
+                : guild?.channels.cache.filter((x) => types.includes(x.type)).randomKey()
         )
     },
 })

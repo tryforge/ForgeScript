@@ -8,13 +8,13 @@ import { ArgType, NativeFunction } from "../../structures"
 export default new NativeFunction({
     name: "$uptime",
     version: "1.0.0",
+    description: "Returns the uptime of the client",
     aliases: [
         "$botUptime",
         "$clientUptime"
     ],
-    output: ArgType.Number,
-    description: "Returns the bots uptime",
     unwrap: false,
+    output: ArgType.Number,
     execute(ctx) {
         return this.success(ctx.client.uptime)
     },

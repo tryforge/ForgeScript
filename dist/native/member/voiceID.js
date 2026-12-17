@@ -9,12 +9,9 @@ exports.default = new structures_1.NativeFunction({
     name: "$voiceID",
     version: "1.0.3",
     description: "Returns the voice channel id a member is connected to",
+    aliases: ["$memberVoiceID"],
     unwrap: true,
-    aliases: [
-        "$memberVoiceID"
-    ],
     brackets: false,
-    output: structures_1.ArgType.Channel,
     args: [
         {
             name: "guild ID",
@@ -32,9 +29,9 @@ exports.default = new structures_1.NativeFunction({
             required: true,
         },
     ],
-    execute(ctx, [, m]) {
-        m ??= ctx.member;
-        return this.success(m?.voice.channelId);
+    output: structures_1.ArgType.Channel,
+    execute(ctx, [, member]) {
+        return this.success((member ?? ctx.member)?.voice.channelId);
     },
 });
 //# sourceMappingURL=voiceID.js.map

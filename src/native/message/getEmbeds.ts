@@ -3,7 +3,7 @@
 * Copyright © 2026 BotForge
 */
 
-import { BaseChannel, Embed, EmbedBuilder } from "discord.js"
+import { BaseChannel, EmbedBuilder } from "discord.js"
 import { ArgType, NativeFunction } from "../../structures"
 import { EmbedProperties, EmbedProperty } from "../../properties/embed"
 
@@ -11,11 +11,9 @@ export default new NativeFunction({
     name: "$getEmbeds",
     version: "1.0.3",
     description: "Retrieves data of an embed, not providing any property returns embed json",
+    aliases: ["$getEmbed"],
     unwrap: true,
     brackets: false,
-    aliases: [
-        "$getEmbed"
-    ],
     args: [
         {
             name: "channel ID",
@@ -56,12 +54,13 @@ export default new NativeFunction({
         },
     ],
     output: ArgType.Unknown,
-    execute(ctx, [, m, index, prop, fieldIndex]) {
-        if (typeof index !== "number") {
-            return this.successJSON((m ?? ctx.message)?.embeds.map(x => x.data))
-        }
-        
-        const embed = m.embeds[index] as Embed | undefined
+    execute(ctx, [, message, index, prop, fieldIndex]) {
+        message ??= ctx.message
+
+        if (typeof index !== "number")
+            return this.successJSON(message?.embeds.map((x) => x.data))
+
+        const embed = message?.embeds[index]
         if (!prop) return this.successJSON(embed)
 
         return this.success(EmbedProperties[prop](embed ? EmbedBuilder.from(embed) : undefined, undefined, fieldIndex))

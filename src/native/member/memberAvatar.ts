@@ -9,9 +9,9 @@ import { ArgType, NativeFunction } from "../../structures"
 export default new NativeFunction({
     name: "$memberAvatar",
     version: "1.0.0",
-    description: "Returns the member avatar",
+    description: "Returns the avatar of a member",
     brackets: false,
-    output: ArgType.URL,
+    unwrap: true,
     args: [
         {
             name: "guild ID",
@@ -41,23 +41,29 @@ export default new NativeFunction({
             type: ArgType.String,
         },
     ],
-    unwrap: true,
+    output: ArgType.URL,
     execute(ctx, [guild, user, size, ext]) {
+        guild ??= ctx.guild ?? ctx.interaction?.guild ?? null
         const member = user ?? ctx.member ?? ctx.interaction?.member
+        if (!member) return this.success()
 
-        if (member.avatar) {
-            return this.success(new CDN().guildMemberAvatar(guild?.id ?? ctx.guild?.id ?? ctx.interaction?.guildId, member.user.id, member.avatar, {
+        if (member instanceof GuildMember)
+            return this.success(member.displayAvatarURL())
+
+        if (guild && member.avatar) {
+            return this.success(new CDN().guildMemberAvatar(guild.id, member.user.id, member.avatar, {
                 extension: (ext as ImageExtension) || undefined,
                 size: (size as ImageSize) || 2048,
             }))
         }
 
-        return this.success(member.user.avatar
-            ? new CDN().avatar(member.user.id, member.user.avatar, {
-                extension: (ext as ImageExtension) || undefined,
-                size: (size as ImageSize) || 2048,
-            })
-            : (member instanceof GuildMember ? member.user.defaultAvatarURL : null)
+        return this.success(
+            member.user.avatar
+                ? new CDN().avatar(member.user.id, member.user.avatar, {
+                    extension: (ext as ImageExtension) || undefined,
+                    size: (size as ImageSize) || 2048,
+                })
+                : null
         )
     },
 })

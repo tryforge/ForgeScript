@@ -49,8 +49,8 @@ export default new NativeFunction({
         ArgType.Json,
         ArgType.Unknown
     ],
-    execute(ctx, [, m, prop, sep]) {
-        if (!prop) return this.successJSON(m)
-        return this.success(MessageProperties[prop](m, sep ?? ", "))
+    execute(ctx, [, message, prop, sep]) {
+        if (!prop) return this.successJSON(message)
+        return this.success(MessageProperties[prop](message, sep ?? ", "))
     },
 })

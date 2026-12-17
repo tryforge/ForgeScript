@@ -11,13 +11,10 @@ const array_1 = __importDefault(require("../../functions/array"));
 const structures_1 = require("../../structures");
 exports.default = new structures_1.NativeFunction({
     name: "$mentionedRoles",
-    aliases: [
-        "$mentionedRole"
-    ],
-    output: (0, array_1.default)(),
     version: "1.0.0",
-    brackets: false,
     description: "Returns the mentioned roles",
+    aliases: ["$mentionedRole"],
+    brackets: false,
     unwrap: true,
     args: [
         {
@@ -28,9 +25,10 @@ exports.default = new structures_1.NativeFunction({
             required: true,
         },
     ],
-    execute(ctx, [i]) {
+    output: (0, array_1.default)(),
+    execute(ctx, [index]) {
         return this.success(this.hasFields
-            ? ctx.message?.mentions.roles.at(i)?.id
+            ? ctx.message?.mentions.roles.at(index)?.id
             : ctx.message?.mentions.roles.map((x) => x.id).join(", "));
     },
 });

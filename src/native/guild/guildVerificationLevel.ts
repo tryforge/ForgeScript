@@ -9,12 +9,10 @@ import { ArgType, NativeFunction } from "../../structures"
 export default new NativeFunction({
     name: "$guildVerificationLevel",
     version: "1.3.0",
-    description: "Returns the server verification level",
+    description: "Returns the verification level of a guild",
+    aliases: ["$serverVerificationLevel"],
     brackets: false,
-    aliases: [
-        "$serverVerificationLevel"
-    ],
-    output: GuildVerificationLevel,
+    unwrap: true,
     args: [
         {
             name: "guild ID",
@@ -24,8 +22,9 @@ export default new NativeFunction({
             type: ArgType.Guild,
         },
     ],
-    unwrap: true,
+    output: GuildVerificationLevel,
     execute(ctx, [guild]) {
-        return this.success(GuildVerificationLevel[(guild ?? ctx.guild)?.verificationLevel])
+        guild ??= ctx.guild
+        return this.success(guild ? GuildVerificationLevel[guild.verificationLevel] : null)
     },
 })

@@ -3,8 +3,7 @@
 * Copyright © 2026 BotForge
 */
 
-import { inspect } from "util"
-import { ForgeError } from "../forge/ForgeError"
+import type { ForgeError } from "../forge/ForgeError"
 
 export enum ReturnType {
     Error,
@@ -26,7 +25,10 @@ export type ReturnValue<T extends ReturnType> = T extends ReturnType.Error
     : never
 
 export class Return<T extends ReturnType = ReturnType> {
-    constructor(public readonly type: T, public readonly value: ReturnValue<T>) {}
+    constructor(
+        public readonly type: T,
+        public readonly value: ReturnValue<T>
+    ) { }
 
     public get error() {
         return this.type === ReturnType.Error

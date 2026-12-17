@@ -8,12 +8,10 @@ import { ArgType, NativeFunction } from "../../structures"
 export default new NativeFunction({
     name: "$guildVanityUses",
     version: "1.0.0",
-    description: "Returns the guilds vanity uses",
+    description: "Returns the vanity uses of a guild",
+    aliases: ["$serverVanityUses"],
     unwrap: true,
-    aliases: [
-        "$serverVanityUses"
-    ],
-    output: ArgType.Number,
+    brackets: false,
     args: [
         {
             name: "guild ID",
@@ -23,9 +21,9 @@ export default new NativeFunction({
             required: true,
         },
     ],
-    brackets: false,
+    output: ArgType.Number,
     async execute(ctx, [guild]) {
-        guild ??= ctx.guild!
+        guild ??= ctx.guild
         const vanity = await guild?.fetchVanityData().catch(ctx.noop)
         return this.success(vanity ? vanity.uses : null)
     },
