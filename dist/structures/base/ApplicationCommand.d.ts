@@ -2,9 +2,10 @@ import { RESTPostAPIApplicationCommandsJSONBody } from "discord.js";
 import { IExtendedCompilationResult } from "../../core";
 import { IApplicationCommandData, RegistrationType } from "../../managers/ApplicationCommandManager";
 export declare class ApplicationCommand {
+    #private;
     readonly options: IApplicationCommandData;
-    compiled: IExtendedCompilationResult;
     constructor(options: IApplicationCommandData);
+    get compiled(): IExtendedCompilationResult;
     get name(): string;
     get path(): string;
     get registrationType(): RegistrationType;

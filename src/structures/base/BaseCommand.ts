@@ -133,7 +133,7 @@ export interface ICompiledCommand {
 
 let id = 0
 export class BaseCommand<T> {
-    public readonly compiled: ICompiledCommand
+    #compiled?: ICompiledCommand
     public readonly id = ++id
 
     public constructor(public readonly data: IBaseCommand<T>) {
@@ -142,10 +142,12 @@ export class BaseCommand<T> {
 
         this._validateType("name", data.name, "string")
         this._validateType("code", data.code, "string")
+    }
 
-        this.compiled = {
-            name: Compiler.compile(data.name, this.data.path),
-            code: Compiler.compile(data.code, this.data.path),
+    public get compiled(): ICompiledCommand {
+        return this.#compiled ??= {
+            name: Compiler.compile(this.data.name, this.data.path),
+            code: Compiler.compile(this.data.code, this.data.path),
         }
     }
 
