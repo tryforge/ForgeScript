@@ -3,20 +3,19 @@
 * Copyright © 2026 BotForge
 */
 
-import { BaseChannel, ThreadChannel } from "discord.js"
+import type { BaseChannel, ThreadChannel } from "discord.js"
 import { ArgType, NativeFunction } from "../../structures"
 
 export default new NativeFunction({
     name: "$threadIsArchived",
     version: "1.5.0",
+    description: "Returns whether a thread is archived",
     aliases: [
         "$isArchived",
         "$threadArchived"
     ],
-    description: "Returns whether a thread is archived",
     brackets: false,
     unwrap: true,
-    output: ArgType.Boolean,
     args: [
         {
             name: "channel ID",
@@ -27,8 +26,9 @@ export default new NativeFunction({
             check: (i: BaseChannel) => i.isThread(),
         }
     ],
+    output: ArgType.Boolean,
     async execute(ctx, [channel]) {
-        const thread = (channel ?? ctx.channel) as ThreadChannel
-        return this.success(!!thread?.archived)
+        const thread = (channel ?? ctx.channel) as ThreadChannel | null
+        return this.success(thread?.isThread() ? !!thread.archived : false)
     },
 })

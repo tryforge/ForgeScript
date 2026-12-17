@@ -10,7 +10,6 @@ export default new NativeFunction({
     version: "1.0.0",
     description: "Returns the highest role id of a member",
     unwrap: true,
-    output: ArgType.Role,
     brackets: false,
     args: [
         {
@@ -29,8 +28,9 @@ export default new NativeFunction({
             required: true,
         },
     ],
+    output: ArgType.Role,
     execute(ctx, [, member]) {
-        member ??= ctx.member!
+        member ??= ctx.member
         return this.success(member?.roles.highest.id)
     },
 })

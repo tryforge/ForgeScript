@@ -33,8 +33,8 @@ export default new NativeFunction({
         }
     ],
     output: array<ArgType.Member>(),
-    execute(ctx, [g, sep]) {
-        g ??= ctx.guild!
-        return this.success(g?.members.cache.map((x) => x.id).join(sep ?? ", "))
+    execute(ctx, [guild, sep]) {
+        guild ??= ctx.guild
+        return this.success(guild?.members.cache.map((x) => x.id).join(sep ?? ", "))
     },
 })

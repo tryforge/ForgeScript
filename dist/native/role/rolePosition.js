@@ -8,14 +8,13 @@ const structures_1 = require("../../structures");
 exports.default = new structures_1.NativeFunction({
     name: "$rolePosition",
     version: "1.0.0",
-    description: "Returns the role position",
+    description: "Returns the position of a role",
     brackets: false,
     unwrap: true,
-    output: structures_1.ArgType.Number,
     args: [
         {
             name: "guild ID",
-            description: "The guild to pull the role from",
+            description: "The guild to pull role from",
             rest: false,
             type: structures_1.ArgType.Guild,
             required: true,
@@ -35,8 +34,13 @@ exports.default = new structures_1.NativeFunction({
             type: structures_1.ArgType.Boolean,
         },
     ],
+    output: structures_1.ArgType.Number,
     execute(ctx, [guild, role, asc]) {
-        return this.success(asc ? guild.roles.cache.size - role.position : role.position);
+        guild ??= ctx.guild;
+        role ??= ctx.role;
+        return this.success(guild && role
+            ? (asc ? guild.roles.cache.size - role.position : role.position)
+            : null);
     },
 });
 //# sourceMappingURL=rolePosition.js.map

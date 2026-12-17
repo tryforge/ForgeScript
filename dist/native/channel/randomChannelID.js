@@ -25,8 +25,9 @@ exports.default = new structures_1.NativeFunction({
     output: structures_1.ArgType.Channel,
     execute(ctx, [types]) {
         types ??= [];
-        return this.success(types.length === 0 ? ctx.client.channels.cache.randomKey() :
-            ctx.client.channels.cache.filter(x => types.includes(x.type)).randomKey());
+        return this.success(types.length === 0
+            ? ctx.client.channels.cache.randomKey()
+            : ctx.client.channels.cache.filter((x) => types.includes(x.type)).randomKey());
     },
 });
 //# sourceMappingURL=randomChannelID.js.map

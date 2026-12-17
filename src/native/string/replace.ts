@@ -8,11 +8,9 @@ import { ArgType, NativeFunction } from "../../structures"
 export default new NativeFunction({
     name: "$replace",
     version: "1.0.0",
-    aliases: [
-        "$replaceText"
-    ],
-    output: ArgType.String,
-    description: "Replace text in a string",
+    description: "Replaces text in a string",
+    aliases: ["$replaceText"],
+    brackets: true,
     unwrap: true,
     args: [
         {
@@ -24,7 +22,7 @@ export default new NativeFunction({
         },
         {
             name: "match",
-            description: "Text to match in base",
+            description: "The text to match in base",
             rest: false,
             required: true,
             type: ArgType.String,
@@ -43,13 +41,13 @@ export default new NativeFunction({
             type: ArgType.Number,
         },
     ],
-    brackets: true,
+    output: ArgType.String,
     execute(ctx, [text, match, replacement, amount]) {
         amount ??= -1
         if (amount === -1) {
             return this.success(text.replaceAll(match, replacement))
         }
         let i = 0
-        return this.success(text.replaceAll(match, (m) => (++i <= amount! ? replacement : m)))
+        return this.success(text.replaceAll(match, (m) => (++i <= amount ? replacement : m)))
     },
 })

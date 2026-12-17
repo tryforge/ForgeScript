@@ -3,7 +3,7 @@
 * Copyright © 2026 BotForge
 */
 
-import { BaseChannel } from "discord.js"
+import type { BaseChannel } from "discord.js"
 import { ArgType, NativeFunction } from "../../structures"
 import { PollProperties, PollProperty } from "../../properties/poll"
 
@@ -40,9 +40,13 @@ export default new NativeFunction({
             required: true,
         },
     ],
-    output: ArgType.Unknown,
+    output: [
+        ArgType.Json,
+        ArgType.Unknown
+    ],
     execute(ctx, [, msg, prop]) {
         const poll = (msg ?? ctx.message)?.poll
-        return this.success(poll ? PollProperties[prop](poll) : null)
+        if (poll && prop) return this.success(PollProperties[prop](poll))
+        return this.successJSON(poll)
     },
 })

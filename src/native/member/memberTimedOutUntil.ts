@@ -32,17 +32,12 @@ export default new NativeFunction({
     ],
     output: ArgType.Number,
     execute(ctx, [, user]) {
-        const member = user ?? ctx.member
-        const intMember = ctx.interaction?.member
+        const member = user ?? ctx.member ?? ctx.interaction?.member
 
         return this.success(
             member instanceof GuildMember
                 ? member.communicationDisabledUntil?.getTime() ?? 0
-                : (
-                    (!(intMember instanceof GuildMember) && intMember?.communication_disabled_until)
-                        ? new Date(intMember.communication_disabled_until).getTime()
-                        : 0
-                )
+                : member?.communication_disabled_until ? new Date(member.communication_disabled_until).getTime() : 0
         )
     },
 })

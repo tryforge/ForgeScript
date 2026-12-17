@@ -12,19 +12,19 @@ exports.default = new structures_1.NativeFunction({
     aliases: ["$argsCount"],
     unwrap: true,
     brackets: false,
-    output: structures_1.ArgType.Number,
     args: [
         {
             name: "text",
-            description: "Text to count arguments",
+            description: "The text to count arguments from",
             required: true,
             rest: false,
             type: structures_1.ArgType.String,
         },
     ],
+    output: structures_1.ArgType.Number,
     execute(ctx, [text]) {
         if (this.hasFields) {
-            const trimmed = text.trim();
+            const trimmed = text?.trim();
             return this.success(trimmed ? trimmed.split(/ +/).length : 0);
         }
         return this.success(ctx.args.length);

@@ -15,7 +15,7 @@ exports.default = new structures_1.NativeFunction({
     args: [
         {
             name: "channel ID",
-            description: "The channel to set its nsfw state",
+            description: "The channel to set slowmode for",
             rest: false,
             check: (i) => "setRateLimitPerUser" in i,
             type: structures_1.ArgType.Channel,
@@ -23,9 +23,10 @@ exports.default = new structures_1.NativeFunction({
         },
         {
             name: "seconds",
-            description: "The number of seconds per message",
+            description: "The number of seconds per message, omit to clear",
             rest: false,
             type: structures_1.ArgType.Number,
+            default: 0
         },
     ],
     async execute(ctx, [channel, seconds]) {

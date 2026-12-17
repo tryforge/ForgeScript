@@ -9,11 +9,10 @@ const structures_1 = require("../../structures");
 exports.default = new structures_1.NativeFunction({
     name: "$guildDefaultMessageNotifications",
     version: "1.3.0",
-    description: "Returns the default message notifications for this guild",
+    description: "Returns the default message notifications of a guild",
+    aliases: ["$serverDefaultMessageNotifications"],
     brackets: false,
-    aliases: [
-        "$serverDefaultMessageNotifications"
-    ],
+    unwrap: true,
     args: [
         {
             name: "guild ID",
@@ -24,9 +23,9 @@ exports.default = new structures_1.NativeFunction({
         },
     ],
     output: discord_js_1.GuildDefaultMessageNotifications,
-    unwrap: true,
     execute(ctx, [guild]) {
-        return this.success(discord_js_1.GuildDefaultMessageNotifications[(guild ?? ctx.guild)?.defaultMessageNotifications]);
+        guild ??= ctx.guild;
+        return this.success(guild ? discord_js_1.GuildDefaultMessageNotifications[guild.defaultMessageNotifications] : null);
     },
 });
 //# sourceMappingURL=guildDefaultMessageNotifications.js.map

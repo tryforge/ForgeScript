@@ -4,14 +4,14 @@
 * Copyright © 2026 BotForge
 */
 Object.defineProperty(exports, "__esModule", { value: true });
-const structures_1 = require("../../structures");
 const discord_js_1 = require("discord.js");
+const structures_1 = require("../../structures");
 exports.default = new structures_1.NativeFunction({
     name: "$setVoiceVideoQuality",
     version: "1.5.0",
     description: "Sets the video quality of a voice channel, returns bool",
     brackets: true,
-    output: structures_1.ArgType.Boolean,
+    unwrap: true,
     args: [
         {
             name: "channel ID",
@@ -23,11 +23,11 @@ exports.default = new structures_1.NativeFunction({
         },
         {
             name: "quality",
+            description: "The new video quality",
             rest: false,
             required: true,
             type: structures_1.ArgType.Enum,
             enum: discord_js_1.VideoQualityMode,
-            description: "The new video quality"
         },
         {
             name: "reason",
@@ -37,7 +37,7 @@ exports.default = new structures_1.NativeFunction({
             type: structures_1.ArgType.String
         }
     ],
-    unwrap: true,
+    output: structures_1.ArgType.Boolean,
     async execute(ctx, [channel, quality, reason]) {
         return this.success(!!(await channel.setVideoQualityMode(quality, reason || ctx.reason).catch(ctx.noop)));
     },

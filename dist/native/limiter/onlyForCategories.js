@@ -22,7 +22,6 @@ exports.default = new structures_1.NativeFunction({
         },
         {
             name: "categories",
-            pointer: 0,
             description: "The category channels to check for",
             rest: true,
             required: true,

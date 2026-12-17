@@ -36,9 +36,9 @@ exports.default = new structures_1.NativeFunction({
         }
     ],
     output: (0, array_1.default)(),
-    execute(ctx, [g, sep]) {
-        g ??= ctx.guild;
-        return this.success(g?.members.cache.map((x) => x.id).join(sep ?? ", "));
+    execute(ctx, [guild, sep]) {
+        guild ??= ctx.guild;
+        return this.success(guild?.members.cache.map((x) => x.id).join(sep ?? ", "));
     },
 });
 //# sourceMappingURL=guildMemberIDs.js.map

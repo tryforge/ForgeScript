@@ -8,11 +8,11 @@ import { ArgType, NativeFunction } from "../../structures"
 export default new NativeFunction({
     name: "$shardID",
     version: "1.0.0",
+    description: "Returns the shard id of the client",
     aliases: [
         "$botShardIDs",
         "$clientShardIDs"
     ],
-    description: "Returns the shard id of the client",
     unwrap: true,
     brackets: false,
     args: [

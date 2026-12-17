@@ -3,17 +3,22 @@
 * Copyright © 2026 BotForge
 */
 
-import { Arg, ArgType, NativeFunction } from "../../structures"
+import { ArgType, NativeFunction } from "../../structures"
 
 export default new NativeFunction({
     name: "$guildChannelID",
     version: "1.4.0",
     description: "Gets the guild channel id of a channel name",
     unwrap: true,
-    output: ArgType.Channel,
     brackets: false,
     args: [
-        Arg.requiredGuild(),
+        {
+            name: "guild ID",
+            description: "The guild to pull channel from",
+            required: true,
+            rest: false,
+            type: ArgType.Guild,
+        },
         {
             name: "name",
             description: "The channel name to get its id",
@@ -22,8 +27,9 @@ export default new NativeFunction({
             type: ArgType.String,
         },
     ],
-    execute(ctx, [g, str]) {
+    output: ArgType.Channel,
+    execute(ctx, [guild, str]) {
         if (!this.hasFields) return this.success(ctx.channel?.id)
-        return this.success(g.channels.cache.find((x) => "name" in x && x.name === str)?.id)
+        return this.success(guild?.channels.cache.find((x) => x.name === str)?.id)
     },
 })

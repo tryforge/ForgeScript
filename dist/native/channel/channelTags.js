@@ -34,8 +34,8 @@ exports.default = new structures_1.NativeFunction({
     ],
     output: (0, array_1.default)(),
     execute(ctx, [ch, sep]) {
-        const channel = (ch ?? ctx.channel);
-        return this.success(channel?.appliedTags?.join(sep ?? ", "));
+        const thread = (ch ?? ctx.channel);
+        return this.success(thread?.isThread() ? thread.appliedTags.join(sep ?? ", ") : null);
     },
 });
 //# sourceMappingURL=channelTags.js.map

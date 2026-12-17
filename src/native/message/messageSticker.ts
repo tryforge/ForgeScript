@@ -3,14 +3,13 @@
 * Copyright © 2026 BotForge
 */
 
-import { BaseChannel } from "discord.js"
+import type { BaseChannel } from "discord.js"
 import { ArgType, NativeFunction } from "../../structures"
 
 export default new NativeFunction({
     name: "$messageSticker",
     version: "1.4.0",
-    output: ArgType.Sticker,
-    description: "Retrieves a sticker url of this message",
+    description: "Retrieves a sticker url from a message",
     brackets: false,
     unwrap: true,
     args: [
@@ -32,13 +31,14 @@ export default new NativeFunction({
         },
         {
             name: "index",
+            description: "The index to get sticker of",
             rest: false,
             required: true,
-            description: "The index to get sticker",
             type: ArgType.Number,
         }
     ],
+    output: ArgType.Sticker,
     execute(ctx, [, message, index]) {
-        return this.success((message ?? ctx.message)?.stickers.at(index)?.url)
+        return this.success((message ?? ctx.message)?.stickers.at(index ?? 0)?.url)
     },
 })

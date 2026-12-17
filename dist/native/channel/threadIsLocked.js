@@ -8,11 +8,11 @@ const structures_1 = require("../../structures");
 exports.default = new structures_1.NativeFunction({
     name: "$threadIsLocked",
     version: "2.7.0",
+    description: "Returns whether a thread is locked",
     aliases: [
         "$isLocked",
         "$threadLocked"
     ],
-    description: "Returns whether a thread is locked",
     brackets: false,
     unwrap: true,
     args: [
@@ -28,7 +28,7 @@ exports.default = new structures_1.NativeFunction({
     output: structures_1.ArgType.Boolean,
     async execute(ctx, [channel]) {
         const thread = (channel ?? ctx.channel);
-        return this.success(!!thread?.locked);
+        return this.success(thread?.isThread() ? !!thread.locked : false);
     },
 });
 //# sourceMappingURL=threadIsLocked.js.map

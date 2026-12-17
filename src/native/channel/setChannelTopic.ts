@@ -3,7 +3,7 @@
 * Copyright © 2026 BotForge
 */
 
-import { BaseChannel, TextChannel } from "discord.js"
+import type { BaseChannel, TextChannel } from "discord.js"
 import { ArgType, NativeFunction } from "../../structures"
 
 export default new NativeFunction({
@@ -12,7 +12,6 @@ export default new NativeFunction({
     description: "Sets a channel topic, returns bool",
     brackets: true,
     unwrap: true,
-    output: ArgType.Boolean,
     args: [
         {
             name: "channel ID",
@@ -24,11 +23,12 @@ export default new NativeFunction({
         },
         {
             name: "topic",
-            description: "The topic to set",
+            description: "The topic to set, omit to clear",
             rest: false,
             type: ArgType.String,
         },
     ],
+    output: ArgType.Boolean,
     async execute(ctx, [channel, topic]) {
         return this.success(!!(await (channel as TextChannel).setTopic(topic || null, ctx.reason).catch(ctx.noop)))
     },

@@ -15,13 +15,13 @@ var CustomStatusType;
 exports.default = new structures_1.NativeFunction({
     name: "$memberCustomStatus",
     version: "1.5.0",
+    description: "Returns the custom status of a member",
     aliases: [
         "$customStatus",
         "$userCustomStatus"
     ],
-    description: "Returns the custom status of a member",
+    brackets: false,
     unwrap: true,
-    output: structures_1.ArgType.String,
     args: [
         {
             name: "guild ID",
@@ -45,9 +45,9 @@ exports.default = new structures_1.NativeFunction({
             enum: CustomStatusType
         },
     ],
-    brackets: false,
-    async execute(ctx, [, member, type]) {
-        const status = (member ?? ctx.member)?.presence?.activities?.find(x => x.type === discord_js_1.ActivityType.Custom);
+    output: structures_1.ArgType.String,
+    execute(ctx, [, member, type]) {
+        const status = (member ?? ctx.member)?.presence?.activities?.find((x) => x.type === discord_js_1.ActivityType.Custom);
         return this.success(type ? status?.[type]?.toString() : status?.state);
     }
 });

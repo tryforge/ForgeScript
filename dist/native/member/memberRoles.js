@@ -43,9 +43,10 @@ exports.default = new structures_1.NativeFunction({
     output: (0, array_1.default)(),
     execute(ctx, [, user, sep]) {
         const member = user ?? ctx.member ?? ctx.interaction?.member;
-        return this.success((member instanceof discord_js_1.GuildMember
-            ? member?.roles.cache.filter((r) => r.id !== r.guild.id).map((x) => x.id)
-            : ctx.interaction?.member?.roles)?.join(sep ?? ", "));
+        const roles = member?.roles;
+        return this.success((roles instanceof discord_js_1.GuildMemberRoleManager
+            ? roles.cache.filter((r) => r.id !== r.guild.id).map((x) => x.id)
+            : roles)?.join(sep ?? ", "));
     },
 });
 //# sourceMappingURL=memberRoles.js.map

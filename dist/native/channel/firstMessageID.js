@@ -9,12 +9,9 @@ exports.default = new structures_1.NativeFunction({
     name: "$firstMessageID",
     version: "1.5.0",
     description: "Returns the first message sent in a channel",
+    aliases: ["$channelFirstMessageID"],
     brackets: false,
-    aliases: [
-        "$channelFirstMessageID"
-    ],
     unwrap: true,
-    output: structures_1.ArgType.Message,
     args: [
         {
             name: "channel ID",
@@ -25,6 +22,7 @@ exports.default = new structures_1.NativeFunction({
             check: (i) => "messages" in i
         },
     ],
+    output: structures_1.ArgType.Message,
     async execute(ctx, [channel]) {
         channel ??= ctx.channel;
         const message = await channel?.messages.fetch({ after: "0", limit: 1 }).catch(ctx.noop);

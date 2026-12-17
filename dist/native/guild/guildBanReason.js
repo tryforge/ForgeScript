@@ -8,8 +8,7 @@ const structures_1 = require("../../structures");
 exports.default = new structures_1.NativeFunction({
     name: "$guildBanReason",
     version: "1.4.0",
-    unwrap: true,
-    brackets: false,
+    description: "Returns the ban reason of a user",
     aliases: [
         "$banReason",
         "$serverBanReason",
@@ -17,8 +16,8 @@ exports.default = new structures_1.NativeFunction({
         "$getGuildBanReason",
         "$getServerBanReason"
     ],
-    output: structures_1.ArgType.String,
-    description: "Fetches a ban reason of a user",
+    unwrap: true,
+    brackets: false,
     args: [
         {
             name: "guild ID",
@@ -35,10 +34,11 @@ exports.default = new structures_1.NativeFunction({
             type: structures_1.ArgType.User
         }
     ],
-    async execute(ctx, [g, u]) {
+    output: structures_1.ArgType.String,
+    async execute(ctx, [guild, user]) {
         if (!this.hasFields)
             return this.success(ctx.runtime.states?.ban?.new?.reason);
-        const ban = await g.bans.fetch(u).catch(ctx.noop);
+        const ban = await guild.bans.fetch(user).catch(ctx.noop);
         return this.success(ban ? ban.reason : null);
     },
 });

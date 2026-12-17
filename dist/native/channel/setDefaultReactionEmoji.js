@@ -9,7 +9,7 @@ const parseSingleEmoji_1 = require("../../functions/parseSingleEmoji");
 exports.default = new structures_1.NativeFunction({
     name: "$setDefaultReactionEmoji",
     version: "2.2.0",
-    description: "Sets a forum's default reaction emoji for posts",
+    description: "Sets a forum's default reaction emoji for posts, returns bool",
     unwrap: true,
     brackets: true,
     args: [

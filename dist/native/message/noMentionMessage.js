@@ -9,12 +9,13 @@ const NoMentionRegex = /<(?:@[&!]?|#)\d{16,23}>/g;
 exports.default = new structures_1.NativeFunction({
     name: "$noMentionMessage",
     version: "1.0.0",
-    output: structures_1.ArgType.String,
     description: "Retrieves arguments from a message without mentions",
+    brackets: false,
+    unwrap: true,
     args: [
         {
             name: "index",
-            description: "Index to get arg",
+            description: "The index of the arg to get",
             type: structures_1.ArgType.Number,
             required: true,
             rest: false,
@@ -26,13 +27,11 @@ exports.default = new structures_1.NativeFunction({
             type: structures_1.ArgType.Number,
         },
     ],
-    brackets: false,
-    unwrap: true,
+    output: structures_1.ArgType.String,
     execute(ctx, [index, end]) {
         const msg = ctx.args.join(" ").replace(NoMentionRegex, "").trim().split(/ +/);
-        if (this.hasFields) {
+        if (this.hasFields)
             return this.success(end ? msg.slice(index, end) : msg[index]);
-        }
         return this.success(msg.join(" "));
     },
 });

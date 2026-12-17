@@ -3,14 +3,13 @@
 * Copyright © 2026 BotForge
 */
 
-import { BaseChannel } from "discord.js"
+import type { BaseChannel } from "discord.js"
 import { ArgType, NativeFunction } from "../../structures"
 
 export default new NativeFunction({
     name: "$messageAttachment",
     version: "1.4.0",
-    output: ArgType.URL,
-    description: "Retrieves an attachment from this message",
+    description: "Retrieves an attachment from a message",
     brackets: false,
     unwrap: true,
     args: [
@@ -38,7 +37,8 @@ export default new NativeFunction({
             required: true
         }
     ],
+    output: ArgType.URL,
     execute(ctx, [, message, index]) {
-        return this.success((message ?? ctx.message)?.attachments.at(index)?.url)
+        return this.success((message ?? ctx.message)?.attachments.at(index ?? 0)?.url)
     },
 })

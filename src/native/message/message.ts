@@ -8,12 +8,13 @@ import { ArgType, NativeFunction } from "../../structures/@internal/NativeFuncti
 export default new NativeFunction({
     name: "$message",
     version: "1.0.0",
-    output: ArgType.String,
     description: "Retrieves arguments from a message command",
+    brackets: false,
+    unwrap: true,
     args: [
         {
             name: "index",
-            description: "Index to get arg",
+            description: "The index of the arg to get",
             type: ArgType.Number,
             required: true,
             rest: false,
@@ -25,11 +26,10 @@ export default new NativeFunction({
             type: ArgType.Number,
         },
     ],
-    brackets: false,
-    unwrap: true,
+    output: ArgType.String,
     execute(ctx, [index, end]) {
         if (this.hasFields) {
-            return this.success(end ? ctx.args.slice(index, end).join(" ") : ctx.args[index])
+            return this.success(end ? ctx.args.slice(index!, end).join(" ") : ctx.args[index!])
         }
         return this.success(ctx.args.join(" "))
     },

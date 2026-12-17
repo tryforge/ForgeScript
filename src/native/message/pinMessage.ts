@@ -3,7 +3,7 @@
 * Copyright © 2026 BotForge
 */
 
-import { BaseChannel } from "discord.js"
+import type { BaseChannel } from "discord.js"
 import { ArgType, NativeFunction } from "../../structures"
 
 export default new NativeFunction({
@@ -11,7 +11,6 @@ export default new NativeFunction({
     version: "1.1.0",
     description: "Pins a message in a channel, returns bool",
     brackets: false,
-    output: ArgType.Boolean,
     unwrap: true,
     args: [
         {
@@ -31,7 +30,8 @@ export default new NativeFunction({
             type: ArgType.Message
         }
     ],
-    async execute(ctx, [, m ]) {
-        return this.success(!!(await (m ?? ctx.message)?.pin(ctx.reason).catch(ctx.noop)))
+    output: ArgType.Boolean,
+    async execute(ctx, [, message]) {
+        return this.success(!!(await (message ?? ctx.message)?.pin(ctx.reason).catch(ctx.noop)))
     },
 })

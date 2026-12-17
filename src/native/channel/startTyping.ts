@@ -3,17 +3,15 @@
 * Copyright © 2026 BotForge
 */
 
-import { BaseChannel, TextChannel } from "discord.js"
+import type { BaseChannel, TextChannel } from "discord.js"
 import { ArgType, NativeFunction } from "../../structures"
 
 export default new NativeFunction({
     name: "$startTyping",
     version: "1.0.0",
     description: "Starts typing in a channel",
+    aliases: ["$channelStartTyping"],
     unwrap: true,
-    aliases: [
-        "$channelStartTyping"
-    ],
     brackets: false,
     args: [
         {

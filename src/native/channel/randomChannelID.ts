@@ -27,8 +27,9 @@ export default new NativeFunction({
         types ??= []
 
         return this.success(
-            types.length === 0 ? ctx.client.channels.cache.randomKey() :
-                ctx.client.channels.cache.filter(x => types.includes(x.type)).randomKey()
+            types.length === 0
+                ? ctx.client.channels.cache.randomKey()
+                : ctx.client.channels.cache.filter((x) => types.includes(x.type)).randomKey()
         )
     },
 })

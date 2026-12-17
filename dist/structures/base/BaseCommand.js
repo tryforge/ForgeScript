@@ -95,9 +95,10 @@ class BaseCommand {
         return this.data.disableConsoleErrors || (this.data.disableConsoleErrors === undefined && client.options.disableConsoleErrors);
     }
     matchesInteractionType(i) {
+        /* eslint-disable indent */
         return (!this.data.name ||
             ("customId" in i &&
-                this.data.name === i.customId)) && (!this.data.allowedInteractionTypes?.length || (this.data.allowedInteractionTypes.some(type => (type === "button" && i.isButton()) ||
+                this.data.name === i.customId)) && (!this.data.allowedInteractionTypes?.length || (this.data.allowedInteractionTypes.some((type) => (type === "button" && i.isButton()) ||
             (type === "modal" && i.isModalSubmit()) ||
             (type === "slashCommand" && i.isChatInputCommand()) ||
             (type === "autocomplete" && i.isAutocomplete()) ||

@@ -11,7 +11,6 @@ exports.default = new structures_1.NativeFunction({
     description: "Sets a channel name, returns bool",
     brackets: true,
     unwrap: true,
-    output: structures_1.ArgType.Boolean,
     args: [
         {
             name: "channel ID",
@@ -29,6 +28,7 @@ exports.default = new structures_1.NativeFunction({
             type: structures_1.ArgType.String,
         },
     ],
+    output: structures_1.ArgType.Boolean,
     async execute(ctx, [channel, name]) {
         return this.success(!!(await channel.setName(name, ctx.reason).catch(ctx.noop)));
     },

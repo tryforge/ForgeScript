@@ -3,7 +3,7 @@
 * Copyright © 2026 BotForge
 */
 
-import { BaseChannel, ThreadOnlyChannel } from "discord.js"
+import type { BaseChannel, ThreadOnlyChannel } from "discord.js"
 import { ArgType, NativeFunction } from "../../structures"
 import { parseSingleEmoji } from "../../functions/parseSingleEmoji"
 
@@ -50,7 +50,7 @@ export default new NativeFunction({
         }
     ],
     output: ArgType.Boolean,
-    async execute(ctx, [ channel, tag, name, emoji, mod ]) {
+    async execute(ctx, [channel, tag, name, emoji, mod]) {
         const forum = channel as ThreadOnlyChannel
         const tags = forum.availableTags
         const index = tags.findIndex((x) => x.id === tag.id)

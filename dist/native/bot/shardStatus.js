@@ -13,11 +13,11 @@ const array_1 = __importDefault(require("../../functions/array"));
 exports.default = new structures_1.NativeFunction({
     name: "$shardStatus",
     version: "2.1.0",
+    description: "Returns the shard status of the client",
     aliases: [
         "$botShardStatus",
         "$clientShardStatus"
     ],
-    description: "Returns the shard status of the client",
     unwrap: true,
     brackets: false,
     args: [
@@ -31,7 +31,7 @@ exports.default = new structures_1.NativeFunction({
     ],
     output: (0, array_1.default)(discord_js_1.Status),
     execute(ctx, [sep]) {
-        return this.success(ctx.client.ws.shards.map(shard => discord_js_1.Status[shard.status]).join(sep ?? ", "));
+        return this.success(ctx.client.ws.shards.map((x) => discord_js_1.Status[x.status]).join(sep ?? ", "));
     },
 });
 //# sourceMappingURL=shardStatus.js.map

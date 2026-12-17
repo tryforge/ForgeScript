@@ -8,14 +8,14 @@ const structures_1 = require("../../structures");
 exports.default = new structures_1.NativeFunction({
     name: "$isBannable",
     version: "2.7.0",
-    aliases: ["$memberIsBannable"],
     description: "Returns whether a member is bannable",
+    aliases: ["$memberIsBannable"],
     brackets: false,
     unwrap: true,
     args: [
         {
             name: "guild ID",
-            description: "The guild to pull the member from",
+            description: "The guild to pull member from",
             rest: false,
             type: structures_1.ArgType.Guild,
             required: true,
@@ -31,8 +31,7 @@ exports.default = new structures_1.NativeFunction({
     ],
     output: structures_1.ArgType.Boolean,
     execute(ctx, [, member]) {
-        member ??= ctx.member;
-        return this.success(member?.bannable ?? false);
+        return this.success((member ?? ctx.member)?.bannable ?? false);
     },
 });
 //# sourceMappingURL=isBannable.js.map

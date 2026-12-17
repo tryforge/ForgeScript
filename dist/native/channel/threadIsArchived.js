@@ -8,14 +8,13 @@ const structures_1 = require("../../structures");
 exports.default = new structures_1.NativeFunction({
     name: "$threadIsArchived",
     version: "1.5.0",
+    description: "Returns whether a thread is archived",
     aliases: [
         "$isArchived",
         "$threadArchived"
     ],
-    description: "Returns whether a thread is archived",
     brackets: false,
     unwrap: true,
-    output: structures_1.ArgType.Boolean,
     args: [
         {
             name: "channel ID",
@@ -26,9 +25,10 @@ exports.default = new structures_1.NativeFunction({
             check: (i) => i.isThread(),
         }
     ],
+    output: structures_1.ArgType.Boolean,
     async execute(ctx, [channel]) {
         const thread = (channel ?? ctx.channel);
-        return this.success(!!thread?.archived);
+        return this.success(thread?.isThread() ? !!thread.archived : false);
     },
 });
 //# sourceMappingURL=threadIsArchived.js.map

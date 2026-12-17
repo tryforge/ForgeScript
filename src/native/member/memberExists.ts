@@ -11,7 +11,6 @@ export default new NativeFunction({
     description: "Returns whether a member id exists on a guild",
     unwrap: true,
     brackets: true,
-    output: ArgType.Boolean,
     args: [
         {
             name: "guild ID",
@@ -28,6 +27,7 @@ export default new NativeFunction({
             type: ArgType.String,
         },
     ],
+    output: ArgType.Boolean,
     async execute(ctx, [guild, id]) {
         return this.success(CompiledFunction.IdRegex.test(id) && (await guild.members.fetch(id).catch(() => false)) !== false)
     },

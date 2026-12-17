@@ -9,9 +9,9 @@ const structures_1 = require("../../structures");
 exports.default = new structures_1.NativeFunction({
     name: "$memberBanner",
     version: "2.1.0",
-    description: "Returns the member banner",
+    description: "Returns the banner of a member",
     brackets: false,
-    output: structures_1.ArgType.URL,
+    unwrap: true,
     args: [
         {
             name: "guild ID",
@@ -22,7 +22,7 @@ exports.default = new structures_1.NativeFunction({
         },
         {
             name: "user ID",
-            description: "The user to retrieve the banner",
+            description: "The member to retrieve the banner",
             rest: false,
             required: true,
             pointer: 0,
@@ -41,12 +41,19 @@ exports.default = new structures_1.NativeFunction({
             type: structures_1.ArgType.String,
         },
     ],
-    unwrap: true,
+    output: structures_1.ArgType.URL,
     async execute(ctx, [guild, user, size, ext]) {
-        const memb = user ?? ctx.member ?? ctx.interaction?.member;
-        const member = memb instanceof discord_js_1.GuildMember && memb.banner == null ? await memb.fetch() : memb;
-        if (member.banner) {
-            return this.success(new discord_js_1.CDN().guildMemberBanner(guild?.id ?? ctx.guild?.id ?? ctx.interaction?.guildId, member.user.id, member.banner, {
+        guild ??= ctx.guild ?? ctx.interaction?.guild ?? null;
+        const member = user ?? ctx.member ?? ctx.interaction?.member;
+        if (!member)
+            return this.success();
+        if (member instanceof discord_js_1.GuildMember) {
+            if (member.displayBannerURL() === null)
+                await member.fetch();
+            return this.success(member.displayBannerURL());
+        }
+        if (guild && member.banner) {
+            return this.success(new discord_js_1.CDN().guildMemberBanner(guild.id, member.user.id, member.banner, {
                 extension: ext || undefined,
                 size: size || 2048,
             }));

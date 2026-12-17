@@ -9,12 +9,10 @@ const structures_1 = require("../../structures");
 exports.default = new structures_1.NativeFunction({
     name: "$guildNSFWLevel",
     version: "1.3.0",
-    description: "Returns the nsfw level for this guild",
+    description: "Returns the NSFW level of a guild",
+    aliases: ["$serverNSFWLevel"],
     brackets: false,
-    aliases: [
-        "$serverNSFWLevel"
-    ],
-    output: discord_js_1.GuildNSFWLevel,
+    unwrap: true,
     args: [
         {
             name: "guild ID",
@@ -24,9 +22,10 @@ exports.default = new structures_1.NativeFunction({
             type: structures_1.ArgType.Guild,
         },
     ],
-    unwrap: true,
+    output: discord_js_1.GuildNSFWLevel,
     execute(ctx, [guild]) {
-        return this.success(discord_js_1.GuildNSFWLevel[(guild ?? ctx.guild)?.nsfwLevel]);
+        guild ??= ctx.guild;
+        return this.success(guild ? discord_js_1.GuildNSFWLevel[guild.nsfwLevel] : null);
     },
 });
 //# sourceMappingURL=guildNSFWLevel.js.map

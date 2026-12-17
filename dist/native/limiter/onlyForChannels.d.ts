@@ -7,7 +7,6 @@ declare const _default: NativeFunction<[{
     type: ArgType.String;
 }, {
     name: string;
-    pointer: number;
     description: string;
     rest: true;
     required: true;

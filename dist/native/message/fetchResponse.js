@@ -10,9 +10,9 @@ const components_1 = require("../../functions/components");
 exports.default = new structures_1.NativeFunction({
     name: "$fetchResponse",
     version: "1.4.0",
+    description: "Fetches all data from the message and loads it to the next response, this includes: embeds, components, attachments, stickers",
     brackets: false,
     unwrap: true,
-    description: "Fetches all data from the message and loads it to the next response, this includes: embeds, components, attachments, stickers",
     args: [
         {
             name: "channel ID",
@@ -33,10 +33,10 @@ exports.default = new structures_1.NativeFunction({
     execute(ctx, [, msg]) {
         msg ??= ctx.message;
         if (msg) {
-            ctx.container.embeds.push(...msg.embeds.map(x => discord_js_1.EmbedBuilder.from(x)));
-            ctx.container.components.push(...msg.components.map(x => (0, components_1.buildComponent)(x, ctx)));
-            ctx.container.files.push(...msg.attachments.map(x => new discord_js_1.AttachmentBuilder(x.url, { name: x.name })));
-            ctx.container.stickers.push(...msg.stickers.map(x => x.id));
+            ctx.container.embeds.push(...msg.embeds.map((x) => discord_js_1.EmbedBuilder.from(x)));
+            ctx.container.components.push(...msg.components.map((x) => (0, components_1.buildComponent)(x, ctx)));
+            ctx.container.files.push(...msg.attachments.map((x) => new discord_js_1.AttachmentBuilder(x.url, { name: x.name })));
+            ctx.container.stickers.push(...msg.stickers.map((x) => x.id));
         }
         return this.success();
     },

@@ -9,12 +9,9 @@ import { ArgType, NativeFunction } from "../../structures"
 export default new NativeFunction({
     name: "$guildChannelCount",
     version: "1.0.0",
-    description: "Returns the server channel count",
+    description: "Returns the channel count of a guild",
+    aliases: ["$serverChannelCount"],
     brackets: false,
-    aliases: [
-        "$serverChannelCount"
-    ],
-    output: ArgType.Number,
     unwrap: true,
     args: [
         {
@@ -32,11 +29,14 @@ export default new NativeFunction({
             type: ArgType.Enum,
         },
     ],
+    output: ArgType.Number,
     execute(ctx, [guild, categories]) {
-        guild ??= ctx.guild!
+        guild ??= ctx.guild
         return this.success(
-            (this.hasFields ? categories.length === 0 ? guild.channels.cache : guild.channels.cache.filter((x) => categories.includes(x.type)) : guild.channels.cache)
-                .size
+            (categories.length === 0
+                ? guild?.channels.cache
+                : guild?.channels.cache.filter((x) => categories.includes(x.type))
+            )?.size
         )
     },
 })

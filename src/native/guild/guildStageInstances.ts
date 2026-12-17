@@ -41,7 +41,8 @@ export default new NativeFunction({
         array<ArgType.Unknown>()
     ],
     async execute(ctx, [guild, prop, sep]) {
-        const instances = (guild ?? ctx.guild).stageInstances.cache
+        const instances = (guild ?? ctx.guild)?.stageInstances.cache
+        if (!instances) return this.success()
         if (prop) return this.success(instances.map((x) => StageProperties[prop](x)).join(sep ?? ", "))
         return this.successJSON(instances)
     },

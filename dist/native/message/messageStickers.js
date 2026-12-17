@@ -18,7 +18,7 @@ var StickerReturnType;
 exports.default = new structures_1.NativeFunction({
     name: "$messageStickers",
     version: "1.4.0",
-    description: "Retrieves all stickers of this message",
+    description: "Retrieves all stickers of a message",
     aliases: ["$stickers"],
     brackets: false,
     unwrap: true,

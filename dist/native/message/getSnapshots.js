@@ -59,8 +59,10 @@ exports.default = new structures_1.NativeFunction({
         structures_1.ArgType.Json,
         (0, array_1.default)()
     ],
-    execute(ctx, [, m, index, prop, sep]) {
-        const snapshots = (m ?? ctx.message)?.messageSnapshots.toJSON();
+    execute(ctx, [, message, index, prop, sep]) {
+        const snapshots = (message ?? ctx.message)?.messageSnapshots.toJSON();
+        if (!snapshots)
+            return this.success();
         if (typeof index !== "number")
             return this.successJSON(snapshots);
         if (!prop)

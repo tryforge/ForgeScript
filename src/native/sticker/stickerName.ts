@@ -8,7 +8,7 @@ import { ArgType, NativeFunction } from "../../structures"
 export default new NativeFunction({
     name: "$stickerName",
     version: "1.4.0",
-    description: "Returns a sticker name",
+    description: "Returns the name of a sticker",
     brackets: false,
     unwrap: true,
     args: [
@@ -21,8 +21,7 @@ export default new NativeFunction({
         }
     ],
     output: ArgType.String,
-    execute(ctx, [ s ]) {
-        s ??= ctx.sticker!
-        return this.success(s?.name)
+    execute(ctx, [sticker]) {
+        return this.success((sticker ?? ctx.sticker)?.name)
     },
 })

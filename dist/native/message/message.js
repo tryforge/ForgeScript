@@ -8,12 +8,13 @@ const NativeFunction_1 = require("../../structures/@internal/NativeFunction");
 exports.default = new NativeFunction_1.NativeFunction({
     name: "$message",
     version: "1.0.0",
-    output: NativeFunction_1.ArgType.String,
     description: "Retrieves arguments from a message command",
+    brackets: false,
+    unwrap: true,
     args: [
         {
             name: "index",
-            description: "Index to get arg",
+            description: "The index of the arg to get",
             type: NativeFunction_1.ArgType.Number,
             required: true,
             rest: false,
@@ -25,8 +26,7 @@ exports.default = new NativeFunction_1.NativeFunction({
             type: NativeFunction_1.ArgType.Number,
         },
     ],
-    brackets: false,
-    unwrap: true,
+    output: NativeFunction_1.ArgType.String,
     execute(ctx, [index, end]) {
         if (this.hasFields) {
             return this.success(end ? ctx.args.slice(index, end).join(" ") : ctx.args[index]);

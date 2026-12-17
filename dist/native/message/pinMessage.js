@@ -10,7 +10,6 @@ exports.default = new structures_1.NativeFunction({
     version: "1.1.0",
     description: "Pins a message in a channel, returns bool",
     brackets: false,
-    output: structures_1.ArgType.Boolean,
     unwrap: true,
     args: [
         {
@@ -30,8 +29,9 @@ exports.default = new structures_1.NativeFunction({
             type: structures_1.ArgType.Message
         }
     ],
-    async execute(ctx, [, m]) {
-        return this.success(!!(await (m ?? ctx.message)?.pin(ctx.reason).catch(ctx.noop)));
+    output: structures_1.ArgType.Boolean,
+    async execute(ctx, [, message]) {
+        return this.success(!!(await (message ?? ctx.message)?.pin(ctx.reason).catch(ctx.noop)));
     },
 });
 //# sourceMappingURL=pinMessage.js.map

@@ -9,12 +9,12 @@ const structures_1 = require("../../structures");
 exports.default = new structures_1.NativeFunction({
     name: "$fetchEmbeds",
     version: "1.4.0",
+    description: "Fetches an embed or all embeds from a message to the next response",
     aliases: [
         "$fetchEmbed",
         "$cloneEmbed",
         "$cloneEmbeds"
     ],
-    description: "Fetches an embed or all embeds from a message to the next response",
     brackets: false,
     unwrap: true,
     args: [
@@ -41,8 +41,7 @@ exports.default = new structures_1.NativeFunction({
         }
     ],
     execute(ctx, [, msg, index]) {
-        msg ??= ctx.message;
-        const embeds = msg?.embeds;
+        const embeds = (msg ?? ctx.message)?.embeds;
         if (embeds === undefined)
             return this.success();
         if (typeof index === "number") {
@@ -52,7 +51,7 @@ exports.default = new structures_1.NativeFunction({
             ctx.container.embeds.push(discord_js_1.EmbedBuilder.from(embed));
             return this.success();
         }
-        ctx.container.embeds.push(...embeds.map(x => discord_js_1.EmbedBuilder.from(x)));
+        ctx.container.embeds.push(...embeds.map((x) => discord_js_1.EmbedBuilder.from(x)));
         return this.success();
     },
 });

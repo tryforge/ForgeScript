@@ -3,12 +3,10 @@
 * Copyright © 2026 BotForge
 */
 
-import { ReturnType } from "./Return"
+import type { ReturnType } from "./Return"
 
 export class Output<R extends [...ReturnType[]]> {
     public constructor(
         public readonly types: R
-    ) {
-
-    }
+    ) { }
 }

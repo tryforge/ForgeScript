@@ -16,12 +16,12 @@ export default new NativeFunction({
     name: "$guildMemberCount",
     version: "1.0.0",
     description: "Returns the user count of a guild",
-    brackets: false,
     aliases: [
         "$serverMemberCount",
         "$serverMembersCount"
     ],
-    output: ArgType.Number,
+    brackets: false,
+    unwrap: true,
     args: [
         {
             name: "guild ID",
@@ -44,18 +44,22 @@ export default new NativeFunction({
             type: ArgType.Boolean,
         },
     ],
-    unwrap: true,
+    output: ArgType.Number,
     execute(ctx, [guild, presence, bots]) {
-        guild ??= ctx.guild!
+        guild ??= ctx.guild
         bots ??= true
 
         if (presence) {
-            return this.success(guild?.members.cache.filter(member => {
+            return this.success(guild?.members.cache.filter((member) => {
                 const status = member.presence?.status
-                return (presence === PresenceStatus.offline ? status === "offline" || !status : status === presence) && (bots || !member.user.bot)
+                return (
+                    presence === PresenceStatus.offline
+                        ? status === "offline" || !status
+                        : status === presence
+                ) && (bots || !member.user.bot)
             }).size)
         }
 
-        return this.success(bots ? guild?.memberCount : guild?.members.cache.filter(member => !member.user.bot).size)
+        return this.success(bots ? guild?.memberCount : guild?.members.cache.filter((member) => !member.user.bot).size)
     },
 })

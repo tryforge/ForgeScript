@@ -9,12 +9,9 @@ exports.default = new structures_1.NativeFunction({
     name: "$isSelfDeaf",
     version: "1.0.0",
     description: "Returns whether a member is self deafened",
+    aliases: ["$memberIsSelfDeaf"],
     brackets: false,
     unwrap: true,
-    aliases: [
-        "$memberIsSelfDeaf"
-    ],
-    output: structures_1.ArgType.Boolean,
     args: [
         {
             name: "guild ID",
@@ -32,9 +29,9 @@ exports.default = new structures_1.NativeFunction({
             required: true,
         },
     ],
+    output: structures_1.ArgType.Boolean,
     execute(ctx, [, member]) {
-        member ??= ctx.member;
-        return this.success(member?.voice.selfDeaf ?? false);
+        return this.success((member ?? ctx.member)?.voice.selfDeaf ?? false);
     },
 });
 //# sourceMappingURL=isSelfDeaf.js.map

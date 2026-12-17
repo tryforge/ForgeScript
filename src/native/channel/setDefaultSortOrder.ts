@@ -9,7 +9,7 @@ import { ArgType, NativeFunction } from "../../structures"
 export default new NativeFunction({
     name: "$setDefaultSortOrder",
     version: "2.2.0",
-    description: "Sets a forum's default sort order of posts",
+    description: "Sets a forum's default sort order of posts, returns bool",
     unwrap: true,
     brackets: true,
     args: [
@@ -36,7 +36,9 @@ export default new NativeFunction({
         }
     ],
     output: ArgType.Boolean,
-    async execute(ctx, [ chan, sortOrder, reason ]) {
-        return this.success(!!(await (chan as ThreadOnlyChannel).setDefaultSortOrder(sortOrder || null, reason || ctx.reason).catch(ctx.noop)))
+    async execute(ctx, [chan, sortOrder, reason]) {
+        return this.success(
+            !!(await (chan as ThreadOnlyChannel).setDefaultSortOrder(sortOrder || null, reason || ctx.reason).catch(ctx.noop))
+        )
     },
 })

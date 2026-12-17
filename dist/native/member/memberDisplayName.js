@@ -23,7 +23,7 @@ exports.default = new structures_1.NativeFunction({
         {
             name: "user ID",
             pointer: 0,
-            description: "The user to get its display name",
+            description: "The member to get its display name",
             rest: false,
             type: structures_1.ArgType.Member,
             required: true,

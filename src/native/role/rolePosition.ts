@@ -8,14 +8,13 @@ import { ArgType, NativeFunction } from "../../structures"
 export default new NativeFunction({
     name: "$rolePosition",
     version: "1.0.0",
-    description: "Returns the role position",
+    description: "Returns the position of a role",
     brackets: false,
     unwrap: true,
-    output: ArgType.Number,
     args: [
         {
             name: "guild ID",
-            description: "The guild to pull the role from",
+            description: "The guild to pull role from",
             rest: false,
             type: ArgType.Guild,
             required: true,
@@ -35,7 +34,15 @@ export default new NativeFunction({
             type: ArgType.Boolean,
         },
     ],
+    output: ArgType.Number,
     execute(ctx, [guild, role, asc]) {
-        return this.success(asc ? guild.roles.cache.size - role.position : role.position)
+        guild ??= ctx.guild
+        role ??= ctx.role
+
+        return this.success(
+            guild && role
+                ? (asc ? guild.roles.cache.size - role.position : role.position)
+                : null
+        )
     },
 })

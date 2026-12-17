@@ -4,6 +4,7 @@
 */
 
 import {
+    ApplicationCommand,
     ApplicationEmoji,
     AttachmentBuilder,
     AutoModerationRule,
@@ -73,7 +74,8 @@ export enum ArgType {
     ScheduledEvent,
     StageInstance,
     SoundboardSound,
-    Template
+    Template,
+    ApplicationCommand
 }
 
 export interface IArg<
@@ -123,7 +125,7 @@ export type NativeFunctionExecutor<
     Unwrap extends boolean = boolean,
     Brackets extends boolean | undefined = boolean | undefined
 > = Unwrap extends true
-    ? (this: CompiledFunction<T, Unwrap, Brackets>, ctx: Context, args: UnwrapArgs<T>) => Promise<Return> | Return
+    ? (this: CompiledFunction<T, Unwrap, Brackets>, ctx: Context, args: UnwrapArgs<T, Brackets>) => Promise<Return> | Return
     : (this: CompiledFunction<T, Unwrap, Brackets>, ctx: Context) => Promise<Return> | Return
 
 export interface INativeFunction<
@@ -245,19 +247,28 @@ export type GetArgType<T extends ArgType, Enum extends EnumLike> = T extends Arg
     ? SoundboardSound
     : T extends ArgType.Template
     ? GuildTemplate
+    : T extends ArgType.ApplicationCommand
+    ? ApplicationCommand
     : null
 
-export type MarkNullable<T, Req extends boolean, Rest extends boolean = boolean> = Rest extends true
+export type MarkNullable<
+    T,
+    Req extends boolean,
+    Rest extends boolean = boolean,
+    Brackets extends boolean | undefined = undefined
+> = Rest extends true
     ? T
-    : Req extends true
+    : [Req, Brackets] extends [true, true]
     ? T
     : T | null
 
-export type UnwrapArg<T> = T extends IArg<infer Type, infer Required, infer Rest, infer Enum>
-    ? MarkRest<MarkNullable<GetArgType<Type, Enum>, Required, Rest>, Rest>
+export type UnwrapArg<T, Brackets extends boolean | undefined = undefined> =
+    T extends IArg<infer Type, infer Required, infer Rest, infer Enum>
+    ? MarkRest<MarkNullable<GetArgType<Type, Enum>, Required, Rest, Brackets>, Rest>
     : never
 
-export type UnwrapArgs<T> = T extends [infer L, ...infer R] ? [UnwrapArg<L>, ...UnwrapArgs<R>] : []
+export type UnwrapArgs<T, Brackets extends boolean | undefined = undefined> =
+    T extends [infer L, ...infer R] ? [UnwrapArg<L, Brackets>, ...UnwrapArgs<R, Brackets>] : []
 
 export class NativeFunction<
     T extends [...IArg[]] = IArg[],

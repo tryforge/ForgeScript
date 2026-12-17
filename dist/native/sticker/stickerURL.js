@@ -8,7 +8,7 @@ const structures_1 = require("../../structures");
 exports.default = new structures_1.NativeFunction({
     name: "$stickerURL",
     version: "2.3.0",
-    description: "Returns a sticker url",
+    description: "Returns the url of a sticker",
     brackets: false,
     unwrap: true,
     args: [
@@ -21,9 +21,8 @@ exports.default = new structures_1.NativeFunction({
         }
     ],
     output: structures_1.ArgType.URL,
-    execute(ctx, [s]) {
-        s ??= ctx.sticker;
-        return this.success(s?.url);
+    execute(ctx, [sticker]) {
+        return this.success((sticker ?? ctx.sticker)?.url);
     },
 });
 //# sourceMappingURL=stickerURL.js.map

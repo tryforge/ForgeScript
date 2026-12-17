@@ -3,7 +3,7 @@
 * Copyright © 2026 BotForge
 */
 
-import { BaseChannel, MessageResolvable, TextBasedChannel } from "discord.js"
+import type { BaseChannel, TextBasedChannel } from "discord.js"
 import { ArgType, NativeFunction } from "../../structures"
 
 export default new NativeFunction({
@@ -11,7 +11,7 @@ export default new NativeFunction({
     version: "1.5.0",
     description: "Returns the id of the user this message replies to",
     unwrap: true,
-    output: ArgType.User,
+    brackets: false,
     args: [
         {
             name: "channel ID",
@@ -30,10 +30,10 @@ export default new NativeFunction({
             required: true,
         },
     ],
-    brackets: false,
+    output: ArgType.User,
     async execute(ctx, [channel, message]) {
-        channel ??= ctx.channel!
+        const chan = (channel ?? ctx.channel) as TextBasedChannel | null
         const msg = (message ?? ctx.message)?.reference?.messageId
-        return this.success(msg ? (await (channel as TextBasedChannel).messages.fetch(msg as MessageResolvable)).author.id : undefined)
+        return this.success(msg ? (await chan?.messages.fetch(msg).catch(() => null))?.author.id : undefined)
     }
 })

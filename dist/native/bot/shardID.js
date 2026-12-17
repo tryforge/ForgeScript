@@ -8,11 +8,11 @@ const structures_1 = require("../../structures");
 exports.default = new structures_1.NativeFunction({
     name: "$shardID",
     version: "1.0.0",
+    description: "Returns the shard id of the client",
     aliases: [
         "$botShardIDs",
         "$clientShardIDs"
     ],
-    description: "Returns the shard id of the client",
     unwrap: true,
     brackets: false,
     args: [

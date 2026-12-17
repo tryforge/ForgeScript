@@ -10,11 +10,8 @@ exports.default = new structures_1.NativeFunction({
     name: "$guildEmojiCount",
     version: "1.0.0",
     description: "Returns the emoji count of a guild",
+    aliases: ["$serverEmojiCount"],
     brackets: false,
-    aliases: [
-        "$serverEmojiCount"
-    ],
-    output: structures_1.ArgType.Number,
     unwrap: true,
     args: [
         {
@@ -32,14 +29,16 @@ exports.default = new structures_1.NativeFunction({
             enum: emojiCount_1.EmojiType
         },
     ],
+    output: structures_1.ArgType.Number,
     execute(ctx, [guild, type]) {
-        guild ??= ctx.guild;
-        const emojis = guild.emojis.cache;
-        return this.success(!type ? emojis.size : emojis.filter(emoji => type === emojiCount_1.EmojiType.normal
-            ? !emoji.animated
-            : type === emojiCount_1.EmojiType.animated
-                ? emoji.animated
-                : true).size);
+        const emojis = (guild ?? ctx.guild)?.emojis.cache;
+        return this.success(!type
+            ? emojis?.size
+            : emojis?.filter((emoji) => type === emojiCount_1.EmojiType.normal
+                ? !emoji.animated
+                : type === emojiCount_1.EmojiType.animated
+                    ? emoji.animated
+                    : true).size);
     },
 });
 //# sourceMappingURL=guildEmojiCount.js.map

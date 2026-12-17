@@ -9,9 +9,9 @@ const structures_1 = require("../../structures");
 exports.default = new structures_1.NativeFunction({
     name: "$memberAvatar",
     version: "1.0.0",
-    description: "Returns the member avatar",
+    description: "Returns the avatar of a member",
     brackets: false,
-    output: structures_1.ArgType.URL,
+    unwrap: true,
     args: [
         {
             name: "guild ID",
@@ -41,11 +41,16 @@ exports.default = new structures_1.NativeFunction({
             type: structures_1.ArgType.String,
         },
     ],
-    unwrap: true,
+    output: structures_1.ArgType.URL,
     execute(ctx, [guild, user, size, ext]) {
+        guild ??= ctx.guild ?? ctx.interaction?.guild ?? null;
         const member = user ?? ctx.member ?? ctx.interaction?.member;
-        if (member.avatar) {
-            return this.success(new discord_js_1.CDN().guildMemberAvatar(guild?.id ?? ctx.guild?.id ?? ctx.interaction?.guildId, member.user.id, member.avatar, {
+        if (!member)
+            return this.success();
+        if (member instanceof discord_js_1.GuildMember)
+            return this.success(member.displayAvatarURL());
+        if (guild && member.avatar) {
+            return this.success(new discord_js_1.CDN().guildMemberAvatar(guild.id, member.user.id, member.avatar, {
                 extension: ext || undefined,
                 size: size || 2048,
             }));
@@ -55,7 +60,7 @@ exports.default = new structures_1.NativeFunction({
                 extension: ext || undefined,
                 size: size || 2048,
             })
-            : (member instanceof discord_js_1.GuildMember ? member.user.defaultAvatarURL : null));
+            : null);
     },
 });
 //# sourceMappingURL=memberAvatar.js.map

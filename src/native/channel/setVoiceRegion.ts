@@ -3,7 +3,7 @@
 * Copyright © 2026 BotForge
 */
 
-import { BaseChannel, VoiceChannel } from "discord.js"
+import type { BaseChannel, VoiceChannel } from "discord.js"
 import { ArgType, NativeFunction } from "../../structures"
 
 export enum VoiceRegionType {
@@ -56,6 +56,8 @@ export default new NativeFunction({
     ],
     output: ArgType.Boolean,
     async execute(ctx, [voice, region, reason]) {
-        return this.success(!!(await (voice as VoiceChannel).setRTCRegion(region || null, reason || ctx.reason).catch(ctx.noop)))
+        return this.success(
+            !!(await (voice as VoiceChannel).setRTCRegion(region || null, reason || ctx.reason).catch(ctx.noop))
+        )
     },
 })

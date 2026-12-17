@@ -11,7 +11,6 @@ export default new NativeFunction({
     description: "Removes roles from a member, returns bool",
     unwrap: true,
     brackets: true,
-    output: ArgType.Boolean,
     args: [
         {
             name: "guild ID",
@@ -23,7 +22,7 @@ export default new NativeFunction({
         {
             name: "user ID",
             pointer: 0,
-            description: "The user to remove roles from",
+            description: "The member to remove roles from",
             rest: false,
             type: ArgType.Member,
             required: true,
@@ -36,10 +35,8 @@ export default new NativeFunction({
             pointer: 0,
         },
     ],
+    output: ArgType.Boolean,
     async execute(ctx, [, member, roles]) {
-        member ??= ctx.member!
-        const d = await member.roles.remove(roles, ctx.reason).catch(ctx.noop)
-
-        return this.success(!!d)
+        return this.success(!!(await member.roles.remove(roles, ctx.reason).catch(ctx.noop)))
     },
 })

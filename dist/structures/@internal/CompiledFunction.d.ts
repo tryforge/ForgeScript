@@ -16,9 +16,9 @@ export interface IExtendedCompiledFunctionField extends Omit<ICompiledFunctionFi
     functions: CompiledFunction[];
     resolveArg?: (ctx: Context, arg: IArg, value: string, ref: Array<unknown>) => unknown | Promise<unknown>;
 }
-export interface IMultipleArgResolve<T extends [...IArg[]], X extends [...number[]]> {
+export interface IMultipleArgResolve<T extends [...IArg[]], X extends [...number[]], Brackets extends boolean | undefined = undefined> {
     args: {
-        [P in keyof X]: UnwrapArgs<T>[X[P]];
+        [P in keyof X]: UnwrapArgs<T, Brackets>[X[P]];
     };
     return: Return;
 }
@@ -40,7 +40,7 @@ export declare class CompiledFunction<T extends [...IArg[]] = IArg[], Unwrap ext
      * Resolves fields of a function.
      */
     protected resolveArgs(ctx: Context): Promise<Return>;
-    protected resolveMultipleArgs<X extends [...number[]]>(ctx: Context, ...indexes: [...X]): Promise<IMultipleArgResolve<T, X>>;
+    protected resolveMultipleArgs<X extends [...number[]]>(ctx: Context, ...indexes: [...X]): Promise<IMultipleArgResolve<T, X, Brackets>>;
     /**
      * Does not account for condition fields.
      */
@@ -62,6 +62,7 @@ export declare class CompiledFunction<T extends [...IArg[]] = IArg[], Unwrap ext
     private resolveTextChannel;
     private resolveGuild;
     private resolveJson;
+    private resolveApplicationCommand;
     private resolveUser;
     private resolveRoleOrUser;
     private resolveGuildEmoji;
@@ -92,9 +93,9 @@ export declare class CompiledFunction<T extends [...IArg[]] = IArg[], Unwrap ext
     customError(msg: string): Return<ReturnType.Error>;
     execute(ctx: Context): Promise<Return>;
     private run;
-    protected isValidReturnType(rt: Return): boolean;
+    protected isValidReturnType(rt: Return): rt is Return<ReturnType.Success>;
     protected fail(ctx: Context, code?: IExtendedCompiledFunctionField): Promise<Return<ReturnType>>;
-    static toResolveArgString(type: ArgType): "resolveURL" | "resolveString" | "resolveBigInt" | "resolveUnknown" | "resolveTextChannel" | "resolveOverwritePermission" | "resolveNumber" | "resolveUser" | "resolveDate" | "resolveGuild" | "resolveRoleOrUser" | "resolveInvite" | "resolvePermission" | "resolveJson" | "resolveColor" | "resolveEnum" | "resolveForumTag" | "resolveEmoji" | "resolveGuildEmoji" | "resolveBoolean" | "resolveAttachment" | "resolveReaction" | "resolveMessage" | "resolveChannel" | "resolveRole" | "resolveWebhook" | "resolveSticker" | "resolveTime" | "resolveMember" | "resolveApplicationEmoji" | "resolveAutomodRule" | "resolveScheduledEvent" | "resolveStageInstance" | "resolveSoundboardSound" | "resolveTemplate";
+    static toResolveArgString(type: ArgType): "resolveURL" | "resolveString" | "resolveBigInt" | "resolveUnknown" | "resolveTextChannel" | "resolveOverwritePermission" | "resolveNumber" | "resolveUser" | "resolveDate" | "resolveGuild" | "resolveRoleOrUser" | "resolveInvite" | "resolvePermission" | "resolveJson" | "resolveColor" | "resolveEnum" | "resolveForumTag" | "resolveEmoji" | "resolveGuildEmoji" | "resolveBoolean" | "resolveAttachment" | "resolveReaction" | "resolveMessage" | "resolveChannel" | "resolveRole" | "resolveWebhook" | "resolveSticker" | "resolveTime" | "resolveMember" | "resolveApplicationEmoji" | "resolveAutomodRule" | "resolveScheduledEvent" | "resolveStageInstance" | "resolveSoundboardSound" | "resolveTemplate" | "resolveApplicationCommand";
     getFunction(fieldIndex: number, ref: NativeFunction<any, any, any>): CompiledFunction | undefined;
     getFunctions(fieldIndex: number, ref: NativeFunction<any, any, any>): CompiledFunction<IArg<ArgType, boolean, boolean, import("./NativeFunction").EnumLike<any>>[], boolean, boolean | undefined>[];
     return(value: ReturnValue<ReturnType.Return>): Return<ReturnType.Return>;

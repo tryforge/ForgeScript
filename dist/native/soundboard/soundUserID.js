@@ -30,8 +30,7 @@ exports.default = new structures_1.NativeFunction({
     ],
     output: structures_1.ArgType.User,
     execute(ctx, [, sound]) {
-        sound ??= ctx.sound;
-        return this.success(sound?.user?.id);
+        return this.success((sound ?? ctx.sound)?.user?.id);
     },
 });
 //# sourceMappingURL=soundUserID.js.map

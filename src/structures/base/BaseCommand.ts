@@ -28,7 +28,7 @@ export const COMMAND_INTERACTION_TYPES = [
     "messageComponent"
 ] as const
 
-export type CommandInteractionTypes = typeof COMMAND_INTERACTION_TYPES[number]
+export type CommandInteractionTypes = (typeof COMMAND_INTERACTION_TYPES)[number]
 
 export enum PrefixMode {
     /**
@@ -204,6 +204,7 @@ export class BaseCommand<T> {
     }
 
     public matchesInteractionType(i: Interaction) {
+        /* eslint-disable indent */
         return (
             !this.data.name ||
             (
@@ -213,7 +214,7 @@ export class BaseCommand<T> {
         ) && (
                 !this.data.allowedInteractionTypes?.length || (
                     this.data.allowedInteractionTypes.some(
-                        type =>
+                        (type) =>
                             (type === "button" && i.isButton()) ||
                             (type === "modal" && i.isModalSubmit()) ||
                             (type === "slashCommand" && i.isChatInputCommand()) ||

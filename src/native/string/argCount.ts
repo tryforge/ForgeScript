@@ -12,19 +12,19 @@ export default new NativeFunction({
     aliases: ["$argsCount"],
     unwrap: true,
     brackets: false,
-    output: ArgType.Number,
     args: [
         {
             name: "text",
-            description: "Text to count arguments",
+            description: "The text to count arguments from",
             required: true,
             rest: false,
             type: ArgType.String,
         },
     ],
+    output: ArgType.Number,
     execute(ctx, [text]) {
         if (this.hasFields) {
-            const trimmed = text.trim()
+            const trimmed = text?.trim()
             return this.success(trimmed ? trimmed.split(/ +/).length : 0)
         }
         return this.success(ctx.args.length)

@@ -5,6 +5,7 @@
 
 import {
     AnySelectMenuInteraction,
+    ApplicationCommand,
     AutoModerationActionExecution,
     AutoModerationActionOptions,
     AutoModerationTriggerMetadataOptions,
@@ -132,6 +133,7 @@ export interface IContextCache {
     sticker: Sticker | null
     sound: SoundboardSound | null
     subscription: Subscription | null
+    command: ApplicationCommand | null
 }
 
 export class Context {
@@ -241,6 +243,17 @@ export class Context {
         return (this.#cache.reaction ??= this.obj instanceof MessageReaction ? this.obj : null)
     }
 
+    public get interaction() {
+        return (this.#cache.interaction ??= this.obj instanceof BaseInteraction ? this.obj as Interaction : null)
+    }
+
+    public get command() {
+        return (this.#cache.command ??=
+            this.interaction && "command" in this.interaction
+                ? this.interaction.command
+                : null)
+    }
+
     public get message() {
         return (this.#cache.message ??=
             "message" in this.obj && this.obj.message
@@ -248,10 +261,6 @@ export class Context {
                 : this.obj instanceof Message
                     ? this.obj
                     : null)
-    }
-
-    public get interaction() {
-        return (this.#cache.interaction ??= this.obj instanceof BaseInteraction ? this.obj as Interaction : null)
     }
 
     public get user() {

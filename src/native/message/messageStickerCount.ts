@@ -3,14 +3,13 @@
 * Copyright © 2026 BotForge
 */
 
-import { BaseChannel } from "discord.js"
+import type { BaseChannel } from "discord.js"
 import { ArgType, NativeFunction } from "../../structures"
 
 export default new NativeFunction({
     name: "$messageStickerCount",
     version: "1.4.0",
-    output: ArgType.Number,
-    description: "Retrieves sticker count of this message",
+    description: "Returns the sticker count of a message",
     brackets: false,
     unwrap: true,
     args: [
@@ -31,6 +30,7 @@ export default new NativeFunction({
             type: ArgType.Message,
         }
     ],
+    output: ArgType.Number,
     execute(ctx, [, message]) {
         return this.success((message ?? ctx.message)?.stickers.size)
     },

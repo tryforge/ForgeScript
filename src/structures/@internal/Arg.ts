@@ -3,10 +3,10 @@
 * Copyright © 2026 BotForge
 */
 
-import { ArgType, EnumLike, IArg, NativeFunction } from "./NativeFunction"
+import { ArgType, EnumLike, IArg } from "./NativeFunction"
 
 export class Arg {
-    private constructor() {}
+    private constructor() { }
 
     public static optionalString(name: string = "string", desc: string = "The string to use") {
         return Arg.create({

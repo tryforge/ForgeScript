@@ -8,8 +8,9 @@ const structures_1 = require("../../structures");
 exports.default = new structures_1.NativeFunction({
     name: "$applicationCommandID",
     version: "1.0.7",
-    description: "Returns the application command id",
+    description: "Returns the id of an application command",
     brackets: false,
+    unwrap: true,
     args: [
         {
             name: "name",
@@ -19,14 +20,13 @@ exports.default = new structures_1.NativeFunction({
             type: structures_1.ArgType.String,
         },
     ],
-    output: structures_1.ArgType.String,
-    unwrap: true,
+    output: structures_1.ArgType.ApplicationCommand,
     async execute(ctx, [name]) {
         if (this.hasFields) {
             const commands = await ctx.client.application.commands.fetch().catch(ctx.noop);
             return this.success(commands?.find((x) => x.name === name)?.id);
         }
-        return this.success(ctx.interaction && "command" in ctx.interaction ? ctx.interaction.commandId : undefined);
+        return this.success(ctx.command?.id);
     },
 });
 //# sourceMappingURL=applicationCommandID.js.map

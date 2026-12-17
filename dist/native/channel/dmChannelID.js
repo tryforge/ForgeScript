@@ -8,23 +8,22 @@ const structures_1 = require("../../structures");
 exports.default = new structures_1.NativeFunction({
     name: "$dmChannelID",
     version: "1.0.0",
-    description: "Returns the dm channel id of a user",
+    description: "Returns the DM channel id of a user",
     brackets: false,
-    output: structures_1.ArgType.Channel,
     unwrap: true,
     args: [
         {
             name: "user ID",
-            description: "User to get the dm channel",
+            description: "The user to get the dm channel",
             rest: false,
             required: true,
             type: structures_1.ArgType.User,
         },
     ],
+    output: structures_1.ArgType.Channel,
     async execute(ctx, [user]) {
-        user ??= ctx.user;
-        const dm = await user?.createDM().catch(ctx.noop);
-        return this.success(dm ? dm.id : undefined);
+        const dm = await (user ?? ctx.user)?.createDM().catch(ctx.noop);
+        return this.success(dm ? dm.id : null);
     },
 });
 //# sourceMappingURL=dmChannelID.js.map

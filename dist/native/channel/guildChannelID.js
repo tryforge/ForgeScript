@@ -10,10 +10,15 @@ exports.default = new structures_1.NativeFunction({
     version: "1.4.0",
     description: "Gets the guild channel id of a channel name",
     unwrap: true,
-    output: structures_1.ArgType.Channel,
     brackets: false,
     args: [
-        structures_1.Arg.requiredGuild(),
+        {
+            name: "guild ID",
+            description: "The guild to pull channel from",
+            required: true,
+            rest: false,
+            type: structures_1.ArgType.Guild,
+        },
         {
             name: "name",
             description: "The channel name to get its id",
@@ -22,10 +27,11 @@ exports.default = new structures_1.NativeFunction({
             type: structures_1.ArgType.String,
         },
     ],
-    execute(ctx, [g, str]) {
+    output: structures_1.ArgType.Channel,
+    execute(ctx, [guild, str]) {
         if (!this.hasFields)
             return this.success(ctx.channel?.id);
-        return this.success(g.channels.cache.find((x) => "name" in x && x.name === str)?.id);
+        return this.success(guild?.channels.cache.find((x) => x.name === str)?.id);
     },
 });
 //# sourceMappingURL=guildChannelID.js.map
