@@ -1,6 +1,6 @@
 import { AutoModerationRule, Channel, Entitlement, Guild, GuildAuditLogsEntry, GuildBan, GuildEmoji, GuildMember, GuildScheduledEvent, Invite, Message, PartialMessage, PartialPollAnswer, PartialSoundboardSound, PollAnswer, Presence, Role, SoundboardSound, StageInstance, Sticker, Subscription, User, VoiceChannelEffect, VoiceServerUpdateData, VoiceState } from "discord.js";
 import { IExtendedCompilationResult } from ".";
-import { Sendable, BaseCommand, Context, Container, ILocalFunctionData } from "../structures";
+import { Sendable, BaseCommand, Context, Container, Return, ILocalFunctionData } from "../structures";
 import { ForgeClient } from "./ForgeClient";
 export interface IStates {
     message: Message;
@@ -67,6 +67,10 @@ export interface IRunnable {
      * Whether to suppress errors from being sent to discord, and be sent to console instead
      */
     redirectErrorsToConsole?: boolean;
+    /**
+     * The code to run when an error is redirected to console, set by $suppressErrors
+     */
+    errorCode?: (ctx: Context, error: string) => Promise<Return>;
     /**
      * The old and new states of an event
      */

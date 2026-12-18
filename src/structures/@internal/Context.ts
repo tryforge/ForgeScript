@@ -315,10 +315,18 @@ export class Context {
         return cb(unwrap.value as UnwrapArgs<Args>)
     }
 
-    public alert(content: string) {
+    public async alert(content: string) {
         if (this.runtime.redirectErrorsToConsole) {
-            Logger.error(content)
-            return Promise.resolve()
+            this.noop(content)
+            if (!this.runtime.errorCode) return
+
+            this.container.reset()
+            const rt = await this.runtime.errorCode(this, content)
+            if (rt.error) this.noop(rt.value)
+            if (!rt.success) return
+
+            this.container.content = rt.value as string
+            return this.container.send(this.obj)
         }
 
         this.container.reset()

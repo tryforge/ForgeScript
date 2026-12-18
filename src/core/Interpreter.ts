@@ -111,6 +111,11 @@ export interface IRunnable {
     redirectErrorsToConsole?: boolean
 
     /**
+     * The code to run when an error is redirected to console, set by $suppressErrors
+     */
+    errorCode?: (ctx: Context, error: string) => Promise<Return>
+
+    /**
      * The old and new states of an event
      */
     states?: States

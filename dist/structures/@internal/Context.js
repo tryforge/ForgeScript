@@ -185,10 +185,19 @@ class Context {
         // Call the callback.
         return cb(unwrap.value);
     }
-    alert(content) {
+    async alert(content) {
         if (this.runtime.redirectErrorsToConsole) {
-            Logger_1.Logger.error(content);
-            return Promise.resolve();
+            this.noop(content);
+            if (!this.runtime.errorCode)
+                return;
+            this.container.reset();
+            const rt = await this.runtime.errorCode(this, content);
+            if (rt.error)
+                this.noop(rt.value);
+            if (!rt.success)
+                return;
+            this.container.content = rt.value;
+            return this.container.send(this.obj);
         }
         this.container.reset();
         return this.container.send(this.obj, content);
