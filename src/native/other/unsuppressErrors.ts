@@ -6,12 +6,14 @@
 import { NativeFunction } from "../../structures"
 
 export default new NativeFunction({
-    name: "$disableErrors",
+    name: "$unsuppressErrors",
     version: "2.9.0",
-    description: "Disables possible outcoming errors that are sent to channel",
+    description: "Enables possible outcoming errors that are sent to the channel",
+    aliases: ["$enableErrors"],
     unwrap: false,
     execute(ctx) {
-        ctx.runtime.redirectErrorsToConsole = true
+        ctx.runtime.redirectErrorsToConsole = false
+        ctx.runtime.errorCode = undefined
         return this.success()
     },
 })

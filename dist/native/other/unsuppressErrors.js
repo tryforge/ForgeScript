@@ -6,13 +6,15 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 const structures_1 = require("../../structures");
 exports.default = new structures_1.NativeFunction({
-    name: "$disableErrors",
+    name: "$unsuppressErrors",
     version: "2.9.0",
-    description: "Disables possible outcoming errors that are sent to channel",
+    description: "Enables possible outcoming errors that are sent to the channel",
+    aliases: ["$enableErrors"],
     unwrap: false,
     execute(ctx) {
-        ctx.runtime.redirectErrorsToConsole = true;
+        ctx.runtime.redirectErrorsToConsole = false;
+        ctx.runtime.errorCode = undefined;
         return this.success();
     },
 });
-//# sourceMappingURL=disableErrors.js.map
+//# sourceMappingURL=unsuppressErrors.js.map

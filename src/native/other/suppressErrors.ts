@@ -8,15 +8,15 @@ import { ArgType, IExtendedCompiledFunctionField, NativeFunction } from "../../s
 export default new NativeFunction({
     name: "$suppressErrors",
     version: "2.9.0",
-    description: "Suppresses possible outcoming errors that are sent to channel",
-    brackets: true,
+    description: "Suppresses possible outcoming errors that are sent to the channel",
+    aliases: ["$disableErrors"],
+    brackets: false,
     unwrap: false,
     args: [
         {
             name: "code",
             description: "The code to execute if an error occurs",
             rest: false,
-            required: true,
             type: ArgType.String,
         },
         {
@@ -27,16 +27,24 @@ export default new NativeFunction({
         },
     ],
     async execute(ctx) {
-        const code = this.data.fields![0] as IExtendedCompiledFunctionField
+        const code = this.data.fields?.[0] as IExtendedCompiledFunctionField | undefined
+
+        if (!code) {
+            ctx.runtime.redirectErrorsToConsole = true
+            ctx.runtime.errorCode = undefined
+            return this.success()
+        }
+
         const { args, return: rt } = await this["resolveMultipleArgs"](ctx, 1)
         if (!this["isValidReturnType"](rt)) return rt
         const [name] = args
 
         ctx.runtime.redirectErrorsToConsole = true
-        ctx.runtime.errorCode = (c, error) => {
+        ctx.runtime.errorCode = async (c, error) => {
             if (name) c.setEnvironmentKey(name, error)
             return this["resolveCode"](c, code)
         }
+
         return this.success()
     },
 })
