@@ -17,6 +17,7 @@ export default new NativeFunction({
             name: "code",
             description: "The code to execute if an error occurs",
             rest: false,
+            required: true,
             type: ArgType.String,
         },
         {
