@@ -62,11 +62,11 @@ class ForgeClient extends discord_js_1.Client {
             if (this.options.trackers.voice)
                 VoiceTracker_1.VoiceTracker["init"](this);
         }
-        if (this.options.commands) {
-            this.commands.load(this.options.commands);
-        }
         if (this.options.functions) {
             this.functions.load(this.options.functions);
+        }
+        if (this.options.commands) {
+            this.commands.load(this.options.commands);
         }
         if (this.options.events?.length) {
             this.events.load(managers_1.NativeEventName, this.options.events);
@@ -124,6 +124,9 @@ class ForgeClient extends discord_js_1.Client {
         return arr;
     }
     login(token) {
+        for (const manager of this.commandManagers)
+            manager.toArray().forEach((x) => x.compiled);
+        this.applicationCommands.toArray().forEach((x) => x.compiled);
         return super.login(token ?? this.options.token).then(async (str) => {
             await this.applicationCommands.registerGlobal();
             return str;

@@ -193,12 +193,12 @@ export class ForgeClient extends Client<true> {
             if (this.options.trackers.voice) VoiceTracker["init"](this)
         }
 
-        if (this.options.commands) {
-            this.commands.load(this.options.commands)
-        }
-
         if (this.options.functions) {
             this.functions.load(this.options.functions)
+        }
+
+        if (this.options.commands) {
+            this.commands.load(this.options.commands)
         }
 
         if (this.options.events?.length) {
@@ -282,6 +282,9 @@ export class ForgeClient extends Client<true> {
     }
 
     override login(token?: string | undefined): Promise<string> {
+        for (const manager of this.commandManagers) manager.toArray().forEach((x) => x.compiled)
+        this.applicationCommands.toArray().forEach((x) => x.compiled)
+
         return super.login(token ?? this.options.token).then(async (str) => {
             await this.applicationCommands.registerGlobal()
             return str

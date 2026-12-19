@@ -39,6 +39,7 @@ export declare class ApplicationCommandManager {
      * @returns
      */
     add(...values: (ApplicationCommand | IApplicationCommandData | ApplicationCommand[] | IApplicationCommandData[])[]): void;
+    toArray(): ApplicationCommand[];
     private loadOne;
     private validate;
     resolve(value: ApplicationCommand | IApplicationCommandData, path: string | null): ApplicationCommand;
