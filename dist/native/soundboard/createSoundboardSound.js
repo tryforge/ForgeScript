@@ -69,7 +69,7 @@ exports.default = new structures_1.NativeFunction({
             file: soundFile,
             emojiId: parsed?.id || undefined,
             emojiName: parsed?.id ? undefined : parsed?.name || undefined,
-            volume: typeof (volume) === "number" ? volume : undefined,
+            volume: typeof volume === "number" ? volume : undefined,
             reason: reason || ctx.reason
         }).catch(ctx.noop);
         return this.success(sound?.soundId);

@@ -319,10 +319,16 @@ class CompiledFunction {
             return;
         return this.resolvePointer(arg, ref, ctx.guild)?.scheduledEvents.fetch(str).catch(ctx.noop);
     }
-    resolveSoundboardSound(ctx, arg, str, ref) {
-        if (!CompiledFunction.IdRegex.test(str))
-            return;
-        return this.resolvePointer(arg, ref, ctx.guild)?.soundboardSounds.fetch(str).catch(ctx.noop);
+    async resolveSoundboardSound(ctx, arg, str, ref) {
+        const guild = this.resolvePointer(arg, ref);
+        if (guild) {
+            if (!CompiledFunction.IdRegex.test(str))
+                return;
+            return guild.soundboardSounds.fetch(str).catch(ctx.noop);
+        }
+        // @ts-ignore
+        const sounds = await ctx.client.fetchDefaultSoundboardSounds().catch(ctx.noop);
+        return sounds.get(str);
     }
     resolveStageInstance(ctx, arg, str, ref) {
         if (!CompiledFunction.IdRegex.test(str))

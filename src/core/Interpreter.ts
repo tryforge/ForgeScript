@@ -3,7 +3,7 @@
 * Copyright © 2026 BotForge
 */
 
-import {
+import type {
     AutoModerationRule,
     Channel,
     Entitlement,
@@ -30,9 +30,17 @@ import {
     VoiceServerUpdateData,
     VoiceState
 } from "discord.js"
-import { IExtendedCompilationResult } from "."
-import { Sendable, BaseCommand, Context, Logger, Container, Return, ILocalFunctionData } from "../structures"
-import { ForgeClient } from "./ForgeClient"
+import {
+    Context,
+    Logger,
+    Return,
+    type BaseCommand,
+    type Container,
+    type ILocalFunctionData,
+    type Sendable
+} from "../structures"
+import type { IExtendedCompilationResult } from "."
+import type { ForgeClient } from "./ForgeClient"
 
 export interface IStates {
     message: Message
@@ -84,12 +92,12 @@ export interface IRunnable {
      * The context this code will run in
      */
     obj: Sendable
-    
+
     /**
      * The command used for this execution
      */
     command: BaseCommand<unknown> | null
-    
+
     /**
      * Whether to suppress sending the response to discord.
      */
@@ -161,7 +169,7 @@ export class Interpreter {
                 const { guildIDs, userIDs } = runtime.client.options.restrictions
                 const guildID = ctx.guild?.id
                 const authorID = ctx.user?.id
-    
+
                 if (userIDs?.length && authorID && !userIDs.includes(authorID)) return null
                 else if (guildIDs?.length && guildID && !guildIDs.includes(guildID)) return null
             }
@@ -190,8 +198,8 @@ export class Interpreter {
                 }
 
                 return null
-            }            
-            
+            }
+
             content = runtime.data.resolve(args)
         }
 

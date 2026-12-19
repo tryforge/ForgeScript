@@ -4,7 +4,7 @@
 */
 
 import { readFileSync } from "fs"
-import { BaseCommand, ErrorType, ForgeError, IBaseCommand } from "../structures"
+import { type BaseCommand, ErrorType, ForgeError, type IBaseCommand } from "../structures"
 
 export class FileReader {
     public static readonly Syntax = {
@@ -15,7 +15,7 @@ export class FileReader {
 
     private index = 0
 
-    public constructor(private readonly code: string, private readonly req: any) {}
+    public constructor(private readonly code: string, private readonly req: any) { }
 
     public static read(fsPath: string, reqPath: string) {
         const str = readFileSync(fsPath, "utf-8")

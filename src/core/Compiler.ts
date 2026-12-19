@@ -215,7 +215,7 @@ export class Compiler {
             if (!field.rest) {
                 fields.push(this.parseAnyField(match, field))
             } else {
-                for (;;) {
+                for (; ;) {
                     fields.push(this.parseAnyField(match, field))
                     if (this.back() !== Compiler.Syntax.Separator) break
                 }

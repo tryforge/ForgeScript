@@ -62,7 +62,7 @@ export default new NativeFunction({
             name: name || undefined,
             emojiId: parsed?.id || value,
             emojiName: parsed?.id ? null : parsed?.name || value,
-            volume: typeof(volume) === "number" ? volume : undefined,
+            volume: typeof volume === "number" ? volume : undefined,
             reason: reason || ctx.reason
         }).catch(ctx.noop)))
     },

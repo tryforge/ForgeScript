@@ -12,7 +12,6 @@ import {
     DefaultWebSocketManagerOptions,
     Message,
 } from "discord.js"
-import { IExtendedCompilationResult, Compiler } from "."
 import {
     NativeCommandManager,
     EventManager,
@@ -36,9 +35,10 @@ import {
     ErrorType,
     BaseCommand,
 } from "../structures"
+import { type IExtendedCompilationResult, Compiler } from "."
 import { VoiceTracker } from "../structures/trackers/VoiceTracker"
 import { Interpreter } from "./Interpreter"
-import { WebSocket } from "ws"
+import type { WebSocket } from "ws"
 
 disableValidators()
 

@@ -1,8 +1,8 @@
 import { ClientOptions, Client, IntentsBitField, Message } from "discord.js";
-import { IExtendedCompilationResult } from ".";
 import { NativeCommandManager, EventManager, CooldownManager, ForgeFunctionManager, ApplicationCommandManager, ThreadManager, BaseCommandManager } from "../managers";
 import { CommandType, LogPriority, ForgeExtension, ClassType, ClassInstance, BaseCommand } from "../structures";
-import { WebSocket } from "ws";
+import { type IExtendedCompilationResult } from ".";
+import type { WebSocket } from "ws";
 export interface ITrackers {
     invites?: boolean;
     voice?: boolean;

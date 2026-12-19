@@ -6,9 +6,9 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.ForgeClient = void 0;
 const discord_js_1 = require("discord.js");
-const _1 = require(".");
 const managers_1 = require("../managers");
 const structures_1 = require("../structures");
+const _1 = require(".");
 const VoiceTracker_1 = require("../structures/trackers/VoiceTracker");
 const Interpreter_1 = require("./Interpreter");
 (0, discord_js_1.disableValidators)();

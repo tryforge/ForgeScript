@@ -3,21 +3,10 @@
 * Copyright © 2026 BotForge
 */
 
-import { stdin, stdout } from "process"
-import { createInterface } from "readline"
 import { execFileSync, execSync } from "child_process"
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "fs"
 import { join } from "path"
-
-async function prompt(q: string) {
-    const itf = createInterface(stdin, stdout)
-    return new Promise<string>(r => {
-        itf.question(q, input => {
-            itf.close()
-            r(input)
-        })
-    })
-}
+import prompt from "./prompt"
 
 const path = "./metadata"
 if (!existsSync(path)) mkdirSync(path)
@@ -68,4 +57,7 @@ async function main() {
 }
 
 // Nothing
-main()
+main().catch((err) => {
+    console.error(err)
+    process.exit(1)
+})
