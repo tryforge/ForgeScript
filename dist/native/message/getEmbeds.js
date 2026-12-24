@@ -4,7 +4,6 @@
 * Copyright © 2026 BotForge
 */
 Object.defineProperty(exports, "__esModule", { value: true });
-const discord_js_1 = require("discord.js");
 const structures_1 = require("../../structures");
 const embed_1 = require("../../properties/embed");
 exports.default = new structures_1.NativeFunction({
@@ -20,8 +19,7 @@ exports.default = new structures_1.NativeFunction({
             description: "The channel to pull message from",
             rest: false,
             required: true,
-            type: structures_1.ArgType.Channel,
-            check: (i) => i.isTextBased(),
+            type: structures_1.ArgType.TextChannel,
         },
         {
             name: "message ID",
@@ -61,7 +59,7 @@ exports.default = new structures_1.NativeFunction({
         const embed = message?.embeds[index];
         if (!prop)
             return this.successJSON(embed);
-        return this.success(embed_1.EmbedProperties[prop](embed ? discord_js_1.EmbedBuilder.from(embed) : undefined, undefined, fieldIndex));
+        return this.success(embed_1.EmbedProperties[prop](embed, undefined, fieldIndex));
     },
 });
 //# sourceMappingURL=getEmbeds.js.map

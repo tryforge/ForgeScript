@@ -3,29 +3,29 @@
 * Copyright © 2026 BotForge
 */
 
+import type { BaseChannel } from "discord.js"
 import { ArgType, NativeFunction } from "../../structures"
 
 export default new NativeFunction({
     name: "$channelVoiceMemberCount",
     version: "1.4.0",
     description: "Returns the member count that are connected to this voice channel",
+    aliases: ["$channelMemberCount"],
     unwrap: true,
-    aliases: [
-        "$channelMemberCount"
-    ],
-    output: ArgType.Number,
     brackets: false,
     args: [
         {
             name: "channel ID",
-            description: "The id of the channel",
+            description: "The channel to get members for",
+            required: true,
             rest: false,
             type: ArgType.Channel,
-            required: true,
+            check: (i: BaseChannel) => i.isVoiceBased()
         }
     ],
-    execute(ctx, [ch]) {
-        const chan = ch ?? ctx.channel
+    output: ArgType.Number,
+    execute(ctx, [chan]) {
+        chan ??= ctx.channel
         return this.success(chan?.isVoiceBased() ? chan.members.size : null)
     },
 })

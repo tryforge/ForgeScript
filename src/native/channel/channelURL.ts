@@ -14,7 +14,7 @@ export default new NativeFunction({
     args: [
         {
             name: "channel ID",
-            description: "The id of the channel",
+            description: "The channel to get its url",
             rest: false,
             type: ArgType.Channel,
             required: true,

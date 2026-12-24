@@ -3,23 +3,22 @@
 * Copyright © 2026 BotForge
 */
 
-import type { BaseChannel, VoiceChannel } from "discord.js"
+import { VoiceChannel } from "discord.js"
 import { ArgType, NativeFunction } from "../../structures"
 
 export default new NativeFunction({
     name: "$sendSoundboardSound",
     version: "2.9.0",
-    description: "Sends a soundboard sound to a voice channel, returns bool",
+    description: "Sends a soundboard sound to current voice channel, returns bool",
     unwrap: true,
     brackets: true,
     args: [
         {
-            name: "channel ID",
-            description: "The channel to send the sound to",
-            rest: false,
+            name: "guild ID",
+            description: "The guild to get soundboard sound from",
             required: true,
-            type: ArgType.Channel,
-            check: (i: BaseChannel) => "sendSoundboardSound" in i,
+            rest: false,
+            type: ArgType.Guild,
         },
         {
             name: "sound ID",
@@ -27,19 +26,16 @@ export default new NativeFunction({
             rest: false,
             required: true,
             type: ArgType.SoundboardSound,
-            pointer: 2,
-        },
-        {
-            name: "guild ID",
-            description: "The guild to get soundboard sound from",
-            rest: false,
-            type: ArgType.Guild,
+            pointer: 0,
         },
     ],
     output: ArgType.Boolean,
-    async execute(ctx, [voice, sound]) {
+    async execute(ctx, [guild, sound]) {
+        const voice = guild.members.me?.voice.channel
         return this.success(
-            !!(await (voice as VoiceChannel).sendSoundboardSound(sound).then(() => true).catch(ctx.noop))
+            voice instanceof VoiceChannel
+                ? !!(await voice.sendSoundboardSound(sound).then(() => true).catch(ctx.noop))
+                : false
         )
     },
 })

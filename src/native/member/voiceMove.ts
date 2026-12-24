@@ -3,18 +3,16 @@
 * Copyright © 2026 BotForge
 */
 
-import { BaseChannel, GuildVoiceChannelResolvable } from "discord.js"
+import type { BaseChannel, GuildVoiceChannelResolvable } from "discord.js"
 import { ArgType, NativeFunction } from "../../structures"
 
 export default new NativeFunction({
     name: "$voiceMove",
     version: "1.4.0",
     description: "Moves a member from a voice channel, returns bool",
+    aliases: ["$memberVoiceMove"],
     brackets: true,
-    aliases: [
-        "$memberVoiceMove"
-    ],
-    output: ArgType.Boolean,
+    unwrap: true,
     args: [
         {
             name: "guild ID",
@@ -25,11 +23,11 @@ export default new NativeFunction({
         },
         {
             name: "user ID",
+            description: "The user to move",
             rest: false,
             required: true,
             type: ArgType.Member,
             pointer: 0,
-            description: "The user to move"
         },
         {
             name: "channel ID",
@@ -37,7 +35,8 @@ export default new NativeFunction({
             rest: false,
             required: false,
             type: ArgType.Channel,
-            check: (i: BaseChannel) => i.isVoiceBased()
+            check: (i: BaseChannel) => i.isVoiceBased(),
+            pointer: 0
         },
         {
             name: "reason",
@@ -46,8 +45,10 @@ export default new NativeFunction({
             type: ArgType.String,
         }
     ],
-    unwrap: true,
-    async execute(ctx, [, member, voice, reason ]) {
-        return this.success(!!(await member.voice.setChannel(voice as GuildVoiceChannelResolvable, reason || ctx.reason).catch(ctx.noop)))
+    output: ArgType.Boolean,
+    async execute(ctx, [, member, voice, reason]) {
+        return this.success(
+            !!(await member.voice.setChannel(voice as GuildVoiceChannelResolvable, reason || ctx.reason).catch(ctx.noop))
+        )
     },
 })

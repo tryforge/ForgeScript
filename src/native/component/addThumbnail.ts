@@ -3,7 +3,7 @@
 * Copyright © 2026 BotForge
 */
 
-import { ThumbnailBuilder } from "discord.js"
+import { ThumbnailBuilder, ThumbnailSize } from "discord.js"
 import { ArgType, NativeFunction } from "../../structures"
 
 export default new NativeFunction({
@@ -27,16 +27,25 @@ export default new NativeFunction({
             type: ArgType.String,
         },
         {
+            name: "size",
+            description: "The size of the thumbnail",
+            rest: false,
+            type: ArgType.Enum,
+            enum: ThumbnailSize
+        },
+        {
             name: "spoiler",
             description: "Whether to set a spoiler",
             rest: false,
             type: ArgType.Boolean,
         },
     ],
-    execute(ctx, [url, desc, spoiler]) {
+    execute(ctx, [url, desc, size, spoiler]) {
         const thumbnail = new ThumbnailBuilder().setURL(url).setSpoiler(!!spoiler)
 
         if (desc) thumbnail.setDescription(desc)
+        if (size) thumbnail.setSize(size)
+
         ctx.component.section?.setThumbnailAccessory(thumbnail)
 
         return this.success()

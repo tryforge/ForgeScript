@@ -3,7 +3,6 @@
 * Copyright © 2026 BotForge
 */
 
-import { BaseChannel, EmbedBuilder } from "discord.js"
 import { ArgType, NativeFunction } from "../../structures"
 import { EmbedProperties, EmbedProperty } from "../../properties/embed"
 
@@ -20,8 +19,7 @@ export default new NativeFunction({
             description: "The channel to pull message from",
             rest: false,
             required: true,
-            type: ArgType.Channel,
-            check: (i: BaseChannel) => i.isTextBased(),
+            type: ArgType.TextChannel,
         },
         {
             name: "message ID",
@@ -63,6 +61,6 @@ export default new NativeFunction({
         const embed = message?.embeds[index]
         if (!prop) return this.successJSON(embed)
 
-        return this.success(EmbedProperties[prop](embed ? EmbedBuilder.from(embed) : undefined, undefined, fieldIndex))
+        return this.success(EmbedProperties[prop](embed, undefined, fieldIndex))
     },
 })

@@ -17,6 +17,7 @@ const MessageComponentBuilders = {
     [discord_js_1.ComponentType.ChannelSelect]: discord_js_1.ChannelSelectMenuBuilder,
     [discord_js_1.ComponentType.RoleSelect]: discord_js_1.RoleSelectMenuBuilder,
     [discord_js_1.ComponentType.MentionableSelect]: discord_js_1.MentionableSelectMenuBuilder,
+    [discord_js_1.ComponentType.OverflowMenu]: discord_js_1.OverflowMenuBuilder,
 };
 const TopLevelComponentBuilders = {
     [discord_js_1.ComponentType.ActionRow]: discord_js_1.ActionRowBuilder,
@@ -24,6 +25,7 @@ const TopLevelComponentBuilders = {
     [discord_js_1.ComponentType.TextDisplay]: discord_js_1.TextDisplayBuilder,
     [discord_js_1.ComponentType.Separator]: discord_js_1.SeparatorBuilder,
     [discord_js_1.ComponentType.MediaGallery]: discord_js_1.MediaGalleryBuilder,
+    [discord_js_1.ComponentType.Collapsible]: discord_js_1.CollapsibleBuilder,
     [discord_js_1.ComponentType.Section]: discord_js_1.SectionBuilder,
     [discord_js_1.ComponentType.File]: discord_js_1.FileBuilder,
 };
@@ -31,7 +33,6 @@ const TopLevelComponentBuilders = {
  * Checks whether the specified component type is a top level component.
  * @param type The component type.
  * @param actionRow Whether to include action rows when checking. Defaults to `true`.
- * @returns
  */
 function isTopLevel(type, actionRow = true) {
     return (type in TopLevelComponentBuilders) && (actionRow || type !== discord_js_1.ComponentType.ActionRow);
@@ -39,7 +40,6 @@ function isTopLevel(type, actionRow = true) {
 /**
  * Builds a message component for action rows.
  * @param comp The component data.
- * @returns
  */
 function buildActionRow(comp) {
     const type = comp?.type;
@@ -49,7 +49,6 @@ function buildActionRow(comp) {
  * Builds a top level component.
  * @param comp The component data.
  * @param ctx The current context, if any.
- * @returns
  */
 function buildComponent(comp, ctx) {
     const type = comp.type;
@@ -60,7 +59,6 @@ function buildComponent(comp, ctx) {
 /**
  * Gets the last component of the current label or action row.
  * @param ctx The current context.
- * @returns
  */
 function getLastComponent(ctx) {
     return (ctx.component.label?.data.component ?? ctx.container.actionRow?.components[0]);
@@ -69,7 +67,6 @@ function getLastComponent(ctx) {
  * Adds an action row to the components. This is mostly needed inside ComponentsV2 functions.
  * @param ctx The current context.
  * @param cv2 Whether to set the IsComponentsV2 flag. Defaults to `true`.
- * @returns
  */
 function addActionRow(ctx, cv2 = true) {
     if (cv2)

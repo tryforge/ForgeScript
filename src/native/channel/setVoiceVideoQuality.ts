@@ -3,7 +3,7 @@
 * Copyright © 2026 BotForge
 */
 
-import { BaseChannel, VideoQualityMode, VoiceChannel } from "discord.js"
+import { BaseChannel, VideoQualityMode, VoiceBasedChannel } from "discord.js"
 import { ArgType, NativeFunction } from "../../structures"
 
 export default new NativeFunction({
@@ -40,7 +40,7 @@ export default new NativeFunction({
     output: ArgType.Boolean,
     async execute(ctx, [channel, quality, reason]) {
         return this.success(
-            !!(await (channel as VoiceChannel).setVideoQualityMode(quality, reason || ctx.reason).catch(ctx.noop))
+            !!(await (channel as VoiceBasedChannel).setVideoQualityMode(quality, reason || ctx.reason).catch(ctx.noop))
         )
     },
 })

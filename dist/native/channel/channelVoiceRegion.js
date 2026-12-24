@@ -23,9 +23,9 @@ exports.default = new structures_1.NativeFunction({
         },
     ],
     output: setVoiceRegion_1.VoiceRegionType,
-    execute(ctx, [ch]) {
-        const chan = (ch ?? ctx.channel);
-        return this.success("rtcRegion" in chan ? chan.rtcRegion : undefined);
+    execute(ctx, [chan]) {
+        chan ??= ctx.channel;
+        return this.success(chan?.isVoiceBased() ? chan.rtcRegion : undefined);
     },
 });
 //# sourceMappingURL=channelVoiceRegion.js.map

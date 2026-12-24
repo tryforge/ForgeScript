@@ -8,10 +8,8 @@ import { ArgType, NativeFunction } from "../../structures"
 export default new NativeFunction({
     name: "$pollEnd",
     version: "1.5.0",
-    description: "Ends a poll",
-    aliases: [
-        "$endPoll"
-    ],
+    description: "Ends an existing poll, returns bool",
+    aliases: ["$endPoll"],
     brackets: false,
     unwrap: true,
     args: [
@@ -31,7 +29,8 @@ export default new NativeFunction({
             pointer: 0
         }
     ],
-    async execute(ctx, [ , msg ]) {
-        return this.success(!!(await (msg ?? ctx.message)?.poll?.end().catch(ctx.noop)))
+    output: ArgType.Boolean,
+    async execute(ctx, [, message]) {
+        return this.success(!!(await (message ?? ctx.message)?.poll?.end().catch(ctx.noop)))
     },
 })

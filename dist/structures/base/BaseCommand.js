@@ -21,7 +21,8 @@ exports.COMMAND_INTERACTION_TYPES = [
     "channelSelectMenu",
     "mentionableSelectMenu",
     "activityCommand",
-    "messageComponent"
+    "messageComponent",
+    "overflowMenu"
 ];
 var PrefixMode;
 (function (PrefixMode) {
@@ -111,7 +112,8 @@ class BaseCommand {
             (type === "userContextMenu" && i.isUserContextMenuCommand()) ||
             (type === "messageContextMenu" && i.isMessageContextMenuCommand()) ||
             (type === "activityCommand" && i.isPrimaryEntryPointCommand()) ||
-            (type === "messageComponent" && i.isMessageComponent()))));
+            (type === "messageComponent" && i.isMessageComponent()) ||
+            (type === "overflowMenu" && i.isMenuActionItem()))));
     }
     _validateType(key, value, expected) {
         if (value !== undefined && typeof value !== expected)

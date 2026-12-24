@@ -14,7 +14,10 @@ exports.default = new structures_1.NativeFunction({
     unwrap: false,
     execute(ctx) {
         const components = ctx.container.components;
-        ctx.container.actionRow?.components.forEach((x) => x.setDisabled(true));
+        ctx.container.actionRow?.components.forEach((x) => {
+            if ("setDisabled" in x)
+                x.setDisabled(true);
+        });
         for (let comp of components) {
             if (!(comp instanceof discord_js_1.ActionRowBuilder))
                 continue;

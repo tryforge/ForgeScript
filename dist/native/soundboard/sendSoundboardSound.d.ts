@@ -1,12 +1,10 @@
-import type { BaseChannel } from "discord.js";
 import { ArgType, NativeFunction } from "../../structures";
 declare const _default: NativeFunction<[{
     name: string;
     description: string;
-    rest: false;
     required: true;
-    type: ArgType.Channel;
-    check: (i: BaseChannel) => i is BaseChannel & Record<"sendSoundboardSound", unknown>;
+    rest: false;
+    type: ArgType.Guild;
 }, {
     name: string;
     description: string;
@@ -14,11 +12,6 @@ declare const _default: NativeFunction<[{
     required: true;
     type: ArgType.SoundboardSound;
     pointer: number;
-}, {
-    name: string;
-    description: string;
-    rest: false;
-    type: ArgType.Guild;
 }], true, true>;
 export default _default;
 //# sourceMappingURL=sendSoundboardSound.d.ts.map

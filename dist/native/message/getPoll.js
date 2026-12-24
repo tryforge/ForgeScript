@@ -19,8 +19,7 @@ exports.default = new structures_1.NativeFunction({
             description: "The channel to pull message from",
             rest: false,
             required: true,
-            type: structures_1.ArgType.Channel,
-            check: (i) => i.isTextBased(),
+            type: structures_1.ArgType.TextChannel,
         },
         {
             name: "message ID",
@@ -43,8 +42,8 @@ exports.default = new structures_1.NativeFunction({
         structures_1.ArgType.Json,
         structures_1.ArgType.Unknown
     ],
-    execute(ctx, [, msg, prop]) {
-        const poll = (msg ?? ctx.message)?.poll;
+    execute(ctx, [, message, prop]) {
+        const poll = (message ?? ctx.message)?.poll;
         if (poll && prop)
             return this.success(poll_1.PollProperties[prop](poll));
         return this.successJSON(poll);

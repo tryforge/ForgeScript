@@ -15,6 +15,7 @@ var ComponentProperty;
     ComponentProperty["id"] = "id";
     ComponentProperty["type"] = "type";
     ComponentProperty["customID"] = "customID";
+    ComponentProperty["skuID"] = "skuID";
     ComponentProperty["label"] = "label";
     ComponentProperty["style"] = "style";
     ComponentProperty["url"] = "url";
@@ -33,16 +34,20 @@ var ComponentProperty;
     ComponentProperty["divider"] = "divider";
     ComponentProperty["spacing"] = "spacing";
     ComponentProperty["items"] = "items";
-    ComponentProperty["itemUrls"] = "itemUrls";
+    ComponentProperty["mediaUrls"] = "mediaUrls";
     ComponentProperty["fileUrl"] = "fileUrl";
+    ComponentProperty["fileName"] = "fileName";
+    ComponentProperty["fileSize"] = "fileSize";
     ComponentProperty["accessory"] = "accessory";
     ComponentProperty["components"] = "components";
     ComponentProperty["thumbnailUrl"] = "thumbnailUrl";
+    ComponentProperty["thumbnailSize"] = "thumbnailSize";
 })(ComponentProperty || (exports.ComponentProperty = ComponentProperty = {}));
 exports.ComponentProperties = (0, defineProperties_1.default)({
     id: (i) => i?.id,
     type: (i) => discord_js_1.ComponentType[i?.type],
     customID: (i) => (i && "customId" in i ? i.customId : null),
+    skuID: (i) => (i && "skuId" in i ? i.skuId : null),
     emoji: (i) => i && "emoji" in i
         ? i.emoji?.id
             ? `<${i.emoji?.animated ? "a" : ""}:${i.emoji?.name}:${i.emoji?.id}>`
@@ -65,10 +70,13 @@ exports.ComponentProperties = (0, defineProperties_1.default)({
     divider: (i) => (i && "divider" in i ? i.divider : null),
     spacing: (i) => (i && "spacing" in i ? discord_js_1.SeparatorSpacingSize[i.spacing] : null),
     items: (i) => (i && "items" in i ? JSON.stringify(i.items, undefined, 4) : null),
-    itemUrls: (i, sep) => (i && "items" in i ? i.items.map((x) => x.media.url).join(sep ?? ", ") : null),
+    mediaUrls: (i, sep) => (i instanceof discord_js_1.MediaGalleryComponent ? i.items.map((x) => x.media.url).join(sep ?? ", ") : null),
     fileUrl: (i) => (i && "file" in i ? i.file.url : null),
+    fileName: (i) => (i instanceof discord_js_1.FileComponent ? i.name : null),
+    fileSize: (i) => (i instanceof discord_js_1.FileComponent ? i.size : null),
     accessory: (i) => (i && "accessory" in i ? JSON.stringify(i.accessory, undefined, 4) : null),
     components: (i) => (i && "components" in i ? JSON.stringify(i.components, undefined, 4) : null),
     thumbnailUrl: (i) => (i instanceof discord_js_1.ThumbnailComponent ? i.media.url : null),
+    thumbnailSize: (i) => (i instanceof discord_js_1.ThumbnailComponent ? discord_js_1.ThumbnailSize[i.size] : null),
 });
 //# sourceMappingURL=component.js.map

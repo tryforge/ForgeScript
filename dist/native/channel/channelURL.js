@@ -14,7 +14,7 @@ exports.default = new structures_1.NativeFunction({
     args: [
         {
             name: "channel ID",
-            description: "The id of the channel",
+            description: "The channel to get its url",
             rest: false,
             type: structures_1.ArgType.Channel,
             required: true,

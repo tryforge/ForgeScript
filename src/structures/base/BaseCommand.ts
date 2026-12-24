@@ -25,7 +25,8 @@ export const COMMAND_INTERACTION_TYPES = [
     "channelSelectMenu",
     "mentionableSelectMenu",
     "activityCommand",
-    "messageComponent"
+    "messageComponent",
+    "overflowMenu"
 ] as const
 
 export type CommandInteractionTypes = (typeof COMMAND_INTERACTION_TYPES)[number]
@@ -228,7 +229,8 @@ export class BaseCommand<T> {
                             (type === "userContextMenu" && i.isUserContextMenuCommand()) ||
                             (type === "messageContextMenu" && i.isMessageContextMenuCommand()) ||
                             (type === "activityCommand" && i.isPrimaryEntryPointCommand()) ||
-                            (type === "messageComponent" && i.isMessageComponent())
+                            (type === "messageComponent" && i.isMessageComponent()) ||
+                            (type === "overflowMenu" && i.isMenuActionItem())
                     )
                 )
             )

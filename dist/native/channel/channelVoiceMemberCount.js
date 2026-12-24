@@ -9,23 +9,22 @@ exports.default = new structures_1.NativeFunction({
     name: "$channelVoiceMemberCount",
     version: "1.4.0",
     description: "Returns the member count that are connected to this voice channel",
+    aliases: ["$channelMemberCount"],
     unwrap: true,
-    aliases: [
-        "$channelMemberCount"
-    ],
-    output: structures_1.ArgType.Number,
     brackets: false,
     args: [
         {
             name: "channel ID",
-            description: "The id of the channel",
+            description: "The channel to get members for",
+            required: true,
             rest: false,
             type: structures_1.ArgType.Channel,
-            required: true,
+            check: (i) => i.isVoiceBased()
         }
     ],
-    execute(ctx, [ch]) {
-        const chan = ch ?? ctx.channel;
+    output: structures_1.ArgType.Number,
+    execute(ctx, [chan]) {
+        chan ??= ctx.channel;
         return this.success(chan?.isVoiceBased() ? chan.members.size : null);
     },
 });

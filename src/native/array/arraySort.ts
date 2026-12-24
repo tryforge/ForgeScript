@@ -6,8 +6,8 @@
 import { ArgType, NativeFunction } from "../../structures"
 
 export enum SortType {
-    asc,
-    desc
+    asc = "asc",
+    desc = "desc"
 }
 
 export default new NativeFunction({
@@ -43,14 +43,16 @@ export default new NativeFunction({
     execute(ctx, [variable, other, order]) {
         const arr = ctx.getEnvironmentInstance(Array, variable)
         if (arr !== null) {
-            const sorted = arr.sort(order !== null ? (a, b) => (order ? Number(a) - Number(b) : Number(b) - Number(a)) : undefined)
+            const sorted = arr.sort(
+                order
+                    ? (a, b) => (order === SortType.asc ? Number(a) - Number(b) : Number(b) - Number(a))
+                    : undefined
+            )
 
-            if (other)
-                ctx.setEnvironmentKey(other, sorted)
-            else
-                return this.successJSON(sorted)
+            if (other) ctx.setEnvironmentKey(other, sorted)
+            else return this.successJSON(sorted)
         }
-        
+
         return this.success()
     },
 })

@@ -18,10 +18,18 @@ export declare enum ChannelProperty {
     availableTags = "availableTags",
     archived = "archived",
     locked = "locked",
+    joinable = "joinable",
+    speakable = "speakable",
+    viewable = "viewable",
     deletable = "deletable",
     manageable = "manageable",
     lastMessageID = "lastMessageID",
-    lastPinTimestamp = "lastPinTimestamp"
+    lastPinTimestamp = "lastPinTimestamp",
+    videoQualityMode = "videoQualityMode",
+    voiceStartTimestamp = "voiceStartTimestamp",
+    voiceStatus = "voiceStatus",
+    userLimit = "userLimit",
+    rtcRegion = "rtcRegion"
 }
 export declare const ChannelProperties: import("..").Properties<typeof ChannelProperty, Channel>;
 //# sourceMappingURL=channel.d.ts.map

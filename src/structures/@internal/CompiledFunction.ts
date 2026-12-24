@@ -11,10 +11,8 @@ import {
     parseEmoji,
     StageChannel,
     StageInstance,
-    type Collection,
     type Guild,
     type PermissionsString,
-    type SoundboardSound,
     type TextChannel,
     type ThreadOnlyChannel,
 } from "discord.js"
@@ -425,9 +423,8 @@ export class CompiledFunction<
             if (!CompiledFunction.IdRegex.test(str)) return
             return guild.soundboardSounds.fetch(str).catch(ctx.noop)
         }
-        // @ts-ignore
-        const sounds: Collection<string, SoundboardSound> = await ctx.client.fetchDefaultSoundboardSounds().catch(ctx.noop)
-        return sounds.get(str)
+        const sounds = await ctx.client.fetchDefaultSoundboardSounds().catch(ctx.noop)
+        return sounds?.get(str)
     }
 
     private resolveStageInstance(ctx: Context, arg: IArg, str: string, ref: Array<unknown>) {

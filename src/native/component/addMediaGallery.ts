@@ -3,9 +3,9 @@
 * Copyright © 2026 BotForge
 */
 
-import { ArgType, IExtendedCompiledFunctionField, NativeFunction } from "../../structures"
-import { addActionRow } from "../../functions/components"
 import { ComponentType, ContainerBuilder, MediaGalleryBuilder } from "discord.js"
+import { ArgType, type IExtendedCompiledFunctionField, NativeFunction } from "../../structures"
+import { addActionRow } from "../../functions/components"
 
 export default new NativeFunction({
     name: "$addMediaGallery",

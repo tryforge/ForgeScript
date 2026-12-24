@@ -17,6 +17,7 @@ var MessageProperty;
     MessageProperty["type"] = "type";
     MessageProperty["flags"] = "flags";
     MessageProperty["username"] = "username";
+    MessageProperty["actorID"] = "actorID";
     MessageProperty["authorID"] = "authorID";
     MessageProperty["channelID"] = "channelID";
     MessageProperty["threadID"] = "threadID";
@@ -47,6 +48,7 @@ exports.MessageProperties = (0, defineProperties_1.default)({
     type: (m) => (m ? discord_js_1.MessageType[m.type] : undefined),
     flags: (m, sep) => m?.flags.toArray().join(sep ?? ", "),
     username: (m) => m?.author?.username,
+    actorID: (m) => m?.actor?.id,
     authorID: (m) => m?.author?.id,
     channelID: (m) => m?.channelId,
     threadID: (m) => m?.thread?.id,

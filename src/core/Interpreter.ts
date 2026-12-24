@@ -20,12 +20,14 @@ import type {
     PartialSoundboardSound,
     PollAnswer,
     Presence,
+    ReadonlyCollection,
     Role,
     SoundboardSound,
     StageInstance,
     Sticker,
     Subscription,
     User,
+    VoiceChannel,
     VoiceChannelEffect,
     VoiceServerUpdateData,
     VoiceState
@@ -66,6 +68,7 @@ export interface IStates {
     automodRule: AutoModerationRule
     soundboardSound: SoundboardSound | PartialSoundboardSound
     subscription: Subscription
+    voiceChannels: ReadonlyCollection<string, VoiceChannel>
 }
 
 export type States = {

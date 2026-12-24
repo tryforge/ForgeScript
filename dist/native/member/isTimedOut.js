@@ -9,13 +9,10 @@ const structures_1 = require("../../structures");
 exports.default = new structures_1.NativeFunction({
     name: "$isTimedOut",
     version: "1.0.0",
-    description: "Returns whether a member is timed out",
+    description: "Returns whether a member is timed out on the guild",
+    aliases: ["$memberIsTimedOut"],
     unwrap: true,
     brackets: false,
-    aliases: [
-        "$memberIsTimedOut"
-    ],
-    output: structures_1.ArgType.Boolean,
     args: [
         {
             name: "guild ID",
@@ -33,11 +30,12 @@ exports.default = new structures_1.NativeFunction({
             required: true,
         },
     ],
+    output: structures_1.ArgType.Boolean,
     execute(ctx, [, user]) {
         const member = user ?? ctx.member ?? ctx.interaction?.member;
-        return this.success(member instanceof discord_js_1.GuildMember
-            ? member?.isCommunicationDisabled() ?? false
-            : !!ctx.interaction?.member?.communication_disabled_until);
+        return this.success(!!(member instanceof discord_js_1.GuildMember
+            ? member.isCommunicationDisabled()
+            : member?.communication_disabled_until));
     },
 });
 //# sourceMappingURL=isTimedOut.js.map

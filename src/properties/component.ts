@@ -8,9 +8,12 @@ import {
     ComponentInContainer,
     ComponentType,
     ContainerComponent,
+    FileComponent,
+    MediaGalleryComponent,
     MessageActionRowComponent,
     SeparatorSpacingSize,
     ThumbnailComponent,
+    ThumbnailSize,
 } from "discord.js"
 import defineProperties from "../functions/defineProperties"
 
@@ -18,6 +21,7 @@ export enum ComponentProperty {
     id = "id",
     type = "type",
     customID = "customID",
+    skuID = "skuID",
     label = "label",
     style = "style",
     url = "url",
@@ -36,17 +40,21 @@ export enum ComponentProperty {
     divider = "divider",
     spacing = "spacing",
     items = "items",
-    itemUrls = "itemUrls",
+    mediaUrls = "mediaUrls",
     fileUrl = "fileUrl",
+    fileName = "fileName",
+    fileSize = "fileSize",
     accessory = "accessory",
     components = "components",
     thumbnailUrl = "thumbnailUrl",
+    thumbnailSize = "thumbnailSize",
 }
 
 export const ComponentProperties = defineProperties<typeof ComponentProperty, MessageActionRowComponent | ComponentInContainer | ContainerComponent | ThumbnailComponent>({
     id: (i) => i?.id,
     type: (i) => ComponentType[i?.type!],
     customID: (i) => (i && "customId" in i ? i.customId : null),
+    skuID: (i) => (i && "skuId" in i ? i.skuId : null),
     emoji: (i) =>
         i && "emoji" in i
             ? i.emoji?.id
@@ -71,9 +79,12 @@ export const ComponentProperties = defineProperties<typeof ComponentProperty, Me
     divider: (i) => (i && "divider" in i ? i.divider : null),
     spacing: (i) => (i && "spacing" in i ? SeparatorSpacingSize[i.spacing] : null),
     items: (i) => (i && "items" in i ? JSON.stringify(i.items, undefined, 4) : null),
-    itemUrls: (i, sep) => (i && "items" in i ? i.items.map((x) => x.media.url).join(sep ?? ", ") : null),
+    mediaUrls: (i, sep) => (i instanceof MediaGalleryComponent ? i.items.map((x) => x.media.url).join(sep ?? ", ") : null),
     fileUrl: (i) => (i && "file" in i ? i.file.url : null),
+    fileName: (i) => (i instanceof FileComponent ? i.name : null),
+    fileSize: (i) => (i instanceof FileComponent ? i.size : null),
     accessory: (i) => (i && "accessory" in i ? JSON.stringify(i.accessory, undefined, 4) : null),
     components: (i) => (i && "components" in i ? JSON.stringify(i.components, undefined, 4) : null),
     thumbnailUrl: (i) => (i instanceof ThumbnailComponent ? i.media.url : null),
+    thumbnailSize: (i) => (i instanceof ThumbnailComponent ? ThumbnailSize[i.size] : null),
 })

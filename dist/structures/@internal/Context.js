@@ -48,6 +48,7 @@ class Context {
     invite = {};
     scheduledEvent = {};
     component = {};
+    messageSearch = {};
     timezone = "UTC";
     calendar;
     permissionOverwrites;
@@ -229,6 +230,9 @@ class Context {
     }
     clearInviteOptions() {
         this.invite = {};
+    }
+    clearMessageSearchOptions() {
+        this.messageSearch = {};
     }
     /**
      * Fetches all emojis of the application.

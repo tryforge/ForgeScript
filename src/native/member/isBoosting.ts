@@ -3,12 +3,12 @@
 * Copyright © 2026 BotForge
 */
 
-import { APIInteractionGuildMember, GuildMember } from "discord.js"
+import { GuildMember } from "discord.js"
 import { ArgType, NativeFunction } from "../../structures"
 
 export default new NativeFunction({
     name: "$isBoosting",
-    description: "Returns whether this member is boosting",
+    description: "Returns whether a member is boosting the guild",
     version: "1.5.0",
     aliases: [
         "$isBooster",
@@ -17,7 +17,6 @@ export default new NativeFunction({
     ],
     brackets: false,
     unwrap: true,
-    output: ArgType.Boolean,
     args: [
         {
             name: "guild ID",
@@ -35,8 +34,9 @@ export default new NativeFunction({
             required: true,
         },
     ],
+    output: ArgType.Boolean,
     execute(ctx, [, user]) {
         const member = user ?? ctx.member ?? ctx.interaction?.member
-        return this.success(!!(member instanceof GuildMember ? member?.premiumSince : (ctx.interaction?.member as APIInteractionGuildMember)?.premium_since))
+        return this.success(!!(member instanceof GuildMember ? member.premiumSince : member?.premium_since))
     },
 })

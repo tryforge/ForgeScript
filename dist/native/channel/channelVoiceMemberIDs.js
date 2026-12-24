@@ -13,31 +13,30 @@ exports.default = new structures_1.NativeFunction({
     name: "$channelVoiceMemberIDs",
     version: "1.4.0",
     description: "Returns the members that are connected to this voice channel",
+    aliases: ["$channelMemberIDs"],
     unwrap: true,
-    aliases: [
-        "$channelMemberIDs"
-    ],
-    output: (0, array_1.default)(),
     brackets: false,
     args: [
         {
             name: "channel ID",
             description: "The channel to get members for",
+            required: true,
             rest: false,
             type: structures_1.ArgType.Channel,
-            required: true,
+            check: (i) => i.isVoiceBased()
         },
         {
             name: "separator",
-            rest: false,
             description: "The separator to use for every id",
+            rest: false,
             required: false,
             type: structures_1.ArgType.String,
             default: ", "
         }
     ],
-    execute(ctx, [ch, sep]) {
-        const chan = ch ?? ctx.channel;
+    output: (0, array_1.default)(),
+    execute(ctx, [chan, sep]) {
+        chan ??= ctx.channel;
         return this.success(chan?.isVoiceBased() ? chan.members.map((x) => x.id).join(sep ?? ", ") : null);
     },
 });

@@ -12,12 +12,14 @@ import {
     BaseChannel,
     BaseInteraction,
     ChatInputCommandInteraction,
+    CollapsibleBuilder,
     ContextMenuCommandInteraction,
     Emoji,
     Entitlement,
     Guild,
     GuildMember,
     GuildScheduledEventEntityMetadataOptions,
+    GuildSearchMessagesOptions,
     Interaction,
     LabelBuilder,
     MediaGalleryBuilder,
@@ -84,6 +86,7 @@ export interface ILocalFunctionData {
 export interface IComponentOptions {
     section: SectionBuilder
     gallery: MediaGalleryBuilder
+    collapsible: CollapsibleBuilder
     label: LabelBuilder
 }
 
@@ -147,6 +150,7 @@ export class Context {
     invite: Partial<IInviteOptions> = {}
     scheduledEvent: Partial<IScheduledEventOptions> = {}
     component: Partial<IComponentOptions> = {}
+    messageSearch: GuildSearchMessagesOptions = {}
     timezone: string = "UTC"
     calendar?: CalendarType
 
@@ -363,6 +367,10 @@ export class Context {
 
     public clearInviteOptions() {
         this.invite = {}
+    }
+
+    public clearMessageSearchOptions() {
+        this.messageSearch = {}
     }
 
     /**

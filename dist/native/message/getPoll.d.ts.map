@@ -1,1 +1,1 @@
-{"version":3,"file":"getPoll.d.ts","sourceRoot":"","sources":["../../../src/native/message/getPoll.ts"],"names":[],"mappings":"AAKA,OAAO,KAAK,EAAE,WAAW,EAAE,MAAM,YAAY,CAAA;AAC7C,OAAO,EAAE,OAAO,EAAE,cAAc,EAAE,MAAM,kBAAkB,CAAA;AAC1D,OAAO,EAAkB,YAAY,EAAE,MAAM,uBAAuB,CAAA;;;;;;;eAgB7C,WAAW;;;;;;;;;;;;;;;;AAdlC,wBA0CE"}
+{"version":3,"file":"getPoll.d.ts","sourceRoot":"","sources":["../../../src/native/message/getPoll.ts"],"names":[],"mappings":"AAKA,OAAO,EAAE,OAAO,EAAE,cAAc,EAAE,MAAM,kBAAkB,CAAA;AAC1D,OAAO,EAAkB,YAAY,EAAE,MAAM,uBAAuB,CAAA;;;;;;;;;;;;;;;;;;;;;;AAEpE,wBAyCE"}

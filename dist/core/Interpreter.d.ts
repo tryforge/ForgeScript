@@ -1,4 +1,4 @@
-import type { AutoModerationRule, Channel, Entitlement, Guild, GuildAuditLogsEntry, GuildBan, GuildEmoji, GuildMember, GuildScheduledEvent, Invite, Message, PartialMessage, PartialPollAnswer, PartialSoundboardSound, PollAnswer, Presence, Role, SoundboardSound, StageInstance, Sticker, Subscription, User, VoiceChannelEffect, VoiceServerUpdateData, VoiceState } from "discord.js";
+import type { AutoModerationRule, Channel, Entitlement, Guild, GuildAuditLogsEntry, GuildBan, GuildEmoji, GuildMember, GuildScheduledEvent, Invite, Message, PartialMessage, PartialPollAnswer, PartialSoundboardSound, PollAnswer, Presence, ReadonlyCollection, Role, SoundboardSound, StageInstance, Sticker, Subscription, User, VoiceChannel, VoiceChannelEffect, VoiceServerUpdateData, VoiceState } from "discord.js";
 import { Context, Return, type BaseCommand, type Container, type ILocalFunctionData, type Sendable } from "../structures";
 import type { IExtendedCompilationResult } from ".";
 import type { ForgeClient } from "./ForgeClient";
@@ -26,6 +26,7 @@ export interface IStates {
     automodRule: AutoModerationRule;
     soundboardSound: SoundboardSound | PartialSoundboardSound;
     subscription: Subscription;
+    voiceChannels: ReadonlyCollection<string, VoiceChannel>;
 }
 export type States = {
     [K in keyof IStates]?: {

@@ -8,7 +8,7 @@ import { ArgType, NativeFunction } from "../../structures"
 export default new NativeFunction({
     name: "$isSelfMuted",
     version: "1.0.0",
-    description: "Returns whether a member is self muted",
+    description: "Returns whether a member is voice self muted",
     aliases: ["$memberIsSelfMuted"],
     brackets: false,
     unwrap: true,

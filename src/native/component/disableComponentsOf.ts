@@ -32,11 +32,16 @@ export default new NativeFunction({
     brackets: true,
     output: ArgType.Boolean,
     async execute(ctx, [, msg]) {
-        const components = msg.components.map(x => ActionRowBuilder.from<MessageActionRowComponentBuilder>(x as ActionRow<MessageActionRowComponent>))
+        const components = msg.components.map(
+            (x) => ActionRowBuilder.from<MessageActionRowComponentBuilder>(x as ActionRow<MessageActionRowComponent>)
+        )
 
-        components.forEach(row => {
+        components.forEach((row) => {
             const actionRow = new ActionRowBuilder()
-            row?.components.forEach(comp => actionRow.addComponents(comp.setDisabled(true)))
+            row?.components.forEach((comp) => {
+                if ("setDisabled" in comp)
+                    actionRow.addComponents(comp.setDisabled(true))
+            })
         })
 
         return this.success(

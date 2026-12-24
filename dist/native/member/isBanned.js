@@ -8,13 +8,10 @@ const structures_1 = require("../../structures");
 exports.default = new structures_1.NativeFunction({
     name: "$isBanned",
     version: "1.0.0",
+    description: "Returns whether a user is banned from the guild",
+    aliases: ["$memberIsBanned"],
     brackets: true,
     unwrap: true,
-    aliases: [
-        "$memberIsBanned"
-    ],
-    output: structures_1.ArgType.Boolean,
-    description: "Returns whether this user is banned",
     args: [
         {
             name: "guild ID",
@@ -31,9 +28,9 @@ exports.default = new structures_1.NativeFunction({
             required: true,
         },
     ],
+    output: structures_1.ArgType.Boolean,
     async execute(ctx, [guild, user]) {
-        const isBanned = await guild.bans.fetch(user).catch(() => false);
-        return this.success(!!isBanned);
+        return this.success(!!(await guild.bans.fetch(user).catch(() => false)));
     },
 });
 //# sourceMappingURL=isBanned.js.map

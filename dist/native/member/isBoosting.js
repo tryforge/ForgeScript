@@ -8,7 +8,7 @@ const discord_js_1 = require("discord.js");
 const structures_1 = require("../../structures");
 exports.default = new structures_1.NativeFunction({
     name: "$isBoosting",
-    description: "Returns whether this member is boosting",
+    description: "Returns whether a member is boosting the guild",
     version: "1.5.0",
     aliases: [
         "$isBooster",
@@ -17,7 +17,6 @@ exports.default = new structures_1.NativeFunction({
     ],
     brackets: false,
     unwrap: true,
-    output: structures_1.ArgType.Boolean,
     args: [
         {
             name: "guild ID",
@@ -35,9 +34,10 @@ exports.default = new structures_1.NativeFunction({
             required: true,
         },
     ],
+    output: structures_1.ArgType.Boolean,
     execute(ctx, [, user]) {
         const member = user ?? ctx.member ?? ctx.interaction?.member;
-        return this.success(!!(member instanceof discord_js_1.GuildMember ? member?.premiumSince : ctx.interaction?.member?.premium_since));
+        return this.success(!!(member instanceof discord_js_1.GuildMember ? member.premiumSince : member?.premium_since));
     },
 });
 //# sourceMappingURL=isBoosting.js.map

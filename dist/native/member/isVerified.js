@@ -8,13 +8,10 @@ const structures_1 = require("../../structures");
 exports.default = new structures_1.NativeFunction({
     name: "$isVerified",
     version: "1.0.0",
-    aliases: [
-        "$memberIsVerified"
-    ],
-    description: "Returns whether a member is verified",
+    description: "Returns whether a member is verified on the guild",
+    aliases: ["$memberIsVerified"],
     brackets: false,
     unwrap: true,
-    output: structures_1.ArgType.Boolean,
     args: [
         {
             name: "guild ID",
@@ -32,9 +29,10 @@ exports.default = new structures_1.NativeFunction({
             required: true,
         },
     ],
+    output: structures_1.ArgType.Boolean,
     execute(ctx, [, user]) {
         const member = user ?? ctx.member ?? ctx.interaction?.member;
-        return this.success(member && !member.pending);
+        return this.success(!!member?.pending);
     },
 });
 //# sourceMappingURL=isVerified.js.map

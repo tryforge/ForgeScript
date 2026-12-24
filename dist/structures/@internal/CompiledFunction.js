@@ -326,9 +326,8 @@ class CompiledFunction {
                 return;
             return guild.soundboardSounds.fetch(str).catch(ctx.noop);
         }
-        // @ts-ignore
         const sounds = await ctx.client.fetchDefaultSoundboardSounds().catch(ctx.noop);
-        return sounds.get(str);
+        return sounds?.get(str);
     }
     resolveStageInstance(ctx, arg, str, ref) {
         if (!CompiledFunction.IdRegex.test(str))

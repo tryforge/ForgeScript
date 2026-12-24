@@ -9,19 +9,20 @@ import { ArgType, NativeFunction } from "../../structures"
 export default new NativeFunction({
     name: "$poll",
     version: "1.5.0",
-    description: "Creates a poll",
+    description: "Creates a new poll",
     brackets: true,
+    unwrap: true,
     args: [
         {
             name: "question",
-            description: "The poll question",
+            description: "The question for the poll",
             rest: false,
             required: true,
             type: ArgType.String
         },
         {
             name: "duration",
-            description: "The poll's duration",
+            description: "The duration for the poll",
             rest: false,
             required: true,
             type: ArgType.Time
@@ -40,13 +41,12 @@ export default new NativeFunction({
             type: ArgType.Enum
         },
     ],
-    unwrap: true,
-    execute(ctx, [ q, dur, multi, layout ]) {
+    execute(ctx, [text, dur, multi, layout]) {
         ctx.container.poll = {
             answers: [],
             allowMultiselect: multi || false,
             duration: dur / 1000 / 60 / 60,
-            question: { text: q },
+            question: { text },
             layoutType: layout || undefined
         }
 

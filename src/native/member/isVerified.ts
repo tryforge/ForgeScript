@@ -8,13 +8,10 @@ import { ArgType, NativeFunction } from "../../structures"
 export default new NativeFunction({
     name: "$isVerified",
     version: "1.0.0",
-    aliases: [
-        "$memberIsVerified"
-    ],
-    description: "Returns whether a member is verified",
+    description: "Returns whether a member is verified on the guild",
+    aliases: ["$memberIsVerified"],
     brackets: false,
     unwrap: true,
-    output: ArgType.Boolean,
     args: [
         {
             name: "guild ID",
@@ -32,8 +29,9 @@ export default new NativeFunction({
             required: true,
         },
     ],
+    output: ArgType.Boolean,
     execute(ctx, [, user]) {
         const member = user ?? ctx.member ?? ctx.interaction?.member
-        return this.success(member && !member.pending)
+        return this.success(!!member?.pending)
     },
 })

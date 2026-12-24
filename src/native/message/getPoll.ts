@@ -3,7 +3,6 @@
 * Copyright © 2026 BotForge
 */
 
-import type { BaseChannel } from "discord.js"
 import { ArgType, NativeFunction } from "../../structures"
 import { PollProperties, PollProperty } from "../../properties/poll"
 
@@ -20,8 +19,7 @@ export default new NativeFunction({
             description: "The channel to pull message from",
             rest: false,
             required: true,
-            type: ArgType.Channel,
-            check: (i: BaseChannel) => i.isTextBased(),
+            type: ArgType.TextChannel,
         },
         {
             name: "message ID",
@@ -44,8 +42,8 @@ export default new NativeFunction({
         ArgType.Json,
         ArgType.Unknown
     ],
-    execute(ctx, [, msg, prop]) {
-        const poll = (msg ?? ctx.message)?.poll
+    execute(ctx, [, message, prop]) {
+        const poll = (message ?? ctx.message)?.poll
         if (poll && prop) return this.success(PollProperties[prop](poll))
         return this.successJSON(poll)
     },

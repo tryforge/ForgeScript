@@ -8,22 +8,23 @@ const structures_1 = require("../../structures");
 exports.default = new structures_1.NativeFunction({
     name: "$channelUserLimit",
     version: "1.4.0",
-    description: "Returns the user limit of the voice channel",
+    description: "Returns the user limit of a voice channel",
     unwrap: true,
     brackets: false,
-    output: structures_1.ArgType.Number,
     args: [
         {
             name: "channel ID",
-            description: "The id of the channel",
+            description: "The channel to get its user limit",
+            required: true,
             rest: false,
             type: structures_1.ArgType.Channel,
-            required: true,
+            check: (i) => i.isVoiceBased()
         },
     ],
-    execute(ctx, [ch]) {
-        const chan = ch ?? ctx.channel;
-        return this.success(chan && "userLimit" in chan ? chan.userLimit : 0);
+    output: structures_1.ArgType.Number,
+    execute(ctx, [chan]) {
+        chan ??= ctx.channel;
+        return this.success(chan?.isVoiceBased() ? chan.userLimit : 0);
     },
 });
 //# sourceMappingURL=channelUserLimit.js.map

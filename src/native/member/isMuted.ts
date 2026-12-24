@@ -3,19 +3,16 @@
 * Copyright © 2026 BotForge
 */
 
-import { APIInteractionGuildMember, GuildMember } from "discord.js"
+import { GuildMember } from "discord.js"
 import { ArgType, NativeFunction } from "../../structures"
 
 export default new NativeFunction({
     name: "$isMuted",
     version: "1.0.0",
-    description: "Returns whether a member is muted",
+    description: "Returns whether a member is voice muted",
+    aliases: ["$memberIsMuted"],
     brackets: false,
     unwrap: true,
-    aliases: [
-        "$memberIsMuted"
-    ],
-    output: ArgType.Boolean,
     args: [
         {
             name: "guild ID",
@@ -33,8 +30,9 @@ export default new NativeFunction({
             required: true,
         },
     ],
+    output: ArgType.Boolean,
     execute(ctx, [, user]) {
         const member = user ?? ctx.member ?? ctx.interaction?.member
-        return this.success((member instanceof GuildMember ? member?.voice.mute : (ctx.interaction?.member as APIInteractionGuildMember)?.mute) ?? false)
+        return this.success(Boolean(member instanceof GuildMember ? member.voice.mute : member?.mute))
     },
 })

@@ -3,7 +3,7 @@
 * Copyright © 2026 BotForge
 */
 
-import { Embed, EmbedBuilder } from "discord.js"
+import type { Embed } from "discord.js"
 import { EmbedProperties, EmbedProperty } from "../../properties/embed"
 import { ArgType, NativeFunction } from "../../structures"
 
@@ -45,11 +45,12 @@ export default new NativeFunction({
         if (!ctx.interaction?.isMessageContextMenuCommand()) return this.success()
 
         const message = ctx.interaction.targetMessage
-        if (typeof index !== "number") return this.successJSON(message.embeds.map(x => x.data))
+        if (typeof index !== "number")
+            return this.successJSON(message.embeds.map((x) => x.data))
 
         const embed = message.embeds[index] as Embed | undefined
         if (prop === null) return this.successJSON(embed)
 
-        return this.success(EmbedProperties[prop](embed ? EmbedBuilder.from(embed) : undefined, undefined, fieldIndex))
+        return this.success(EmbedProperties[prop](embed, undefined, fieldIndex))
     },
 })

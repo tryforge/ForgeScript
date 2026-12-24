@@ -8,10 +8,8 @@ const structures_1 = require("../../structures");
 exports.default = new structures_1.NativeFunction({
     name: "$pollEnd",
     version: "1.5.0",
-    description: "Ends a poll",
-    aliases: [
-        "$endPoll"
-    ],
+    description: "Ends an existing poll, returns bool",
+    aliases: ["$endPoll"],
     brackets: false,
     unwrap: true,
     args: [
@@ -31,8 +29,9 @@ exports.default = new structures_1.NativeFunction({
             pointer: 0
         }
     ],
-    async execute(ctx, [, msg]) {
-        return this.success(!!(await (msg ?? ctx.message)?.poll?.end().catch(ctx.noop)));
+    output: structures_1.ArgType.Boolean,
+    async execute(ctx, [, message]) {
+        return this.success(!!(await (message ?? ctx.message)?.poll?.end().catch(ctx.noop)));
     },
 });
 //# sourceMappingURL=pollEnd.js.map

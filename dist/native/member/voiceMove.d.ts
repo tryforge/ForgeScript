@@ -1,4 +1,4 @@
-import { BaseChannel } from "discord.js";
+import type { BaseChannel } from "discord.js";
 import { ArgType, NativeFunction } from "../../structures";
 declare const _default: NativeFunction<[{
     name: string;
@@ -8,11 +8,11 @@ declare const _default: NativeFunction<[{
     type: ArgType.Guild;
 }, {
     name: string;
+    description: string;
     rest: false;
     required: true;
     type: ArgType.Member;
     pointer: number;
-    description: string;
 }, {
     name: string;
     description: string;
@@ -20,6 +20,7 @@ declare const _default: NativeFunction<[{
     required: false;
     type: ArgType.Channel;
     check: (i: BaseChannel) => i is import("discord.js").VoiceBasedChannel;
+    pointer: number;
 }, {
     name: string;
     description: string;

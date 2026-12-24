@@ -4,9 +4,9 @@
 * Copyright © 2026 BotForge
 */
 Object.defineProperty(exports, "__esModule", { value: true });
+const discord_js_1 = require("discord.js");
 const structures_1 = require("../../structures");
 const components_1 = require("../../functions/components");
-const discord_js_1 = require("discord.js");
 exports.default = new structures_1.NativeFunction({
     name: "$addMediaGallery",
     version: "2.4.0",

@@ -1,1 +1,1 @@
-{"version":3,"file":"voiceMove.d.ts","sourceRoot":"","sources":["../../../src/native/member/voiceMove.ts"],"names":[],"mappings":"AAKA,OAAO,EAAE,WAAW,EAA+B,MAAM,YAAY,CAAA;AACrE,OAAO,EAAE,OAAO,EAAE,cAAc,EAAE,MAAM,kBAAkB,CAAA;;;;;;;;;;;;;;;;;;;;eAiCnC,WAAW;;;;;;;AA/BlC,wBA4CE"}
+{"version":3,"file":"voiceMove.d.ts","sourceRoot":"","sources":["../../../src/native/member/voiceMove.ts"],"names":[],"mappings":"AAKA,OAAO,KAAK,EAAE,WAAW,EAA+B,MAAM,YAAY,CAAA;AAC1E,OAAO,EAAE,OAAO,EAAE,cAAc,EAAE,MAAM,kBAAkB,CAAA;;;;;;;;;;;;;;;;;;;;eA+BnC,WAAW;;;;;;;;AA7BlC,wBA6CE"}

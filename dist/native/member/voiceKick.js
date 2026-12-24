@@ -9,11 +9,9 @@ exports.default = new structures_1.NativeFunction({
     name: "$voiceKick",
     version: "1.4.0",
     description: "Kicks a member from a voice channel, returns bool",
+    aliases: ["$memberVoiceKick"],
     brackets: true,
-    aliases: [
-        "$memberVoiceKick"
-    ],
-    output: structures_1.ArgType.Boolean,
+    unwrap: true,
     args: [
         {
             name: "guild ID",
@@ -24,11 +22,11 @@ exports.default = new structures_1.NativeFunction({
         },
         {
             name: "user ID",
+            description: "The user to kick",
             rest: false,
             required: true,
             type: structures_1.ArgType.Member,
             pointer: 0,
-            description: "The user to kick"
         },
         {
             name: "reason",
@@ -38,7 +36,7 @@ exports.default = new structures_1.NativeFunction({
             type: structures_1.ArgType.String
         }
     ],
-    unwrap: true,
+    output: structures_1.ArgType.Boolean,
     async execute(ctx, [, member, reason]) {
         return this.success(!!(await member.voice.disconnect(reason || ctx.reason).catch(ctx.noop)));
     },

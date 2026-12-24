@@ -3,19 +3,16 @@
 * Copyright © 2026 BotForge
 */
 
-import { APIInteractionGuildMember, GuildMember } from "discord.js"
+import { GuildMember } from "discord.js"
 import { ArgType, NativeFunction } from "../../structures"
 
 export default new NativeFunction({
     name: "$isTimedOut",
     version: "1.0.0",
-    description: "Returns whether a member is timed out",
+    description: "Returns whether a member is timed out on the guild",
+    aliases: ["$memberIsTimedOut"],
     unwrap: true,
     brackets: false,
-    aliases: [
-        "$memberIsTimedOut"
-    ],
-    output: ArgType.Boolean,
     args: [
         {
             name: "guild ID",
@@ -33,12 +30,13 @@ export default new NativeFunction({
             required: true,
         },
     ],
+    output: ArgType.Boolean,
     execute(ctx, [, user]) {
         const member = user ?? ctx.member ?? ctx.interaction?.member
-        return this.success(
+        return this.success(!!(
             member instanceof GuildMember
-                ? member?.isCommunicationDisabled() ?? false
-                : !!(ctx.interaction?.member as APIInteractionGuildMember)?.communication_disabled_until
-        )
+                ? member.isCommunicationDisabled()
+                : member?.communication_disabled_until
+        ))
     },
 })

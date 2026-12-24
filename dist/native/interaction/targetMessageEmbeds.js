@@ -4,7 +4,6 @@
 * Copyright © 2026 BotForge
 */
 Object.defineProperty(exports, "__esModule", { value: true });
-const discord_js_1 = require("discord.js");
 const embed_1 = require("../../properties/embed");
 const structures_1 = require("../../structures");
 exports.default = new structures_1.NativeFunction({
@@ -46,11 +45,11 @@ exports.default = new structures_1.NativeFunction({
             return this.success();
         const message = ctx.interaction.targetMessage;
         if (typeof index !== "number")
-            return this.successJSON(message.embeds.map(x => x.data));
+            return this.successJSON(message.embeds.map((x) => x.data));
         const embed = message.embeds[index];
         if (prop === null)
             return this.successJSON(embed);
-        return this.success(embed_1.EmbedProperties[prop](embed ? discord_js_1.EmbedBuilder.from(embed) : undefined, undefined, fieldIndex));
+        return this.success(embed_1.EmbedProperties[prop](embed, undefined, fieldIndex));
     },
 });
 //# sourceMappingURL=targetMessageEmbeds.js.map
