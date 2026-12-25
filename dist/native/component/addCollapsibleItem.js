@@ -6,6 +6,7 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 const discord_js_1 = require("discord.js");
 const structures_1 = require("../../structures");
+const components_1 = require("../../functions/components");
 exports.default = new structures_1.NativeFunction({
     name: "$addCollapsibleItem",
     version: "2.9.0",
@@ -56,9 +57,10 @@ exports.default = new structures_1.NativeFunction({
         collapsible.item = item;
         const code = this.data.fields[2];
         const resolved = await this["resolveCode"](ctx, code);
-        delete collapsible.item;
         if (!this["isValidReturnType"](resolved))
             return resolved;
+        (0, components_1.addActionRow)(ctx);
+        delete collapsible.item;
         collapsible.parent.addItems(item);
         return this.success();
     },

@@ -5,6 +5,7 @@
 
 import { CollapsibleItemBuilder } from "discord.js"
 import { ArgType, type IExtendedCompiledFunctionField, NativeFunction } from "../../structures"
+import { addActionRow } from "../../functions/components"
 
 export default new NativeFunction({
     name: "$addCollapsibleItem",
@@ -57,9 +58,10 @@ export default new NativeFunction({
 
         const code = this.data.fields[2] as IExtendedCompiledFunctionField
         const resolved = await this["resolveCode"](ctx, code)
-
-        delete collapsible.item
         if (!this["isValidReturnType"](resolved)) return resolved
+
+        addActionRow(ctx)
+        delete collapsible.item
 
         collapsible.parent.addItems(item)
         return this.success()

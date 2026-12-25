@@ -15,7 +15,7 @@ export default new NativeFunction({
     args: [
         {
             name: "channel ID",
-            description: "The channel to get its status",
+            description: "The channel to get its start timestamp",
             rest: false,
             required: true,
             type: ArgType.Channel,
