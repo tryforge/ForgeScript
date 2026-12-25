@@ -22,6 +22,8 @@ export default new NativeFunction({
         },
     ],
     async execute(ctx) {
+        ctx.container.isComponentsV2 = true
+
         const parent = new OverflowMenuBuilder()
         ctx.component.overflow = { parent }
 

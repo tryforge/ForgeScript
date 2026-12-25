@@ -22,6 +22,7 @@ exports.default = new structures_1.NativeFunction({
         },
     ],
     async execute(ctx) {
+        ctx.container.isComponentsV2 = true;
         const parent = new discord_js_1.OverflowMenuBuilder();
         ctx.component.overflow = { parent };
         const code = this.data.fields[0];

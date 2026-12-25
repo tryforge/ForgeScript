@@ -8,10 +8,8 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
 };
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.Container = void 0;
-/* eslint-disable indent */
 const discord_js_1 = require("discord.js");
 const noop_1 = __importDefault(require("../../functions/noop"));
-const discord_js_2 = require("discord.js");
 const mentions = ["everyone", "roles", "users"];
 class Container {
     content;
@@ -167,11 +165,11 @@ class Container {
             this.components.push(this.actionRow);
         const flags = new Array();
         if (this.ephemeral)
-            flags.push(discord_js_2.MessageFlags.Ephemeral);
+            flags.push(discord_js_1.MessageFlags.Ephemeral);
         if (this.silent)
-            flags.push(discord_js_2.MessageFlags.SuppressNotifications);
+            flags.push(discord_js_1.MessageFlags.SuppressNotifications);
         if (this.isComponentsV2)
-            flags.push(discord_js_2.MessageFlags.IsComponentsV2);
+            flags.push(discord_js_1.MessageFlags.IsComponentsV2);
         return (content
             ? {
                 content,

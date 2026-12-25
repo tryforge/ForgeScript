@@ -3,7 +3,6 @@
 * Copyright © 2026 BotForge
 */
 
-/* eslint-disable indent */
 import {
     ActionRowBuilder,
     ApplicationCommandOptionChoiceData,
@@ -30,6 +29,7 @@ import {
     Invite,
     Message,
     MessageActionRowComponentBuilder,
+    MessageFlags,
     MessageMentionOptions,
     MessageMentionTypes,
     MessageReaction,
@@ -48,7 +48,6 @@ import {
     WebhookClient,
 } from "discord.js"
 import noop from "../../functions/noop"
-import { MessageFlags } from "discord.js"
 
 const mentions: MessageMentionTypes[] = ["everyone", "roles", "users"]
 
@@ -131,10 +130,10 @@ export class Container {
                             (this.followUp
                                 ? "followUp"
                                 : obj.deferred || obj.replied
-                                ? "editReply"
-                                : this.update
-                                ? "update"
-                                : "reply") as "reply"
+                                    ? "editReply"
+                                    : this.update
+                                        ? "update"
+                                        : "reply") as "reply"
                         ](options)
                 }
             } else {
@@ -245,34 +244,34 @@ export class Container {
         return (
             content
                 ? {
-                      content,
-                  }
+                    content,
+                }
                 : {
-                      poll: this.poll,
-                      username: this.username,
-                      avatarURL: this.avatarURL,
-                      allowedMentions:
-                          Object.keys(this.allowedMentions).length === 0 ? undefined : this.allowedMentions,
-                      withResponse: this.withResponse,
-                      reply: this.reference
-                          ? {
-                                messageReference: this.reference,
-                                failIfNotExists: false,
-                            }
-                          : undefined,
-                      flags: flags.length === 0 ? undefined : flags,
-                      attachments: [],
-                      files: this.files.length === 0 ? null : this.files,
-                      stickers: this.stickers.length === 0 ? null : this.stickers,
-                      content: this.content?.trim() || null,
-                      components: this.components,
-                      embeds: this.embeds,
-                      tts: this.tts,
-                      threadId: this.threadId,
-                      threadName: this.threadName,
-                      appliedTags: this.appliedTags,
-                      withComponents: this.withComponents,
-                  }
+                    poll: this.poll,
+                    username: this.username,
+                    avatarURL: this.avatarURL,
+                    allowedMentions:
+                        Object.keys(this.allowedMentions).length === 0 ? undefined : this.allowedMentions,
+                    withResponse: this.withResponse,
+                    reply: this.reference
+                        ? {
+                            messageReference: this.reference,
+                            failIfNotExists: false,
+                        }
+                        : undefined,
+                    flags: flags.length === 0 ? undefined : flags,
+                    attachments: [],
+                    files: this.files.length === 0 ? null : this.files,
+                    stickers: this.stickers.length === 0 ? null : this.stickers,
+                    content: this.content?.trim() || null,
+                    components: this.components,
+                    embeds: this.embeds,
+                    tts: this.tts,
+                    threadId: this.threadId,
+                    threadName: this.threadName,
+                    appliedTags: this.appliedTags,
+                    withComponents: this.withComponents,
+                }
         ) as T
     }
 }
