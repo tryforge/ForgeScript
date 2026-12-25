@@ -81,11 +81,11 @@ exports.default = new structures_1.NativeFunction({
             if (emoji)
                 btn.setEmoji(emoji);
         }
-        const components = m.components.map(x => (0, discord_js_1.createComponentBuilder)(x.toJSON()));
+        const components = m.components.map((x) => (0, discord_js_1.createComponentBuilder)(x.toJSON()));
         const comp = components.at(-1);
         if (comp instanceof discord_js_1.ActionRowBuilder)
             comp.addComponents(btn);
-        return this.success(!!(await m.edit({ components: components.map(x => x.toJSON()) }).catch(ctx.noop)));
+        return this.success(!!(await m.edit({ components: components.map((x) => x.toJSON()) }).catch(ctx.noop)));
     },
 });
 //# sourceMappingURL=addButtonTo.js.map

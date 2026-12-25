@@ -11,6 +11,7 @@ export default new NativeFunction({
     version: "1.5.0",
     description: "Deletes an action row or top level component at given index from an existing message",
     brackets: true,
+    unwrap: true,
     args: [
         {
             name: "channel ID",
@@ -36,12 +37,12 @@ export default new NativeFunction({
         },
     ],
     output: ArgType.Boolean,
-    unwrap: true,
     async execute(ctx, [, m, index]) {
-        const components = m.components.map(x => createComponentBuilder(x.toJSON()))
+        const components = m.components.map((x) => createComponentBuilder(x.toJSON()))
         components.splice(index, 1)
+
         return this.success(
-            !!(await m.edit({ components: components.map(x => x.toJSON()) }).catch(ctx.noop))
+            !!(await m.edit({ components: components.map((x) => x.toJSON()) }).catch(ctx.noop))
         )
     },
 })

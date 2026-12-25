@@ -9,7 +9,6 @@ import { ArgType, NativeFunction } from "../../structures"
 export default new NativeFunction({
     name: "$addUserSelectMenuTo",
     version: "1.5.0",
-    output: ArgType.Boolean,
     description: "Creates a user select menu on a message",
     brackets: true,
     unwrap: true,
@@ -68,21 +67,22 @@ export default new NativeFunction({
             description: "The default selected users to use",
         }
     ],
-    async execute(ctx, [ , m, id, placeholder, min, max, disabled, users ]) {
+    output: ArgType.Boolean,
+    async execute(ctx, [, m, id, placeholder, min, max, disabled, users]) {
         const menu = new UserSelectMenuBuilder()
             .setDefaultUsers(users)
             .setDisabled(disabled || false)
             .setCustomId(id)
-            
+
         if (placeholder) menu.setPlaceholder(placeholder)
         if (min) menu.setMinValues(min)
         if (max) menu.setMaxValues(max)
 
-        const components = m.components.map(x => createComponentBuilder(x.toJSON()))
+        const components = m.components.map((x) => createComponentBuilder(x.toJSON()))
         components.push(new ActionRowBuilder().addComponents(menu))
 
         return this.success(
-            !!(await m.edit({ components: components.map(x => x.toJSON()) }).catch(ctx.noop))
+            !!(await m.edit({ components: components.map((x) => x.toJSON()) }).catch(ctx.noop))
         )
     }
 })

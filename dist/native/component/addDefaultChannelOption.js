@@ -10,11 +10,11 @@ const components_1 = require("../../functions/components");
 exports.default = new structures_1.NativeFunction({
     name: "$addDefaultChannelOption",
     version: "1.4.0",
+    description: "Adds default channel options to the last select menu",
     aliases: [
         "$addDefaultChannels",
         "$addDefaultChannelOptions"
     ],
-    description: "Adds default channel options to the last select menu",
     unwrap: true,
     brackets: true,
     args: [

@@ -10,11 +10,11 @@ const components_1 = require("../../functions/components");
 exports.default = new structures_1.NativeFunction({
     name: "$addDefaultRoleOption",
     version: "1.4.0",
+    description: "Adds default role options to the last select menu",
     aliases: [
         "$addDefaultRoles",
         "$addDefaultRoleOptions"
     ],
-    description: "Adds default role options to the last select menu",
     unwrap: true,
     brackets: true,
     args: [

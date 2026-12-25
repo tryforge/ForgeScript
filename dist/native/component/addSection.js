@@ -4,8 +4,8 @@
 * Copyright © 2026 BotForge
 */
 Object.defineProperty(exports, "__esModule", { value: true });
-const structures_1 = require("../../structures");
 const discord_js_1 = require("discord.js");
+const structures_1 = require("../../structures");
 const components_1 = require("../../functions/components");
 exports.default = new structures_1.NativeFunction({
     name: "$addSection",
@@ -25,18 +25,22 @@ exports.default = new structures_1.NativeFunction({
     async execute(ctx) {
         (0, components_1.addActionRow)(ctx);
         const comp = ctx.container.components.at(-1);
-        ctx.component.section = new discord_js_1.SectionBuilder();
+        const item = ctx.component.collapsible?.item;
+        const section = new discord_js_1.SectionBuilder();
+        ctx.component.section = section;
         ctx.container.inside.push(discord_js_1.ComponentType.Section);
         const code = this.data.fields[0];
         const resolved = await this["resolveCode"](ctx, code);
-        if (!this["isValidReturnType"](resolved))
-            return resolved;
-        if (comp instanceof discord_js_1.ContainerBuilder && ctx.container.isInside(discord_js_1.ComponentType.Container))
-            comp.addSectionComponents(ctx.component.section);
-        else
-            ctx.container.components.push(ctx.component.section);
         delete ctx.component.section;
         ctx.container.inside.pop();
+        if (!this["isValidReturnType"](resolved))
+            return resolved;
+        if (item)
+            item.addSectionComponents(section);
+        else if (comp instanceof discord_js_1.ContainerBuilder && ctx.container.isInside(discord_js_1.ComponentType.Container))
+            comp.addSectionComponents(section);
+        else
+            ctx.container.components.push(section);
         return this.success();
     },
 });

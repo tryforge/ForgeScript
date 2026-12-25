@@ -11,6 +11,7 @@ exports.default = new structures_1.NativeFunction({
     version: "1.5.0",
     description: "Deletes a message component with given custom id from a message",
     brackets: true,
+    unwrap: true,
     args: [
         {
             name: "channel ID",
@@ -36,9 +37,8 @@ exports.default = new structures_1.NativeFunction({
         },
     ],
     output: structures_1.ArgType.Boolean,
-    unwrap: true,
     async execute(ctx, [, m, id]) {
-        const components = m.components.map(x => discord_js_1.ActionRowBuilder.from(x));
+        const components = m.components.map((x) => discord_js_1.ActionRowBuilder.from(x));
         for (let i = 0, len = components.length; i < len; i++) {
             const comp = components[i];
             const index = comp.components.findIndex((x) => "custom_id" in x.data && x.data.custom_id === id);

@@ -32,12 +32,14 @@ export default new NativeFunction({
     execute(ctx, [spacing, divider]) {
         addActionRow(ctx)
         const comp = ctx.container.components.at(-1)
+        const item = ctx.component.collapsible?.item
         const sep = new SeparatorBuilder()
 
         if (spacing) sep.setSpacing(spacing)
         if (divider === false) sep.setDivider(false)
 
-        if (comp instanceof ContainerBuilder && ctx.container.isInside(ComponentType.Container))
+        if (item) item.addSeparatorComponents(sep)
+        else if (comp instanceof ContainerBuilder && ctx.container.isInside(ComponentType.Container))
             comp.addSeparatorComponents(sep)
         else ctx.container.components.push(sep)
 

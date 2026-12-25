@@ -25,11 +25,13 @@ export default new NativeFunction({
     execute(ctx, [content]) {
         addActionRow(ctx)
         const comp = ctx.container.components.at(-1)
+        const item = ctx.component.collapsible?.item
         const text = new TextDisplayBuilder().setContent(content)
 
         if (ctx.container.modal) ctx.container.modal.addTextDisplayComponents(text)
         else if (ctx.container.isInside(ComponentType.Section)) ctx.component.section?.addTextDisplayComponents(text)
-        else if (comp instanceof ContainerBuilder && ctx.container.isInside(ComponentType.Container)) 
+        else if (item) item.addTextDisplayComponents(text)
+        else if (comp instanceof ContainerBuilder && ctx.container.isInside(ComponentType.Container))
             comp.addTextDisplayComponents(text)
         else ctx.container.components.push(text)
 

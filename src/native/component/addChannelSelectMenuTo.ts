@@ -10,7 +10,6 @@ export default new NativeFunction({
     name: "$addChannelSelectMenuTo",
     version: "2.4.0",
     description: "Creates a channel select menu on a message",
-    output: ArgType.Boolean,
     brackets: true,
     unwrap: true,
     args: [
@@ -68,21 +67,22 @@ export default new NativeFunction({
             description: "The default selected channels to use",
         }
     ],
+    output: ArgType.Boolean,
     async execute(ctx, [, m, id, placeholder, min, max, disabled, channels]) {
         const menu = new ChannelSelectMenuBuilder()
             .setDefaultChannels(channels)
             .setDisabled(disabled || false)
             .setCustomId(id)
-            
+
         if (placeholder) menu.setPlaceholder(placeholder)
         if (min) menu.setMinValues(min)
         if (max) menu.setMaxValues(max)
 
-        const components = m.components.map(x => createComponentBuilder(x.toJSON()))
+        const components = m.components.map((x) => createComponentBuilder(x.toJSON()))
         components.push(new ActionRowBuilder().addComponents(menu))
 
         return this.success(
-            !!(await m.edit({ components: components.map(x => x.toJSON()) }).catch(ctx.noop))
+            !!(await m.edit({ components: components.map((x) => x.toJSON()) }).catch(ctx.noop))
         )
     }
 })

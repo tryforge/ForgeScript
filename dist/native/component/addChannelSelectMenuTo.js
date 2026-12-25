@@ -10,7 +10,6 @@ exports.default = new structures_1.NativeFunction({
     name: "$addChannelSelectMenuTo",
     version: "2.4.0",
     description: "Creates a channel select menu on a message",
-    output: structures_1.ArgType.Boolean,
     brackets: true,
     unwrap: true,
     args: [
@@ -68,6 +67,7 @@ exports.default = new structures_1.NativeFunction({
             description: "The default selected channels to use",
         }
     ],
+    output: structures_1.ArgType.Boolean,
     async execute(ctx, [, m, id, placeholder, min, max, disabled, channels]) {
         const menu = new discord_js_1.ChannelSelectMenuBuilder()
             .setDefaultChannels(channels)
@@ -79,9 +79,9 @@ exports.default = new structures_1.NativeFunction({
             menu.setMinValues(min);
         if (max)
             menu.setMaxValues(max);
-        const components = m.components.map(x => (0, discord_js_1.createComponentBuilder)(x.toJSON()));
+        const components = m.components.map((x) => (0, discord_js_1.createComponentBuilder)(x.toJSON()));
         components.push(new discord_js_1.ActionRowBuilder().addComponents(menu));
-        return this.success(!!(await m.edit({ components: components.map(x => x.toJSON()) }).catch(ctx.noop)));
+        return this.success(!!(await m.edit({ components: components.map((x) => x.toJSON()) }).catch(ctx.noop)));
     }
 });
 //# sourceMappingURL=addChannelSelectMenuTo.js.map

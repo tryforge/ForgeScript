@@ -10,8 +10,8 @@ import { getLastComponent } from "../../functions/components"
 export default new NativeFunction({
     name: "$addChannelType",
     version: "1.4.0",
-    aliases: ["$addChannelTypes"],
     description: "Adds channel types to the last select menu",
+    aliases: ["$addChannelTypes"],
     unwrap: true,
     brackets: true,
     args: [
@@ -24,7 +24,7 @@ export default new NativeFunction({
             type: ArgType.Enum
         }
     ],
-    execute(ctx, [ types ]) {
+    execute(ctx, [types]) {
         const menu = getLastComponent(ctx)
         if (menu instanceof ChannelSelectMenuBuilder) {
             menu.addChannelTypes(types)

@@ -11,6 +11,7 @@ exports.default = new structures_1.NativeFunction({
     version: "1.0.0",
     description: "Deletes a message component with given custom id",
     brackets: true,
+    unwrap: true,
     args: [
         {
             name: "custom ID",
@@ -20,7 +21,6 @@ exports.default = new structures_1.NativeFunction({
             type: structures_1.ArgType.String,
         },
     ],
-    unwrap: true,
     execute(ctx, [id]) {
         const row = ctx.container.actionRow;
         const n = row?.components.findIndex((x) => "custom_id" in x.data && x.data.custom_id === id);

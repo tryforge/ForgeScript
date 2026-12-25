@@ -31,8 +31,11 @@ exports.default = new structures_1.NativeFunction({
     execute(ctx, [url, spoiler]) {
         (0, components_1.addActionRow)(ctx);
         const comp = ctx.container.components.at(-1);
+        const item = ctx.component.collapsible?.item;
         const file = new discord_js_1.FileBuilder().setURL(url).setSpoiler(!!spoiler);
-        if (comp instanceof discord_js_1.ContainerBuilder && ctx.container.isInside(discord_js_1.ComponentType.Container))
+        if (item)
+            item.addFileComponents(file);
+        else if (comp instanceof discord_js_1.ContainerBuilder && ctx.container.isInside(discord_js_1.ComponentType.Container))
             comp.addFileComponents(file);
         else
             ctx.container.components.push(file);

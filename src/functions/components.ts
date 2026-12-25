@@ -100,8 +100,10 @@ export function addActionRow(ctx: Context, cv2: boolean = true) {
     if (!row) return
 
     const comp = ctx.container.components.at(-1)
+    const item = ctx.component.collapsible?.item
 
-    if (comp instanceof ContainerBuilder && ctx.container.isInside(ComponentType.Container))
+    if (item) item.addActionRowComponents(row)
+    else if (comp instanceof ContainerBuilder && ctx.container.isInside(ComponentType.Container))
         comp.addActionRowComponents(row)
     else ctx.container.components.push(row)
 

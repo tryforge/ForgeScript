@@ -3,19 +3,17 @@
 * Copyright © 2026 BotForge
 */
 
-import { ActionRowBuilder, createComponentBuilder } from "discord.js"
-import { ArgType, Container, IExtendedCompiledFunctionField, NativeFunction } from "../../structures"
+import { type ActionRowBuilder, createComponentBuilder } from "discord.js"
+import { ArgType, Container, type IExtendedCompiledFunctionField, NativeFunction } from "../../structures"
 import { addActionRow } from "../../functions/components"
 
 export default new NativeFunction({
     name: "$addActionRowTo",
     version: "1.5.0",
-    brackets: true,
     description: "Adds an action row (or rows) to a message",
+    aliases: ["$addActionRowsTo"],
+    brackets: true,
     unwrap: false,
-    aliases: [
-        "$addActionRowsTo"
-    ],
     args: [
         {
             name: "channel ID",

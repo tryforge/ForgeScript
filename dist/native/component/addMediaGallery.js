@@ -25,16 +25,20 @@ exports.default = new structures_1.NativeFunction({
     async execute(ctx) {
         (0, components_1.addActionRow)(ctx);
         const comp = ctx.container.components.at(-1);
-        ctx.component.gallery = new discord_js_1.MediaGalleryBuilder();
+        const item = ctx.component.collapsible?.item;
+        const gallery = new discord_js_1.MediaGalleryBuilder();
+        ctx.component.gallery = gallery;
         const code = this.data.fields[0];
         const resolved = await this["resolveCode"](ctx, code);
+        delete ctx.component.gallery;
         if (!this["isValidReturnType"](resolved))
             return resolved;
-        if (comp instanceof discord_js_1.ContainerBuilder && ctx.container.isInside(discord_js_1.ComponentType.Container))
-            comp.addMediaGalleryComponents(ctx.component.gallery);
+        if (item)
+            item.addMediaGalleryComponents(gallery);
+        else if (comp instanceof discord_js_1.ContainerBuilder && ctx.container.isInside(discord_js_1.ComponentType.Container))
+            comp.addMediaGalleryComponents(gallery);
         else
-            ctx.container.components.push(ctx.component.gallery);
-        delete ctx.component.gallery;
+            ctx.container.components.push(gallery);
         return this.success();
     },
 });

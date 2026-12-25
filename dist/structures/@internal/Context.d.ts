@@ -1,4 +1,4 @@
-import { AnySelectMenuInteraction, ApplicationCommand, AutoModerationActionExecution, AutoModerationActionOptions, AutoModerationTriggerMetadataOptions, BaseChannel, ChatInputCommandInteraction, CollapsibleBuilder, ContextMenuCommandInteraction, Emoji, Entitlement, Guild, GuildMember, GuildScheduledEventEntityMetadataOptions, GuildSearchMessagesOptions, Interaction, LabelBuilder, MediaGalleryBuilder, Message, MessageReaction, OverwriteResolvable, Role, SectionBuilder, SoundboardSound, Sticker, Subscription, User, UserResolvable, VoiceBasedChannel } from "discord.js";
+import { AnySelectMenuInteraction, ApplicationCommand, AutoModerationActionExecution, AutoModerationActionOptions, AutoModerationTriggerMetadataOptions, BaseChannel, ChatInputCommandInteraction, CollapsibleBuilder, CollapsibleItemBuilder, ContextMenuCommandInteraction, Emoji, Entitlement, Guild, GuildMember, GuildScheduledEventEntityMetadataOptions, GuildSearchMessagesOptions, Interaction, LabelBuilder, MediaGalleryBuilder, Message, MessageReaction, OverwriteResolvable, Role, SectionBuilder, SoundboardSound, Sticker, Subscription, User, UserResolvable, VoiceBasedChannel } from "discord.js";
 import { CompiledFunction, IExtendedCompiledFunctionField } from "./CompiledFunction";
 import { Container, Sendable } from "./Container";
 import { IArg, UnwrapArgs } from "./NativeFunction";
@@ -38,8 +38,11 @@ export interface ILocalFunctionData {
 export interface IComponentOptions {
     section: SectionBuilder;
     gallery: MediaGalleryBuilder;
-    collapsible: CollapsibleBuilder;
     label: LabelBuilder;
+    collapsible: {
+        parent: CollapsibleBuilder;
+        item?: CollapsibleItemBuilder;
+    };
 }
 export interface IInviteOptions {
     targetUsers: UserResolvable[];

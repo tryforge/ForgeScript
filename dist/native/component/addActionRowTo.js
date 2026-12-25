@@ -10,12 +10,10 @@ const components_1 = require("../../functions/components");
 exports.default = new structures_1.NativeFunction({
     name: "$addActionRowTo",
     version: "1.5.0",
-    brackets: true,
     description: "Adds an action row (or rows) to a message",
+    aliases: ["$addActionRowsTo"],
+    brackets: true,
     unwrap: false,
-    aliases: [
-        "$addActionRowsTo"
-    ],
     args: [
         {
             name: "channel ID",

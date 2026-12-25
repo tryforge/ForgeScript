@@ -25,17 +25,21 @@ export default new NativeFunction({
     async execute(ctx) {
         addActionRow(ctx)
         const comp = ctx.container.components.at(-1)
-        ctx.component.gallery = new MediaGalleryBuilder()
+        const item = ctx.component.collapsible?.item
+        const gallery = new MediaGalleryBuilder()
+        ctx.component.gallery = gallery
 
         const code = this.data.fields[0] as IExtendedCompiledFunctionField
         const resolved = await this["resolveCode"](ctx, code)
-        if (!this["isValidReturnType"](resolved)) return resolved
-
-        if (comp instanceof ContainerBuilder && ctx.container.isInside(ComponentType.Container))
-            comp.addMediaGalleryComponents(ctx.component.gallery)
-        else ctx.container.components.push(ctx.component.gallery)
 
         delete ctx.component.gallery
+        if (!this["isValidReturnType"](resolved)) return resolved
+
+        if (item) item.addMediaGalleryComponents(gallery)
+        else if (comp instanceof ContainerBuilder && ctx.container.isInside(ComponentType.Container))
+            comp.addMediaGalleryComponents(gallery)
+        else ctx.container.components.push(gallery)
+
         return this.success()
     },
 })

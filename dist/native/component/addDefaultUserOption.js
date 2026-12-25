@@ -10,11 +10,11 @@ const components_1 = require("../../functions/components");
 exports.default = new structures_1.NativeFunction({
     name: "$addDefaultUserOption",
     version: "1.4.0",
+    description: "Adds default user options to the last select menu",
     aliases: [
         "$addDefaultUsers",
         "$addDefaultUserOptions"
     ],
-    description: "Adds default user options to the last select menu",
     unwrap: true,
     brackets: true,
     args: [

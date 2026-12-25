@@ -74,10 +74,10 @@ exports.default = new structures_1.NativeFunction({
         const menu = new discord_js_1.MentionableSelectMenuBuilder()
             .setDisabled(disabled || false)
             .setCustomId(id)
-            .setDefaultValues(defaults.filter(Boolean).map(x => {
+            .setDefaultValues(defaults.filter(Boolean).map((x) => {
             return {
                 id: x.id,
-                type: x instanceof discord_js_1.User ? discord_js_1.SelectMenuDefaultValueType.User : discord_js_1.SelectMenuDefaultValueType.Role
+                type: (x instanceof discord_js_1.User ? discord_js_1.SelectMenuDefaultValueType.User : discord_js_1.SelectMenuDefaultValueType.Role)
             };
         }));
         if (placeholder)
@@ -86,9 +86,9 @@ exports.default = new structures_1.NativeFunction({
             menu.setMinValues(min);
         if (max)
             menu.setMaxValues(max);
-        const components = m.components.map(x => (0, discord_js_1.createComponentBuilder)(x.toJSON()));
+        const components = m.components.map((x) => (0, discord_js_1.createComponentBuilder)(x.toJSON()));
         components.push(new discord_js_1.ActionRowBuilder().addComponents(menu));
-        return this.success(!!(await m.edit({ components: components.map(x => x.toJSON()) }).catch(ctx.noop)));
+        return this.success(!!(await m.edit({ components: components.map((x) => x.toJSON()) }).catch(ctx.noop)));
     }
 });
 //# sourceMappingURL=addMentionableSelectMenuTo.js.map

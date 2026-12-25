@@ -11,6 +11,7 @@ export default new NativeFunction({
     version: "1.0.0",
     description: "Deletes a message component with given custom id",
     brackets: true,
+    unwrap: true,
     args: [
         {
             name: "custom ID",
@@ -20,7 +21,6 @@ export default new NativeFunction({
             type: ArgType.String,
         },
     ],
-    unwrap: true,
     execute(ctx, [id]) {
         const row = ctx.container.actionRow
         const n = row?.components.findIndex((x) => "custom_id" in x.data && x.data.custom_id === id)
@@ -32,7 +32,7 @@ export default new NativeFunction({
         for (let i = 0, len = ctx.container.components.length; i < len; i++) {
             const comp = ctx.container.components[i]
             if (!(comp instanceof ActionRowBuilder)) continue
-            
+
             const index = comp.components.findIndex((x) => "custom_id" in x.data && x.data.custom_id === id)
             if (index !== -1) {
                 if (comp.components.length === 1) ctx.container.components.splice(i, 1)

@@ -3,7 +3,7 @@
 * Copyright © 2026 BotForge
 */
 
-import { APISelectMenuOption, BaseSelectMenuBuilder, parseEmoji } from "discord.js"
+import { type APISelectMenuOption, BaseSelectMenuBuilder, parseEmoji } from "discord.js"
 import { ArgType, NativeFunction } from "../../structures"
 import { getLastComponent } from "../../functions/components"
 

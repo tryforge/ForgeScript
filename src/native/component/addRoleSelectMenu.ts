@@ -52,7 +52,7 @@ export default new NativeFunction({
             type: ArgType.Boolean,
         },
     ],
-    execute(ctx, [ id, placeholder, min, max, disabled, required ]) {
+    execute(ctx, [id, placeholder, min, max, disabled, required]) {
         const menu = new RoleSelectMenuBuilder()
             .setDisabled(disabled || false)
             .setRequired(required || false)

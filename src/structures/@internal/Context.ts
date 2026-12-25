@@ -13,6 +13,7 @@ import {
     BaseInteraction,
     ChatInputCommandInteraction,
     CollapsibleBuilder,
+    CollapsibleItemBuilder,
     ContextMenuCommandInteraction,
     Emoji,
     Entitlement,
@@ -86,8 +87,11 @@ export interface ILocalFunctionData {
 export interface IComponentOptions {
     section: SectionBuilder
     gallery: MediaGalleryBuilder
-    collapsible: CollapsibleBuilder
     label: LabelBuilder
+    collapsible: {
+        parent: CollapsibleBuilder
+        item?: CollapsibleItemBuilder
+    }
 }
 
 export interface IInviteOptions {

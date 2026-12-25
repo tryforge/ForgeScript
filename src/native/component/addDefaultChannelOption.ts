@@ -10,11 +10,11 @@ import { getLastComponent } from "../../functions/components"
 export default new NativeFunction({
     name: "$addDefaultChannelOption",
     version: "1.4.0",
+    description: "Adds default channel options to the last select menu",
     aliases: [
         "$addDefaultChannels",
         "$addDefaultChannelOptions"
     ],
-    description: "Adds default channel options to the last select menu",
     unwrap: true,
     brackets: true,
     args: [
@@ -26,7 +26,7 @@ export default new NativeFunction({
             type: ArgType.String
         }
     ],
-    execute(ctx, [ ids ]) {
+    execute(ctx, [ids]) {
         const menu = getLastComponent(ctx)
         if (menu instanceof ChannelSelectMenuBuilder) {
             menu.addDefaultChannels(ids)

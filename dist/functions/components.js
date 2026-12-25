@@ -75,7 +75,10 @@ function addActionRow(ctx, cv2 = true) {
     if (!row)
         return;
     const comp = ctx.container.components.at(-1);
-    if (comp instanceof discord_js_1.ContainerBuilder && ctx.container.isInside(discord_js_1.ComponentType.Container))
+    const item = ctx.component.collapsible?.item;
+    if (item)
+        item.addActionRowComponents(row);
+    else if (comp instanceof discord_js_1.ContainerBuilder && ctx.container.isInside(discord_js_1.ComponentType.Container))
         comp.addActionRowComponents(row);
     else
         ctx.container.components.push(row);

@@ -10,11 +10,11 @@ import { getLastComponent } from "../../functions/components"
 export default new NativeFunction({
     name: "$addDefaultUserOption",
     version: "1.4.0",
+    description: "Adds default user options to the last select menu",
     aliases: [
         "$addDefaultUsers",
         "$addDefaultUserOptions"
     ],
-    description: "Adds default user options to the last select menu",
     unwrap: true,
     brackets: true,
     args: [
@@ -26,7 +26,7 @@ export default new NativeFunction({
             type: ArgType.String
         }
     ],
-    execute(ctx, [ ids ]) {
+    execute(ctx, [ids]) {
         const menu = getLastComponent(ctx)
         if (menu instanceof UserSelectMenuBuilder || menu instanceof MentionableSelectMenuBuilder) {
             menu.addDefaultUsers(ids)
