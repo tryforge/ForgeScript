@@ -1,10 +1,10 @@
 import { ActionRowBuilder, ButtonBuilder, ChannelSelectMenuBuilder, CheckboxBuilder, CheckboxGroupBuilder, CollapsibleBuilder, ColorPickerBuilder, ComponentType, ContainerBuilder, FileBuilder, FileUploadBuilder, MediaGalleryBuilder, MentionableSelectMenuBuilder, MessageActionRowComponentBuilder, OverflowMenuBuilder, RadioGroupBuilder, RoleSelectMenuBuilder, SectionBuilder, SeparatorBuilder, StringSelectMenuBuilder, TextDisplayBuilder, TextInputBuilder, UserSelectMenuBuilder } from "discord.js";
 import type { Context } from "../structures";
 /**
- * Checks whether current component is inside a gallery.
+ * Checks whether current context is inside an exclusive component.
  * @param ctx The current context.
  */
-export declare function isInsideGallery(ctx: Context): boolean;
+export declare function isInsideExclusiveComponent(ctx: Context): boolean;
 /**
  * Checks whether the specified component type is a top level component.
  * @param type The component type.

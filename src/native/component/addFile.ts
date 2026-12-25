@@ -5,7 +5,7 @@
 
 import { ComponentType, ContainerBuilder, FileBuilder } from "discord.js"
 import { ArgType, NativeFunction } from "../../structures"
-import { addActionRow, isInsideGallery } from "../../functions/components"
+import { addActionRow, isInsideExclusiveComponent } from "../../functions/components"
 
 export default new NativeFunction({
     name: "$addFile",
@@ -29,7 +29,7 @@ export default new NativeFunction({
         },
     ],
     execute(ctx, [url, spoiler]) {
-        if (isInsideGallery(ctx)) return this.success()
+        if (isInsideExclusiveComponent(ctx)) return this.success()
 
         addActionRow(ctx)
         const comp = ctx.container.components.at(-1)

@@ -6,6 +6,7 @@
 import { ButtonBuilder, ButtonStyle, ComponentType } from "discord.js"
 import { ArgType, NativeFunction } from "../../structures"
 import { resolveNumericEnum } from "../../functions/enum"
+import { isInsideExclusiveComponent } from "../../functions/components"
 
 export default new NativeFunction({
     name: "$addButton",
@@ -50,6 +51,8 @@ export default new NativeFunction({
         },
     ],
     execute(ctx, [id, label, style, emoji, disabled]) {
+        if (isInsideExclusiveComponent(ctx)) return this.success()
+
         style = resolveNumericEnum(ButtonStyle, style)
 
         const btn = new ButtonBuilder()

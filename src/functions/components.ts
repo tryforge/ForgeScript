@@ -51,12 +51,14 @@ const TopLevelComponentBuilders = {
     [ComponentType.File as ComponentType]: FileBuilder,
 }
 
+const ExclusiveComponents = ["gallery", "overflow"] as const
+
 /**
- * Checks whether current component is inside a gallery.
+ * Checks whether current context is inside an exclusive component.
  * @param ctx The current context.
  */
-export function isInsideGallery(ctx: Context) {
-    return ctx.component.gallery !== undefined
+export function isInsideExclusiveComponent(ctx: Context) {
+    return ExclusiveComponents.some((key) => ctx.component[key] !== undefined)
 }
 
 /**
@@ -105,7 +107,7 @@ export function addActionRow(ctx: Context, cv2: boolean = true) {
     if (cv2) ctx.container.isComponentsV2 = true
 
     const row = ctx.container.actionRow
-    if (!row || isInsideGallery(ctx)) return
+    if (!row || isInsideExclusiveComponent(ctx)) return
 
     const comp = ctx.container.components.at(-1)
     const item = ctx.component.collapsible?.item

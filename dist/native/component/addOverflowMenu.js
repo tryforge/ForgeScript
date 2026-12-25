@@ -6,6 +6,7 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 const discord_js_1 = require("discord.js");
 const structures_1 = require("../../structures");
+const components_1 = require("../../functions/components");
 exports.default = new structures_1.NativeFunction({
     name: "$addOverflowMenu",
     version: "2.9.0",
@@ -22,6 +23,8 @@ exports.default = new structures_1.NativeFunction({
         },
     ],
     async execute(ctx) {
+        if ((0, components_1.isInsideExclusiveComponent)(ctx))
+            return this.success();
         ctx.container.isComponentsV2 = true;
         const parent = new discord_js_1.OverflowMenuBuilder();
         ctx.component.overflow = { parent };

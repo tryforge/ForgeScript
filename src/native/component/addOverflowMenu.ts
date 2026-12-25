@@ -5,6 +5,7 @@
 
 import { ComponentType, OverflowMenuBuilder } from "discord.js"
 import { ArgType, type IExtendedCompiledFunctionField, NativeFunction } from "../../structures"
+import { isInsideExclusiveComponent } from "../../functions/components"
 
 export default new NativeFunction({
     name: "$addOverflowMenu",
@@ -22,6 +23,7 @@ export default new NativeFunction({
         },
     ],
     async execute(ctx) {
+        if (isInsideExclusiveComponent(ctx)) return this.success()
         ctx.container.isComponentsV2 = true
 
         const parent = new OverflowMenuBuilder()

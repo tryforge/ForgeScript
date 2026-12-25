@@ -4,7 +4,7 @@
 * Copyright © 2026 BotForge
 */
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.isInsideGallery = isInsideGallery;
+exports.isInsideExclusiveComponent = isInsideExclusiveComponent;
 exports.isTopLevel = isTopLevel;
 exports.buildActionRow = buildActionRow;
 exports.buildComponent = buildComponent;
@@ -30,12 +30,13 @@ const TopLevelComponentBuilders = {
     [discord_js_1.ComponentType.Section]: discord_js_1.SectionBuilder,
     [discord_js_1.ComponentType.File]: discord_js_1.FileBuilder,
 };
+const ExclusiveComponents = ["gallery", "overflow"];
 /**
- * Checks whether current component is inside a gallery.
+ * Checks whether current context is inside an exclusive component.
  * @param ctx The current context.
  */
-function isInsideGallery(ctx) {
-    return ctx.component.gallery !== undefined;
+function isInsideExclusiveComponent(ctx) {
+    return ExclusiveComponents.some((key) => ctx.component[key] !== undefined);
 }
 /**
  * Checks whether the specified component type is a top level component.
@@ -80,7 +81,7 @@ function addActionRow(ctx, cv2 = true) {
     if (cv2)
         ctx.container.isComponentsV2 = true;
     const row = ctx.container.actionRow;
-    if (!row || isInsideGallery(ctx))
+    if (!row || isInsideExclusiveComponent(ctx))
         return;
     const comp = ctx.container.components.at(-1);
     const item = ctx.component.collapsible?.item;
