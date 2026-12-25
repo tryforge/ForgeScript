@@ -52,6 +52,14 @@ const TopLevelComponentBuilders = {
 }
 
 /**
+ * Checks whether current component is inside a gallery.
+ * @param ctx The current context.
+ */
+export function isInsideGallery(ctx: Context) {
+    return ctx.component.gallery !== undefined
+}
+
+/**
  * Checks whether the specified component type is a top level component.
  * @param type The component type.
  * @param actionRow Whether to include action rows when checking. Defaults to `true`.
@@ -97,7 +105,7 @@ export function addActionRow(ctx: Context, cv2: boolean = true) {
     if (cv2) ctx.container.isComponentsV2 = true
 
     const row = ctx.container.actionRow
-    if (!row) return
+    if (!row || isInsideGallery(ctx)) return
 
     const comp = ctx.container.components.at(-1)
     const item = ctx.component.collapsible?.item

@@ -35,6 +35,8 @@ exports.default = new structures_1.NativeFunction({
         },
     ],
     async execute(ctx) {
+        if ((0, components_1.isInsideGallery)(ctx))
+            return this.success();
         (0, components_1.addActionRow)(ctx);
         ctx.container.components.push(new discord_js_1.ContainerBuilder());
         ctx.container.inside.push(discord_js_1.ComponentType.Container);

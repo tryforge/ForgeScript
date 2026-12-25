@@ -23,6 +23,8 @@ exports.default = new structures_1.NativeFunction({
         },
     ],
     async execute(ctx) {
+        if ((0, components_1.isInsideGallery)(ctx))
+            return this.success();
         (0, components_1.addActionRow)(ctx);
         const comp = ctx.container.components.at(-1);
         const parent = new discord_js_1.CollapsibleBuilder();

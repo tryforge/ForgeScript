@@ -30,6 +30,8 @@ exports.default = new structures_1.NativeFunction({
         },
     ],
     execute(ctx, [spacing, divider]) {
+        if ((0, components_1.isInsideGallery)(ctx))
+            return this.success();
         (0, components_1.addActionRow)(ctx);
         const comp = ctx.container.components.at(-1);
         const item = ctx.component.collapsible?.item;

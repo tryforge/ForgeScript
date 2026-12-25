@@ -26,6 +26,8 @@ import {
     MediaGalleryBuilder,
     Message,
     MessageReaction,
+    OverflowMenuBuilder,
+    OverflowMenuGroupBuilder,
     OverwriteResolvable,
     Role,
     SectionBuilder,
@@ -91,6 +93,10 @@ export interface IComponentOptions {
     collapsible: {
         parent: CollapsibleBuilder
         item?: CollapsibleItemBuilder
+    }
+    overflow: {
+        parent: OverflowMenuBuilder
+        group?: OverflowMenuGroupBuilder
     }
 }
 

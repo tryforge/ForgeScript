@@ -5,7 +5,7 @@
 
 import { ComponentType, ContainerBuilder, MediaGalleryBuilder } from "discord.js"
 import { ArgType, type IExtendedCompiledFunctionField, NativeFunction } from "../../structures"
-import { addActionRow } from "../../functions/components"
+import { addActionRow, isInsideGallery } from "../../functions/components"
 
 export default new NativeFunction({
     name: "$addMediaGallery",
@@ -23,6 +23,8 @@ export default new NativeFunction({
         },
     ],
     async execute(ctx) {
+        if (isInsideGallery(ctx)) return this.success()
+
         addActionRow(ctx)
         const comp = ctx.container.components.at(-1)
         const item = ctx.component.collapsible?.item

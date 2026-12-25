@@ -3,10 +3,9 @@
 * Copyright © 2026 BotForge
 */
 
-import { ActionRow, BaseChannel, MessageActionRowComponent } from "discord.js"
+import { ActionRow, MessageActionRowComponent, MessageFlags } from "discord.js"
 import { ArgType, NativeFunction } from "../../structures"
 import { ComponentProperties, ComponentProperty } from "../../properties/component"
-import { MessageFlags } from "discord.js"
 
 export default new NativeFunction({
     name: "$getComponents",
@@ -21,8 +20,7 @@ export default new NativeFunction({
             description: "The channel to pull message from",
             rest: false,
             required: true,
-            type: ArgType.Channel,
-            check: (i: BaseChannel) => i.isTextBased(),
+            type: ArgType.TextChannel,
         },
         {
             name: "message ID",

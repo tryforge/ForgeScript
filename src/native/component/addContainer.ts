@@ -5,7 +5,7 @@
 
 import { ComponentType, ContainerBuilder } from "discord.js"
 import { ArgType, IExtendedCompiledFunctionField, NativeFunction } from "../../structures"
-import { addActionRow } from "../../functions/components"
+import { addActionRow, isInsideGallery } from "../../functions/components"
 
 export default new NativeFunction({
     name: "$addContainer",
@@ -35,6 +35,8 @@ export default new NativeFunction({
         },
     ],
     async execute(ctx) {
+        if (isInsideGallery(ctx)) return this.success()
+
         addActionRow(ctx)
         ctx.container.components.push(new ContainerBuilder())
         ctx.container.inside.push(ComponentType.Container)

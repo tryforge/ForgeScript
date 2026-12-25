@@ -31,7 +31,7 @@ exports.default = new structures_1.NativeFunction({
         },
         {
             name: "custom ID",
-            description: "The custom id for this component",
+            description: "The custom id or URL for this component",
             rest: false,
             type: structures_1.ArgType.String,
             required: true,

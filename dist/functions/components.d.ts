@@ -1,6 +1,11 @@
 import { ActionRowBuilder, ButtonBuilder, ChannelSelectMenuBuilder, CheckboxBuilder, CheckboxGroupBuilder, CollapsibleBuilder, ColorPickerBuilder, ComponentType, ContainerBuilder, FileBuilder, FileUploadBuilder, MediaGalleryBuilder, MentionableSelectMenuBuilder, MessageActionRowComponentBuilder, OverflowMenuBuilder, RadioGroupBuilder, RoleSelectMenuBuilder, SectionBuilder, SeparatorBuilder, StringSelectMenuBuilder, TextDisplayBuilder, TextInputBuilder, UserSelectMenuBuilder } from "discord.js";
 import type { Context } from "../structures";
 /**
+ * Checks whether current component is inside a gallery.
+ * @param ctx The current context.
+ */
+export declare function isInsideGallery(ctx: Context): boolean;
+/**
  * Checks whether the specified component type is a top level component.
  * @param type The component type.
  * @param actionRow Whether to include action rows when checking. Defaults to `true`.
@@ -10,7 +15,7 @@ export declare function isTopLevel(type: ComponentType, actionRow?: boolean): bo
  * Builds a message component for action rows.
  * @param comp The component data.
  */
-export declare function buildActionRow(comp: any): ButtonBuilder | StringSelectMenuBuilder | UserSelectMenuBuilder | ChannelSelectMenuBuilder | RoleSelectMenuBuilder | MentionableSelectMenuBuilder | OverflowMenuBuilder;
+export declare function buildActionRow(comp: any): OverflowMenuBuilder | ButtonBuilder | StringSelectMenuBuilder | UserSelectMenuBuilder | ChannelSelectMenuBuilder | RoleSelectMenuBuilder | MentionableSelectMenuBuilder;
 /**
  * Builds a top level component.
  * @param comp The component data.

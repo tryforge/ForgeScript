@@ -16,7 +16,7 @@ export default new NativeFunction({
     args: [
         {
             name: "custom ID",
-            description: "The custom id for this component",
+            description: "The custom id or URL for this component",
             rest: false,
             type: ArgType.String,
             required: true,

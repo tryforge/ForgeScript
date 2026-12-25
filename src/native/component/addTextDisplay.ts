@@ -5,7 +5,7 @@
 
 import { ComponentType, ContainerBuilder, TextDisplayBuilder } from "discord.js"
 import { ArgType, NativeFunction } from "../../structures"
-import { addActionRow } from "../../functions/components"
+import { addActionRow, isInsideGallery } from "../../functions/components"
 
 export default new NativeFunction({
     name: "$addTextDisplay",
@@ -23,6 +23,8 @@ export default new NativeFunction({
         },
     ],
     execute(ctx, [content]) {
+        if (isInsideGallery(ctx)) return this.success()
+
         addActionRow(ctx)
         const comp = ctx.container.components.at(-1)
         const item = ctx.component.collapsible?.item

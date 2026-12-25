@@ -42,7 +42,7 @@ export default new NativeFunction({
         },
     ],
     async execute(ctx) {
-        const collapsible = ctx.component.collapsible
+        const { collapsible } = ctx.component
         if (!collapsible || collapsible.item) return this.success()
 
         const { args, return: rt } = await this.resolveMultipleArgs(ctx, 0, 1, 3)

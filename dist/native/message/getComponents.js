@@ -4,9 +4,9 @@
 * Copyright © 2026 BotForge
 */
 Object.defineProperty(exports, "__esModule", { value: true });
+const discord_js_1 = require("discord.js");
 const structures_1 = require("../../structures");
 const component_1 = require("../../properties/component");
-const discord_js_1 = require("discord.js");
 exports.default = new structures_1.NativeFunction({
     name: "$getComponents",
     version: "1.4.0",
@@ -20,8 +20,7 @@ exports.default = new structures_1.NativeFunction({
             description: "The channel to pull message from",
             rest: false,
             required: true,
-            type: structures_1.ArgType.Channel,
-            check: (i) => i.isTextBased(),
+            type: structures_1.ArgType.TextChannel,
         },
         {
             name: "message ID",
