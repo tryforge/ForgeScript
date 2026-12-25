@@ -23,11 +23,11 @@ export default new NativeFunction({
         },
     ],
     async execute(ctx) {
-        const cond = await this["resolveCondition"](
+        const cond = await this.resolveCondition(
             ctx,
             this.data.fields[0] as IExtendedCompiledFunctionConditionField
         )
-        if (!this["isValidReturnType"](cond)) return cond
+        if (!this.isValidReturnType(cond)) return cond
         return this.success(cond.value)
     },
 })

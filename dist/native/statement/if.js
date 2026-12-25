@@ -35,13 +35,13 @@ exports.default = new structures_1.NativeFunction({
     ],
     brackets: true,
     async execute(ctx) {
-        const condition = await this["resolveCondition"](ctx, this.data.fields[0]);
-        if (!this["isValidReturnType"](condition))
+        const condition = await this.resolveCondition(ctx, this.data.fields[0]);
+        if (!this.isValidReturnType(condition))
             return condition;
         const fieldToRun = (condition.value ? this.data.fields[1] : this.data.fields[2]);
         if (!fieldToRun)
             return this.success();
-        return this["resolveCode"](ctx, fieldToRun);
+        return this.resolveCode(ctx, fieldToRun);
     },
 });
 //# sourceMappingURL=if.js.map

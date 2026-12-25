@@ -40,11 +40,11 @@ exports.default = new structures_1.NativeFunction({
         ctx.container.inside.push(discord_js_1.ComponentType.Container);
         const comp = ctx.container.components.at(-1);
         const code = this.data.fields[0];
-        const resolved = await this["resolveCode"](ctx, code);
-        if (!this["isValidReturnType"](resolved))
+        const resolved = await this.resolveCode(ctx, code);
+        if (!this.isValidReturnType(resolved))
             return resolved;
-        const { args, return: rt } = await this["resolveMultipleArgs"](ctx, 1, 2);
-        if (!this["isValidReturnType"](rt))
+        const { args, return: rt } = await this.resolveMultipleArgs(ctx, 1, 2);
+        if (!this.isValidReturnType(rt))
             return rt;
         const [color, spoiler] = args;
         if (color)

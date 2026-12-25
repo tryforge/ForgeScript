@@ -36,8 +36,8 @@ exports.default = new NativeFunction_1.NativeFunction({
     ],
     async execute(ctx) {
         const code = this.data.fields[1];
-        const { args, return: rt } = await this["resolveMultipleArgs"](ctx, 0, 2);
-        if (!this["isValidReturnType"](rt))
+        const { args, return: rt } = await this.resolveMultipleArgs(ctx, 0, 2);
+        if (!this.isValidReturnType(rt))
             return rt;
         const [name, params] = args;
         ctx.setLocalFunction(name, {

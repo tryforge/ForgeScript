@@ -33,13 +33,13 @@ export default new NativeFunction({
         let ok = false
 
         if (ctx.guild) {
-            const { args, return: rt } = await this["resolveMultipleArgs"](ctx, 1)
-            if (!this["isValidReturnType"](rt)) return rt
+            const { args, return: rt } = await this.resolveMultipleArgs(ctx, 1)
+            if (!this.isValidReturnType(rt)) return rt
             ok = ctx.member?.roles.cache.hasAny(...args[0].map((x) => x.id)) ?? false
         }
 
         if (!ok)
-            return this["fail"](ctx, code)
+            return this.fail(ctx, code)
 
         return this.success()
     },

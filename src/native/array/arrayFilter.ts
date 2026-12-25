@@ -48,8 +48,8 @@ export default new NativeFunction({
     async execute(ctx) {
         const code = this.data.fields[2] as IExtendedCompiledFunctionConditionField
 
-        const { args, return: rt } = await this["resolveMultipleArgs"](ctx, 0, 1, 3)
-        if (!this["isValidReturnType"](rt)) return rt
+        const { args, return: rt } = await this.resolveMultipleArgs(ctx, 0, 1, 3)
+        if (!this.isValidReturnType(rt)) return rt
         const [name, varName, otherVarName] = args
 
         const arr = ctx.getEnvironmentKey(name)
@@ -59,12 +59,12 @@ export default new NativeFunction({
             for (let i = 0, len = arr.length; i < len; i++) {
                 const el = arr[i]
                 ctx.setEnvironmentKey(varName, el)
-                const rt = await this["resolveCondition"](ctx, code)
+                const rt = await this.resolveCondition(ctx, code)
 
                 if (rt.return || rt.success) {
                     if (!isTrue(rt)) continue
                     newArr.push(el)
-                } else if (!this["isValidReturnType"](rt)) return rt
+                } else if (!this.isValidReturnType(rt)) return rt
             }
         }
 

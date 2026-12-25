@@ -41,11 +41,11 @@ export default new NativeFunction({
         const comp = ctx.container.components.at(-1) as ContainerBuilder
 
         const code = this.data.fields[0] as IExtendedCompiledFunctionField
-        const resolved = await this["resolveCode"](ctx, code)
-        if (!this["isValidReturnType"](resolved)) return resolved
+        const resolved = await this.resolveCode(ctx, code)
+        if (!this.isValidReturnType(resolved)) return resolved
 
-        const { args, return: rt } = await this["resolveMultipleArgs"](ctx, 1, 2)
-        if (!this["isValidReturnType"](rt)) return rt
+        const { args, return: rt } = await this.resolveMultipleArgs(ctx, 1, 2)
+        if (!this.isValidReturnType(rt)) return rt
         const [color, spoiler] = args
 
         if (color) comp.setAccentColor(color)

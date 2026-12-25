@@ -50,8 +50,8 @@ exports.default = new structures_1.NativeFunction({
     async execute(ctx) {
         if (!ctx.interaction || !("awaitModalSubmit" in ctx.interaction))
             return this.success(false);
-        const { args, return: rt } = await this["resolveMultipleArgs"](ctx, 0, 2);
-        if (!this["isValidReturnType"](rt))
+        const { args, return: rt } = await this.resolveMultipleArgs(ctx, 0, 2);
+        if (!this.isValidReturnType(rt))
             return rt;
         const [id, time] = args;
         const int = await ctx.interaction.awaitModalSubmit({
@@ -61,7 +61,7 @@ exports.default = new structures_1.NativeFunction({
                     return false;
                 if (!this.hasField(3))
                     return true;
-                const res = await this["resolveCondition"](ctx.clone({ obj: i }), this.data.fields[3]).catch(ctx.noop);
+                const res = await this.resolveCondition(ctx.clone({ obj: i }), this.data.fields[3]).catch(ctx.noop);
                 if (res?.error)
                     ctx.noop(res.value);
                 if (res?.return || res?.success) {
@@ -72,8 +72,8 @@ exports.default = new structures_1.NativeFunction({
             }
         }).catch(ctx.noop);
         if (int) {
-            const rt = await this["resolveCode"](ctx.clone({ obj: int }), this.data.fields[1]);
-            if (!this["isValidReturnType"](rt))
+            const rt = await this.resolveCode(ctx.clone({ obj: int }), this.data.fields[1]);
+            if (!this.isValidReturnType(rt))
                 return rt;
         }
         return this.success(!!int);

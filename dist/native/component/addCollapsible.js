@@ -28,9 +28,9 @@ exports.default = new structures_1.NativeFunction({
         const parent = new discord_js_1.CollapsibleBuilder();
         ctx.component.collapsible = { parent };
         const code = this.data.fields[0];
-        const resolved = await this["resolveCode"](ctx, code);
+        const resolved = await this.resolveCode(ctx, code);
         delete ctx.component.collapsible;
-        if (!this["isValidReturnType"](resolved))
+        if (!this.isValidReturnType(resolved))
             return resolved;
         if (comp instanceof discord_js_1.ContainerBuilder && ctx.container.isInside(discord_js_1.ComponentType.Container))
             comp.addCollapsibleComponents(parent);

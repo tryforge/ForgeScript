@@ -37,8 +37,8 @@ exports.default = new structures_1.NativeFunction({
     brackets: true,
     async execute(ctx) {
         const code = this.data.fields[2];
-        const { args, return: rt } = await this["resolveMultipleArgs"](ctx, 0, 1);
-        if (!this["isValidReturnType"](rt))
+        const { args, return: rt } = await this.resolveMultipleArgs(ctx, 0, 1);
+        if (!this.isValidReturnType(rt))
             return rt;
         const [name, varName] = args;
         const arr = ctx.getEnvironmentKey(name);
@@ -46,8 +46,8 @@ exports.default = new structures_1.NativeFunction({
             for (let i = 0, len = arr.length; i < len; i++) {
                 const el = arr[i];
                 ctx.setEnvironmentKey(varName, el);
-                const rt = await this["resolveCode"](ctx, code);
-                if (!this["isValidReturnType"](rt))
+                const rt = await this.resolveCode(ctx, code);
+                if (!this.isValidReturnType(rt))
                     return rt;
             }
         }

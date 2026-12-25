@@ -35,8 +35,8 @@ export default new NativeFunction({
     async execute(ctx) {
         const code = this.data.fields[0] as IExtendedCompiledFunctionField
 
-        const { args, return: rt } = await this["resolveMultipleArgs"](ctx, 1, 2)
-        if (!this["isValidReturnType"](rt)) return rt
+        const { args, return: rt } = await this.resolveMultipleArgs(ctx, 1, 2)
+        if (!this.isValidReturnType(rt)) return rt
         const [time, name] = args
 
         const c = ctx.clone(ctx.cloneRuntime())
@@ -44,7 +44,7 @@ export default new NativeFunction({
             if (name && ctx.client.timeouts.get(name) === data)
                 ctx.client.timeouts.delete(name)
 
-            const result = await this["resolveCode"](c, code).catch(ctx.noop)
+            const result = await this.resolveCode(c, code).catch(ctx.noop)
             if (result?.error) ctx.noop(result.value)
         }, time || undefined)
 

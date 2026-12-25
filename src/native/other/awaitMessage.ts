@@ -49,8 +49,8 @@ export default new NativeFunction({
     async execute(ctx) {
         const filter = this.data.fields[2] as IExtendedCompiledFunctionConditionField
 
-        const { args, return: rt } = await this["resolveMultipleArgs"](ctx, 0, 1, 3)
-        if (!this["isValidReturnType"](rt)) return rt
+        const { args, return: rt } = await this.resolveMultipleArgs(ctx, 0, 1, 3)
+        if (!this.isValidReturnType(rt)) return rt
         const [channel, varName, time] = args
 
         const msg = await (channel as TextChannel).awaitMessages({
@@ -59,7 +59,7 @@ export default new NativeFunction({
             time,
             filter: async (m) => {
                 ctx.setEnvironmentKey(varName, m.id)
-                const res = await this["resolveCondition"](ctx, filter).catch(ctx.noop)
+                const res = await this.resolveCondition(ctx, filter).catch(ctx.noop)
                 if (res?.error) ctx.noop(res.value)
                 if (res?.return || res?.success) {
                     return isTrue(res)

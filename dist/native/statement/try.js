@@ -35,19 +35,19 @@ exports.default = new structures_1.NativeFunction({
     brackets: true,
     async execute(ctx) {
         const [tryCode, catchCode, varName] = this.data.fields;
-        const tryExecution = await this["resolveCode"](ctx, tryCode);
-        if (!this["isValidReturnType"](tryExecution)) {
+        const tryExecution = await this.resolveCode(ctx, tryCode);
+        if (!this.isValidReturnType(tryExecution)) {
             if (tryExecution.error) {
                 const value = tryExecution.value;
-                const name = await this["resolveCode"](ctx, varName);
-                if (!this["isValidReturnType"](name))
+                const name = await this.resolveCode(ctx, varName);
+                if (!this.isValidReturnType(name))
                     return name;
                 if (name.value)
                     ctx.setEnvironmentKey(name.value, value.message);
             }
-            return this["resolveCode"](ctx, catchCode);
+            return this.resolveCode(ctx, catchCode);
         }
-        return this.success(this["isValidReturnType"](tryExecution) ? tryExecution.value : undefined);
+        return this.success(this.isValidReturnType(tryExecution) ? tryExecution.value : undefined);
     },
 });
 //# sourceMappingURL=try.js.map

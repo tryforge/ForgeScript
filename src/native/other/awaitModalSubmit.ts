@@ -53,8 +53,8 @@ export default new NativeFunction({
         if (!ctx.interaction || !("awaitModalSubmit" in ctx.interaction))
             return this.success(false)
 
-        const { args, return: rt } = await this["resolveMultipleArgs"](ctx, 0, 2)
-        if (!this["isValidReturnType"](rt)) return rt
+        const { args, return: rt } = await this.resolveMultipleArgs(ctx, 0, 2)
+        if (!this.isValidReturnType(rt)) return rt
         const [id, time] = args
 
         const int = await ctx.interaction.awaitModalSubmit({
@@ -62,7 +62,7 @@ export default new NativeFunction({
             filter: async (i) => {
                 if (i.customId !== id) return false
                 if (!this.hasField(3)) return true
-                const res = await this["resolveCondition"](
+                const res = await this.resolveCondition(
                     ctx.clone({ obj: i }),
                     this.data.fields[3] as IExtendedCompiledFunctionConditionField
                 ).catch(ctx.noop)
@@ -74,11 +74,11 @@ export default new NativeFunction({
         }).catch(ctx.noop)
 
         if (int) {
-            const rt = await this["resolveCode"](
+            const rt = await this.resolveCode(
                 ctx.clone({ obj: int }),
                 this.data.fields[1] as IExtendedCompiledFunctionField
             )
-            if (!this["isValidReturnType"](rt))
+            if (!this.isValidReturnType(rt))
                 return rt
         }
 

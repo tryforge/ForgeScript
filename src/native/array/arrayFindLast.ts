@@ -3,8 +3,8 @@
 * Copyright © 2026 BotForge
 */
 
+import { ArgType, type IExtendedCompiledFunctionConditionField, NativeFunction } from "../../structures"
 import isTrue from "../../functions/isTrue"
-import { ArgType, IExtendedCompiledFunctionConditionField, NativeFunction } from "../../structures"
 
 export default new NativeFunction({
     name: "$arrayFindLast",
@@ -41,8 +41,8 @@ export default new NativeFunction({
     async execute(ctx) {
         const code = this.data.fields[2] as IExtendedCompiledFunctionConditionField
 
-        const { args, return: rt } = await this["resolveMultipleArgs"](ctx, 0, 1)
-        if (!this["isValidReturnType"](rt)) return rt
+        const { args, return: rt } = await this.resolveMultipleArgs(ctx, 0, 1)
+        if (!this.isValidReturnType(rt)) return rt
         const [name, varName] = args
 
         const arr = ctx.getEnvironmentKey(name)
@@ -51,12 +51,12 @@ export default new NativeFunction({
             for (let i = arr.length - 1; i >= 0; i--) {
                 const el = arr[i]
                 ctx.setEnvironmentKey(varName, el)
-                const rt = await this["resolveCondition"](ctx, code)
+                const rt = await this.resolveCondition(ctx, code)
 
                 if (rt.return || rt.success) {
                     if (!isTrue(rt)) continue
                     return this.successJSON(el)
-                } else if (!this["isValidReturnType"](rt)) return rt
+                } else if (!this.isValidReturnType(rt)) return rt
             }
         }
 

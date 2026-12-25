@@ -44,8 +44,8 @@ export default new NativeFunction({
         }
     ],
     async execute(ctx) {
-        const { args, return: rt } = await this["resolveMultipleArgs"](ctx, 0, 1, 3)
-        if (!this["isValidReturnType"](rt)) return rt
+        const { args, return: rt } = await this.resolveMultipleArgs(ctx, 0, 1, 3)
+        if (!this.isValidReturnType(rt)) return rt
 
         const [id, listener, params] = args
         const ws = ctx.client.websockets.get(id)
@@ -62,7 +62,7 @@ export default new NativeFunction({
                 }
 
                 // We cannot stop this...
-                const result = await this["resolveCode"](ctx, code).catch(ctx.noop)
+                const result = await this.resolveCode(ctx, code).catch(ctx.noop)
                 if (result?.error) ctx.noop(result.value)
             })
         }

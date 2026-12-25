@@ -50,8 +50,8 @@ export default new NativeFunction({
     ],
     output: ArgType.Json,
     async execute(ctx) {
-        const { args, return: rt } = await this["resolveMultipleArgs"](ctx, 0, 1, 2, 4)
-        if (!this["isValidReturnType"](rt)) return rt
+        const { args, return: rt } = await this.resolveMultipleArgs(ctx, 0, 1, 2, 4)
+        if (!this.isValidReturnType(rt)) return rt
         const [mainVar, var1, var2, otherVar] = args
 
         const arr = ctx.getEnvironmentInstance(Array, mainVar)
@@ -61,8 +61,8 @@ export default new NativeFunction({
                 for (let j = i + 1; j < arr.length; j++) {
                     ctx.setEnvironmentKey(var1, arr[i])
                     ctx.setEnvironmentKey(var2, arr[j])
-                    const exec = await this["resolveUnhandledArg"](ctx, 3)
-                    if (!exec.return && !this["isValidReturnType"](exec)) return exec
+                    const exec = await this.resolveUnhandledArg(ctx, 3)
+                    if (!exec.return && !this.isValidReturnType(exec)) return exec
                     if (Number(exec.value) > 0) [arr[i], arr[j]] = [arr[j], arr[i]]
                 }
             }

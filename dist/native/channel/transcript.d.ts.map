@@ -1,1 +1,1 @@
-{"version":3,"file":"transcript.d.ts","sourceRoot":"","sources":["../../../src/native/channel/transcript.ts"],"names":[],"mappings":"AAOA,OAAO,EAAE,OAAO,EAAkC,cAAc,EAAE,MAAM,kBAAkB,CAAA;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;AAE1F,wBAiEE"}
+{"version":3,"file":"transcript.d.ts","sourceRoot":"","sources":["../../../src/native/channel/transcript.ts"],"names":[],"mappings":"AAKA,OAAO,EAAE,OAAO,EAAuC,cAAc,EAAE,MAAM,kBAAkB,CAAA;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;AAI/F,wBAiEE"}

@@ -47,15 +47,15 @@ Hello!
     async execute(ctx) {
         const code = this.data.fields[2] as IExtendedCompiledFunctionField
 
-        const { args, return: rt } = await this["resolveMultipleArgs"](ctx, 0, 1)
-        if (!this["isValidReturnType"](rt)) return rt
+        const { args, return: rt } = await this.resolveMultipleArgs(ctx, 0, 1)
+        if (!this.isValidReturnType(rt)) return rt
         const [id, duration] = args
 
         const cooldown = ctx.client.cooldowns.getTimeLeft(id)
 
         if (cooldown !== 0) {
-            const content = await this["resolveCode"](ctx, code)
-            if (!this["isValidReturnType"](content)) return content
+            const content = await this.resolveCode(ctx, code)
+            if (!this.isValidReturnType(content)) return content
             ctx.container.content = content.value as string
             await ctx.container.send(ctx.obj)
             return this.stop()

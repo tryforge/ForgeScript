@@ -28,10 +28,10 @@ exports.default = new structures_1.NativeFunction({
     unwrap: false,
     output: structures_1.ArgType.Unknown,
     async execute(ctx) {
-        const data = await this["resolveMultipleArgs"](ctx, 1);
-        if (!this["isValidReturnType"](data.return))
+        const data = await this.resolveMultipleArgs(ctx, 1);
+        if (!this.isValidReturnType(data.return))
             return data.return;
-        return this["resolveCode"](ctx.clone(undefined, data.args[0] ?? false), this.data.fields[0]);
+        return this.resolveCode(ctx.clone(undefined, data.args[0] ?? false), this.data.fields[0]);
     },
 });
 //# sourceMappingURL=scope.js.map

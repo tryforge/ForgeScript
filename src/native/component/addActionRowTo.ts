@@ -47,8 +47,8 @@ export default new NativeFunction({
     ],
     output: ArgType.Boolean,
     async execute(ctx) {
-        const { args, return: rt } = await this["resolveMultipleArgs"](ctx, 0, 1, 3)
-        if (!this["isValidReturnType"](rt)) return rt
+        const { args, return: rt } = await this.resolveMultipleArgs(ctx, 0, 1, 3)
+        if (!this.isValidReturnType(rt)) return rt
 
         const [, m, keep] = args
         const code = this.data.fields[2] as IExtendedCompiledFunctionField
@@ -64,13 +64,13 @@ export default new NativeFunction({
         // Use new container
         ctx.container = newContainer
 
-        const codeExec = await this["resolveCode"](ctx, code)
+        const codeExec = await this.resolveCode(ctx, code)
         addActionRow(ctx, false)
 
         // Return the container
         ctx.container = oldContainer!
 
-        if (!this["isValidReturnType"](codeExec)) return codeExec
+        if (!this.isValidReturnType(codeExec)) return codeExec
 
         // Since rows is a reference, we do not need to retrieve from container.
         return this.success(

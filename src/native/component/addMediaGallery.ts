@@ -30,10 +30,10 @@ export default new NativeFunction({
         ctx.component.gallery = gallery
 
         const code = this.data.fields[0] as IExtendedCompiledFunctionField
-        const resolved = await this["resolveCode"](ctx, code)
+        const resolved = await this.resolveCode(ctx, code)
 
         delete ctx.component.gallery
-        if (!this["isValidReturnType"](resolved)) return resolved
+        if (!this.isValidReturnType(resolved)) return resolved
 
         if (item) item.addMediaGalleryComponents(gallery)
         else if (comp instanceof ContainerBuilder && ctx.container.isInside(ComponentType.Container))

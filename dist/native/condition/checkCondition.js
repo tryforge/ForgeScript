@@ -23,8 +23,8 @@ exports.default = new structures_1.NativeFunction({
         },
     ],
     async execute(ctx) {
-        const cond = await this["resolveCondition"](ctx, this.data.fields[0]);
-        if (!this["isValidReturnType"](cond))
+        const cond = await this.resolveCondition(ctx, this.data.fields[0]);
+        if (!this.isValidReturnType(cond))
             return cond;
         return this.success(cond.value);
     },

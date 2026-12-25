@@ -30,10 +30,10 @@ exports.default = new structures_1.NativeFunction({
         ctx.component.section = section;
         ctx.container.inside.push(discord_js_1.ComponentType.Section);
         const code = this.data.fields[0];
-        const resolved = await this["resolveCode"](ctx, code);
+        const resolved = await this.resolveCode(ctx, code);
         delete ctx.component.section;
         ctx.container.inside.pop();
-        if (!this["isValidReturnType"](resolved))
+        if (!this.isValidReturnType(resolved))
             return resolved;
         if (item)
             item.addSectionComponents(section);

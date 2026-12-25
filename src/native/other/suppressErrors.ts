@@ -36,14 +36,14 @@ export default new NativeFunction({
             return this.success()
         }
 
-        const { args, return: rt } = await this["resolveMultipleArgs"](ctx, 1)
-        if (!this["isValidReturnType"](rt)) return rt
+        const { args, return: rt } = await this.resolveMultipleArgs(ctx, 1)
+        if (!this.isValidReturnType(rt)) return rt
         const [name] = args
 
         ctx.runtime.redirectErrorsToConsole = true
         ctx.runtime.errorCode = async (c, error) => {
             if (name) c.setEnvironmentKey(name, error)
-            return this["resolveCode"](c, code)
+            return this.resolveCode(c, code)
         }
 
         return this.success()

@@ -58,14 +58,14 @@ exports.default = new structures_1.NativeFunction({
     ],
     async execute(ctx) {
         const filter = this.data.fields[2];
-        const { args, return: rt } = await this["resolveMultipleArgs"](ctx, 0, 1, 4);
-        if (!this["isValidReturnType"](rt))
+        const { args, return: rt } = await this.resolveMultipleArgs(ctx, 0, 1, 4);
+        if (!this.isValidReturnType(rt))
             return rt;
         const [, msg, time] = args;
         const int = await msg.awaitMessageComponent({
             time,
             filter: async (m) => {
-                const res = await this["resolveCondition"](ctx.clone({ obj: m }), filter).catch(ctx.noop);
+                const res = await this.resolveCondition(ctx.clone({ obj: m }), filter).catch(ctx.noop);
                 if (res?.error)
                     ctx.noop(res.value);
                 if (res?.return || res?.success) {
@@ -76,8 +76,8 @@ exports.default = new structures_1.NativeFunction({
             }
         }).catch(ctx.noop);
         if (int) {
-            const rt = await this["resolveCode"](ctx.clone({ obj: int }), this.data.fields[3]);
-            if (!this["isValidReturnType"](rt))
+            const rt = await this.resolveCode(ctx.clone({ obj: int }), this.data.fields[3]);
+            if (!this.isValidReturnType(rt))
                 return rt;
         }
         return this.success(!!int);

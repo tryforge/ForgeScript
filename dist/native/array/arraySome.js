@@ -7,8 +7,8 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
     return (mod && mod.__esModule) ? mod : { "default": mod };
 };
 Object.defineProperty(exports, "__esModule", { value: true });
-const isTrue_1 = __importDefault(require("../../functions/isTrue"));
 const structures_1 = require("../../structures");
+const isTrue_1 = __importDefault(require("../../functions/isTrue"));
 exports.default = new structures_1.NativeFunction({
     name: "$arraySome",
     version: "1.0.0",
@@ -42,21 +42,21 @@ exports.default = new structures_1.NativeFunction({
     brackets: true,
     async execute(ctx) {
         const code = this.data.fields[2];
-        const { args: { "0": name, "1": variable }, return: rt, } = await this["resolveMultipleArgs"](ctx, 0, 1);
-        if (!this["isValidReturnType"](rt))
+        const { args: { "0": name, "1": variable }, return: rt, } = await this.resolveMultipleArgs(ctx, 0, 1);
+        if (!this.isValidReturnType(rt))
             return rt;
         const arr = ctx.getEnvironmentKey(name);
         if (Array.isArray(arr)) {
             for (let i = 0, len = arr.length; i < len; i++) {
                 const el = arr[i];
                 ctx.setEnvironmentKey(variable, el);
-                const rt = await this["resolveCondition"](ctx, code);
+                const rt = await this.resolveCondition(ctx, code);
                 if (rt.return || rt.success) {
                     if (!(0, isTrue_1.default)(rt))
                         continue;
                     return this.success(true);
                 }
-                else if (!this["isValidReturnType"](rt))
+                else if (!this.isValidReturnType(rt))
                     return rt;
             }
         }

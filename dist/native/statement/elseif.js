@@ -29,12 +29,12 @@ exports.default = new structures_1.NativeFunction({
     ],
     brackets: true,
     async execute(ctx) {
-        const condition = await this["resolveCondition"](ctx, this.data.fields[0]);
-        if (!this["isValidReturnType"](condition))
+        const condition = await this.resolveCondition(ctx, this.data.fields[0]);
+        if (!this.isValidReturnType(condition))
             return condition;
         if (!condition.value)
             return this.success();
-        return this["resolveCode"](ctx, this.data.fields[1]);
+        return this.resolveCode(ctx, this.data.fields[1]);
     },
 });
 //# sourceMappingURL=elseif.js.map

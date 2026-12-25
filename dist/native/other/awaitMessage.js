@@ -50,8 +50,8 @@ exports.default = new structures_1.NativeFunction({
     ],
     async execute(ctx) {
         const filter = this.data.fields[2];
-        const { args, return: rt } = await this["resolveMultipleArgs"](ctx, 0, 1, 3);
-        if (!this["isValidReturnType"](rt))
+        const { args, return: rt } = await this.resolveMultipleArgs(ctx, 0, 1, 3);
+        if (!this.isValidReturnType(rt))
             return rt;
         const [channel, varName, time] = args;
         const msg = await channel.awaitMessages({
@@ -60,7 +60,7 @@ exports.default = new structures_1.NativeFunction({
             time,
             filter: async (m) => {
                 ctx.setEnvironmentKey(varName, m.id);
-                const res = await this["resolveCondition"](ctx, filter).catch(ctx.noop);
+                const res = await this.resolveCondition(ctx, filter).catch(ctx.noop);
                 if (res?.error)
                     ctx.noop(res.value);
                 if (res?.return || res?.success) {

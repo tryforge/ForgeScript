@@ -32,11 +32,11 @@ export default new NativeFunction({
         ctx.container.inside.push(ComponentType.Section)
 
         const code = this.data.fields[0] as IExtendedCompiledFunctionField
-        const resolved = await this["resolveCode"](ctx, code)
+        const resolved = await this.resolveCode(ctx, code)
 
         delete ctx.component.section
         ctx.container.inside.pop()
-        if (!this["isValidReturnType"](resolved)) return resolved
+        if (!this.isValidReturnType(resolved)) return resolved
 
         if (item) item.addSectionComponents(section)
         else if (comp instanceof ContainerBuilder && ctx.container.isInside(ComponentType.Container))

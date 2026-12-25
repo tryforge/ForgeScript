@@ -47,8 +47,8 @@ exports.default = new structures_1.NativeFunction({
         }
     ],
     async execute(ctx) {
-        const { args, return: rt } = await this["resolveMultipleArgs"](ctx, 0, 1, 3);
-        if (!this["isValidReturnType"](rt))
+        const { args, return: rt } = await this.resolveMultipleArgs(ctx, 0, 1, 3);
+        if (!this.isValidReturnType(rt))
             return rt;
         const [id, listener, params] = args;
         const ws = ctx.client.websockets.get(id);
@@ -63,7 +63,7 @@ exports.default = new structures_1.NativeFunction({
                     ctx.setEnvironmentKey(param, arg instanceof Buffer ? (0, parseJSON_1.default)(arg.toString("utf-8")) : arg);
                 }
                 // We cannot stop this...
-                const result = await this["resolveCode"](ctx, code).catch(ctx.noop);
+                const result = await this.resolveCode(ctx, code).catch(ctx.noop);
                 if (result?.error)
                     ctx.noop(result.value);
             });

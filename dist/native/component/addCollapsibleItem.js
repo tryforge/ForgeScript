@@ -45,8 +45,8 @@ exports.default = new structures_1.NativeFunction({
         const collapsible = ctx.component.collapsible;
         if (!collapsible || collapsible.item)
             return this.success();
-        const { args, return: rt } = await this["resolveMultipleArgs"](ctx, 0, 1, 3);
-        if (!this["isValidReturnType"](rt))
+        const { args, return: rt } = await this.resolveMultipleArgs(ctx, 0, 1, 3);
+        if (!this.isValidReturnType(rt))
             return rt;
         const [label, desc, expand] = args;
         const item = new discord_js_1.CollapsibleItemBuilder()
@@ -56,8 +56,8 @@ exports.default = new structures_1.NativeFunction({
             item.setDescription(desc);
         collapsible.item = item;
         const code = this.data.fields[2];
-        const resolved = await this["resolveCode"](ctx, code);
-        if (!this["isValidReturnType"](resolved))
+        const resolved = await this.resolveCode(ctx, code);
+        if (!this.isValidReturnType(resolved))
             return resolved;
         (0, components_1.addActionRow)(ctx);
         delete collapsible.item;

@@ -29,10 +29,10 @@ export default new NativeFunction({
         ctx.component.collapsible = { parent }
 
         const code = this.data.fields[0] as IExtendedCompiledFunctionField
-        const resolved = await this["resolveCode"](ctx, code)
+        const resolved = await this.resolveCode(ctx, code)
 
         delete ctx.component.collapsible
-        if (!this["isValidReturnType"](resolved)) return resolved
+        if (!this.isValidReturnType(resolved)) return resolved
 
         if (comp instanceof ContainerBuilder && ctx.container.isInside(ComponentType.Container))
             comp.addCollapsibleComponents(parent)

@@ -29,9 +29,9 @@ exports.default = new structures_1.NativeFunction({
         const gallery = new discord_js_1.MediaGalleryBuilder();
         ctx.component.gallery = gallery;
         const code = this.data.fields[0];
-        const resolved = await this["resolveCode"](ctx, code);
+        const resolved = await this.resolveCode(ctx, code);
         delete ctx.component.gallery;
-        if (!this["isValidReturnType"](resolved))
+        if (!this.isValidReturnType(resolved))
             return resolved;
         if (item)
             item.addMediaGalleryComponents(gallery);

@@ -3,9 +3,9 @@
 * Copyright © 2026 BotForge
 */
 
-import array from "../../functions/array"
+import { ArgType, type IExtendedCompiledFunctionField, NativeFunction } from "../../structures"
 import fetchAllMessages from "../../functions/fetchAllMessages"
-import { ArgType, IExtendedCompiledFunctionField, NativeFunction } from "../../structures"
+import array from "../../functions/array"
 
 export default new NativeFunction({
     name: "$transcript",
@@ -53,8 +53,8 @@ export default new NativeFunction({
     ],
     output: array<ArgType.String>(),
     async execute(ctx) {
-        const { args, return: rt } = await this["resolveMultipleArgs"](ctx, 0, 1, 3, 4)
-        if (!this["isValidReturnType"](rt)) return rt
+        const { args, return: rt } = await this.resolveMultipleArgs(ctx, 0, 1, 3, 4)
+        if (!this.isValidReturnType(rt)) return rt
 
         const [channel, varName, sep, full] = args
         const code = this.data.fields[2] as IExtendedCompiledFunctionField
@@ -65,9 +65,9 @@ export default new NativeFunction({
         for (let i = 0, len = msgs.length; i < len; i++) {
             const msg = msgs[i]
             ctx.setEnvironmentKey(varName, full ? msg : msg.id)
-            const resolved = await this["resolveCode"](ctx, code)
+            const resolved = await this.resolveCode(ctx, code)
             if (resolved.return) results.push(resolved.value as string)
-            else if (!this["isValidReturnType"](resolved)) return resolved
+            else if (!this.isValidReturnType(resolved)) return resolved
         }
 
         return this.success(results.join(sep ?? ", "))

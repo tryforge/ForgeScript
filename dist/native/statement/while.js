@@ -33,12 +33,12 @@ exports.default = new structures_1.NativeFunction({
         const condition = this.data.fields[0];
         const code = this.data.fields[1];
         for (;;) {
-            const cond = await this["resolveCondition"](ctx, condition);
-            if (!this["isValidReturnType"](cond))
+            const cond = await this.resolveCondition(ctx, condition);
+            if (!this.isValidReturnType(cond))
                 return cond;
             else if (!cond.value)
                 break;
-            const exec = await this["resolveCode"](ctx, code);
+            const exec = await this.resolveCode(ctx, code);
             if (exec.success || exec.continue)
                 continue;
             else if (exec.break)

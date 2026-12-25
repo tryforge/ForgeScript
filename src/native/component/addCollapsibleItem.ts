@@ -45,8 +45,8 @@ export default new NativeFunction({
         const collapsible = ctx.component.collapsible
         if (!collapsible || collapsible.item) return this.success()
 
-        const { args, return: rt } = await this["resolveMultipleArgs"](ctx, 0, 1, 3)
-        if (!this["isValidReturnType"](rt)) return rt
+        const { args, return: rt } = await this.resolveMultipleArgs(ctx, 0, 1, 3)
+        if (!this.isValidReturnType(rt)) return rt
         const [label, desc, expand] = args
 
         const item = new CollapsibleItemBuilder()
@@ -57,8 +57,8 @@ export default new NativeFunction({
         collapsible.item = item
 
         const code = this.data.fields[2] as IExtendedCompiledFunctionField
-        const resolved = await this["resolveCode"](ctx, code)
-        if (!this["isValidReturnType"](resolved)) return resolved
+        const resolved = await this.resolveCode(ctx, code)
+        if (!this.isValidReturnType(resolved)) return resolved
 
         addActionRow(ctx)
         delete collapsible.item

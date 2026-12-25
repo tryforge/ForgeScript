@@ -38,8 +38,8 @@ export default new NativeFunction({
         if (!ctx.interaction) return this.success()
         ctx.container.inside.push(ComponentType.Label)
 
-        const { args, return: rt } = await this["resolveMultipleArgs"](ctx, 0, 1)
-        if (!this["isValidReturnType"](rt)) return rt
+        const { args, return: rt } = await this.resolveMultipleArgs(ctx, 0, 1)
+        if (!this.isValidReturnType(rt)) return rt
         const [name, desc] = args
 
         const label = new LabelBuilder().setLabel(name)
@@ -48,8 +48,8 @@ export default new NativeFunction({
         ctx.component.label = label
 
         const code = this.data.fields[2] as IExtendedCompiledFunctionField
-        const resolved = await this["resolveCode"](ctx, code)
-        if (!this["isValidReturnType"](resolved)) return resolved
+        const resolved = await this.resolveCode(ctx, code)
+        if (!this.isValidReturnType(resolved)) return resolved
 
         ctx.container.modal?.addLabelComponents(ctx.component.label)
 

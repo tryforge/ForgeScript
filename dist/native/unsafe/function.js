@@ -23,7 +23,7 @@ exports.default = new NativeFunction_1.NativeFunction({
     ],
     brackets: true,
     execute: async function (ctx) {
-        const rt = await this["resolveArgs"](ctx);
+        const rt = await this.resolveArgs(ctx);
         if (rt.return)
             return this.success(rt.value);
         else if (rt.success)

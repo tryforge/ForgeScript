@@ -36,19 +36,19 @@ export default new NativeFunction({
     async execute(ctx) {
         const [tryCode, catchCode, varName] = this.data.fields as IExtendedCompiledFunctionField[]
 
-        const tryExecution = await this["resolveCode"](ctx, tryCode)
+        const tryExecution = await this.resolveCode(ctx, tryCode)
 
-        if (!this["isValidReturnType"](tryExecution)) {
+        if (!this.isValidReturnType(tryExecution)) {
             if (tryExecution.error) {
                 const value = tryExecution.value as ForgeError
-                const name = await this["resolveCode"](ctx, varName)
-                if (!this["isValidReturnType"](name)) return name
+                const name = await this.resolveCode(ctx, varName)
+                if (!this.isValidReturnType(name)) return name
                 if (name.value) ctx.setEnvironmentKey(name.value as string, value.message)
             }
 
-            return this["resolveCode"](ctx, catchCode)
+            return this.resolveCode(ctx, catchCode)
         }
 
-        return this.success(this["isValidReturnType"](tryExecution) ? tryExecution.value : undefined)
+        return this.success(this.isValidReturnType(tryExecution) ? tryExecution.value : undefined)
     },
 })

@@ -42,8 +42,8 @@ exports.default = new structures_1.NativeFunction({
         }
     ],
     async execute(ctx) {
-        const { args, return: rt } = await this["resolveMultipleArgs"](ctx, 0, 1, 3);
-        if (!this["isValidReturnType"](rt))
+        const { args, return: rt } = await this.resolveMultipleArgs(ctx, 0, 1, 3);
+        if (!this.isValidReturnType(rt))
             return rt;
         const [id, value, param] = args;
         const cb = this.data.fields[2];
@@ -52,7 +52,7 @@ exports.default = new structures_1.NativeFunction({
             ws.send(JSON.stringify(value), cb ? async (err) => {
                 if (param)
                     ctx.setEnvironmentKey(param, err);
-                const result = await this["resolveCode"](ctx, cb).catch(ctx.noop);
+                const result = await this.resolveCode(ctx, cb).catch(ctx.noop);
                 if (result?.error)
                     ctx.noop(result.value);
             } : undefined);

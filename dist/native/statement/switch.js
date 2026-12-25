@@ -34,8 +34,8 @@ exports.default = new structures_1.NativeFunction({
     ],
     brackets: true,
     async execute(ctx) {
-        const match = await this["resolveCode"](ctx, this.data.fields[0]);
-        if (!this["isValidReturnType"](match))
+        const match = await this.resolveCode(ctx, this.data.fields[0]);
+        if (!this.isValidReturnType(match))
             return match;
         const value = match.value;
         const switchCases = this.data.fields[1].functions.filter((x) => x.data.name === case_1.default.name);
@@ -44,7 +44,7 @@ exports.default = new structures_1.NativeFunction({
         for (let i = 0, len = switchCases.length; i < len; i++) {
             const cas = switchCases[i];
             const caseValue = await cas["resolveCode"](ctx, cas.data.fields[0]);
-            if (!this["isValidReturnType"](caseValue))
+            if (!this.isValidReturnType(caseValue))
                 return caseValue;
             if (caseValue.value === value) {
                 return cas.execute(ctx);
