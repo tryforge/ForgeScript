@@ -115,7 +115,8 @@ translate = []) {
                 modified = true;
             }
             if (!fn.data.version) {
-                fn.data.version = v;
+                const { name, ...rest } = fn.data;
+                Reflect.set(fn, "data", { name, version: v, ...rest });
                 txt = txt.replace(FunctionNameRegex, `$1,\n    version: "${v}",`);
                 modified = true;
             }
@@ -151,7 +152,8 @@ translate = []) {
             const nativePath = `${eventsAbsolutePath.replace("dist", "src")}/${event.name}.ts`;
             const txt = (0, fs_1.readFileSync)(nativePath, "utf-8");
             if (!event.data.version) {
-                event.data.version = v;
+                const { name, ...rest } = event.data;
+                Reflect.set(event, "data", { name, version: v, ...rest });
                 (0, fs_1.writeFileSync)(nativePath, txt.replace(FunctionNameRegex, `$1,\n    version: "${v}",`));
             }
             const ev = {};
