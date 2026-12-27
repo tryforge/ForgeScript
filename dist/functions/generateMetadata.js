@@ -6,8 +6,8 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.default = default_1;
 const fs_1 = require("fs");
-const managers_1 = require("../managers");
 const structures_1 = require("../structures");
+const managers_1 = require("../managers");
 const enum_1 = require("./enum");
 const path_1 = require("path");
 const process_1 = require("process");

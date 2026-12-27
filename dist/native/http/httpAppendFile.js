@@ -21,15 +21,15 @@ exports.default = new structures_1.NativeFunction({
         },
         {
             name: "url / path",
-            type: structures_1.ArgType.Attachment,
+            description: "The path or url to use",
+            type: structures_1.ArgType.File,
             rest: false,
             required: true,
-            description: "The path or url to use"
         }
     ],
     execute(ctx, [key, file]) {
-        // @ts-ignore
-        ctx.http.form?.append(key, new Blob([file.attachment]), file.name);
+        const buffer = file.attachment;
+        ctx.http.form?.append(key, new Blob([new Uint8Array(buffer)]), file.name);
         return this.success();
     },
 });

@@ -1,4 +1,4 @@
-import { ArgType, EnumLike, IArg } from "./NativeFunction";
+import { ArgType, type EnumLike, type IArg } from "./NativeFunction";
 export declare class Arg {
     private constructor();
     static optionalString(name?: string, desc?: string): IArg<ArgType.String, boolean, false, EnumLike>;
@@ -103,6 +103,12 @@ export declare class Arg {
     static optionalRoleOrUser(name?: string, desc?: string): IArg<ArgType.RoleOrUser, boolean, false, EnumLike>;
     static restRoleOrUser(name?: string, desc?: string, required?: boolean): IArg<ArgType.RoleOrUser, boolean, true, EnumLike>;
     static requiredRoleOrUser(name?: string, desc?: string): IArg<ArgType.RoleOrUser, true, false, EnumLike>;
+    static requiredApplicationCommand(name?: string, desc?: string): IArg<ArgType.ApplicationCommand, true, false, EnumLike>;
+    static restApplicationCommand(name?: string, desc?: string, required?: boolean): IArg<ArgType.ApplicationCommand, boolean, true, EnumLike>;
+    static optionalApplicationCommand(name?: string, desc?: string): IArg<ArgType.ApplicationCommand, boolean, false, EnumLike>;
+    static requiredFile(name?: string, desc?: string): IArg<ArgType.File, true, false, EnumLike>;
+    static restFile(name?: string, desc?: string, required?: boolean): IArg<ArgType.File, boolean, true, EnumLike>;
+    static optionalFile(name?: string, desc?: string): IArg<ArgType.File, boolean, false, EnumLike>;
     private static create;
 }
 //# sourceMappingURL=Arg.d.ts.map

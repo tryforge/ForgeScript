@@ -84,7 +84,7 @@ export class CompiledFunction<
 
     public static readonly IdRegex = /^(\d{16,23})$/
     public static readonly URLRegex = /^http?s:\/\//
-    public static readonly CDNIdRegex = /https?:\/\/cdn.discordapp.com\/(emojis|stickers)\/(\d+)/
+    public static readonly CDNIdRegex = /https?:\/\/(?:cdn|media)\.discordapp\.(?:com|net)\/(emojis|stickers)\/(\d+)/
 
     public readonly data: IExtendedCompiledFunction<Brackets>
     public readonly fn: NativeFunction<T, Unwrap, Brackets>
@@ -387,7 +387,12 @@ export class CompiledFunction<
         return ctx.client.fetchSticker(str).catch(ctx.noop)
     }
 
-    private async resolveAttachment(ctx: Context, arg: IArg, str: string, ref: Array<unknown>) {
+    private resolveAttachment(ctx: Context, arg: IArg, str: string, ref: Array<unknown>) {
+        if (!CompiledFunction.IdRegex.test(str)) return
+        return this.resolvePointer(arg, ref, ctx.message)?.attachments.get(str)
+    }
+
+    private async resolveFile(ctx: Context, arg: IArg, str: string, ref: Array<unknown>) {
         const splits = str.split(/(\\\\|\/)/)
 
         if (CompiledFunction.URLRegex.test(str)) {

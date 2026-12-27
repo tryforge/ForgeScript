@@ -5,8 +5,8 @@
 
 import type { Locale } from "discord.js"
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "fs"
+import { type EnumLike, type IArg, type INativeFunction, Logger } from "../structures"
 import { EventManager, FunctionManager } from "../managers"
-import { EnumLike, IArg, INativeFunction, Logger } from "../structures"
 import { enumToArray } from "./enum"
 import { join, relative } from "path"
 import { cwd, exit } from "process"
@@ -191,9 +191,9 @@ export default async function (
             const nativePath = `${eventsAbsolutePath.replace("dist", "src")}/${event!.name}.ts`
             const txt = readFileSync(nativePath, "utf-8")
 
-            if (!event!.data.version) {
-                const { name, ...rest } = event!.data
-                Reflect.set(event!, "data", { name, version: v, ...rest })
+            if (!event.data.version) {
+                const { name, ...rest } = event.data
+                Reflect.set(event, "data", { name, version: v, ...rest })
                 writeFileSync(nativePath, txt.replace(FunctionNameRegex, `$1,\n    version: "${v}",`))
             }
 

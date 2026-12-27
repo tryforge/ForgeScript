@@ -26,7 +26,7 @@ class CompiledFunction {
     };
     static IdRegex = /^(\d{16,23})$/;
     static URLRegex = /^http?s:\/\//;
-    static CDNIdRegex = /https?:\/\/cdn.discordapp.com\/(emojis|stickers)\/(\d+)/;
+    static CDNIdRegex = /https?:\/\/(?:cdn|media)\.discordapp\.(?:com|net)\/(emojis|stickers)\/(\d+)/;
     data;
     fn;
     constructor(raw) {
@@ -293,7 +293,12 @@ class CompiledFunction {
             return;
         return ctx.client.fetchSticker(str).catch(ctx.noop);
     }
-    async resolveAttachment(ctx, arg, str, ref) {
+    resolveAttachment(ctx, arg, str, ref) {
+        if (!CompiledFunction.IdRegex.test(str))
+            return;
+        return this.resolvePointer(arg, ref, ctx.message)?.attachments.get(str);
+    }
+    async resolveFile(ctx, arg, str, ref) {
         const splits = str.split(/(\\\\|\/)/);
         if (CompiledFunction.URLRegex.test(str)) {
             const name = splits[splits.length - 1] ?? splits[splits.length - 2];
