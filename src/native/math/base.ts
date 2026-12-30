@@ -33,7 +33,10 @@ export default new NativeFunction({
             type: ArgType.Number,
         },
     ],
-    output: ArgType.String,
+    output: [
+        ArgType.Number,
+        ArgType.String
+    ],
     execute(ctx, [n, to, from]) {
         return this.success(parseInt(n, from ?? 10).toString(to))
     },

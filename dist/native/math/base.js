@@ -33,7 +33,10 @@ exports.default = new structures_1.NativeFunction({
             type: structures_1.ArgType.Number,
         },
     ],
-    output: structures_1.ArgType.String,
+    output: [
+        structures_1.ArgType.Number,
+        structures_1.ArgType.String
+    ],
     execute(ctx, [n, to, from]) {
         return this.success(parseInt(n, from ?? 10).toString(to));
     },
