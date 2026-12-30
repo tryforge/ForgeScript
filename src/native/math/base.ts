@@ -15,25 +15,25 @@ export default new NativeFunction({
         {
             name: "number",
             description: "The target number for conversion",
-            type: ArgType.String,
             rest: false,
             required: true,
+            type: ArgType.String,
         },
         {
             name: "to",
             description: "The target base",
-            type: ArgType.Number,
             rest: false,
             required: true,
+            type: ArgType.Number,
         },
         {
             name: "from",
             description: "The source base",
-            type: ArgType.Number,
             rest: false,
+            type: ArgType.Number,
         },
     ],
-    output: ArgType.Number,
+    output: ArgType.String,
     execute(ctx, [n, to, from]) {
         return this.success(parseInt(n, from ?? 10).toString(to))
     },
