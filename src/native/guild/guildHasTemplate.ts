@@ -9,11 +9,9 @@ export default new NativeFunction({
     name: "$guildHasTemplate",
     version: "1.5.0",
     description: "Returns whether this guild has a template",
+    aliases: ["$hasGuildTemplate"],
     unwrap: true,
     brackets: false,
-    aliases: [
-        "$hasGuildTemplate"
-    ],
     args: [
         {
             name: "guild ID",
@@ -25,6 +23,6 @@ export default new NativeFunction({
     ],
     output: ArgType.Boolean,
     async execute(ctx, [guild]) {
-        return this.success((await (guild ?? ctx.guild)?.fetchTemplates())?.size ?? 0 > 0)
+        return this.success(!!(await (guild ?? ctx.guild)?.fetchTemplates().catch(ctx.noop))?.size)
     },
 })
