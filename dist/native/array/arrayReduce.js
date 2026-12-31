@@ -9,8 +9,9 @@ exports.default = new structures_1.NativeFunction({
     name: "$arrayReduce",
     version: "1.0.0",
     description: "Reduces an array of elements and returns the result",
+    brackets: true,
     unwrap: false,
-    output: structures_1.ArgType.Number,
+    experimental: true,
     args: [
         {
             name: "name",
@@ -44,11 +45,10 @@ exports.default = new structures_1.NativeFunction({
             name: "default value",
             description: "The initial accumulated value",
             rest: false,
-            type: structures_1.ArgType.Number,
+            type: structures_1.ArgType.String,
         },
     ],
-    experimental: true,
-    brackets: true,
+    output: structures_1.ArgType.Unknown,
     async execute(ctx) {
         const code = this.data.fields[3];
         const { args, return: rt } = await this.resolveMultipleArgs(ctx, 0, 1, 2, 4);

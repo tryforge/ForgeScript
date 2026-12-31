@@ -9,8 +9,9 @@ export default new NativeFunction({
     name: "$arrayReduce",
     version: "1.0.0",
     description: "Reduces an array of elements and returns the result",
+    brackets: true,
     unwrap: false,
-    output: ArgType.Number,
+    experimental: true,
     args: [
         {
             name: "name",
@@ -44,11 +45,10 @@ export default new NativeFunction({
             name: "default value",
             description: "The initial accumulated value",
             rest: false,
-            type: ArgType.Number,
+            type: ArgType.String,
         },
     ],
-    experimental: true,
-    brackets: true,
+    output: ArgType.Unknown,
     async execute(ctx) {
         const code = this.data.fields[3] as IExtendedCompiledFunctionField
 
