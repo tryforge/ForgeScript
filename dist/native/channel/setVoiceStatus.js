@@ -1,7 +1,7 @@
 "use strict";
 /*
 * SPDX-License-Identifier: LGPL-3.0-or-later
-* Copyright © 2026 BotForge
+* Copyright © 2027 BotForge
 */
 Object.defineProperty(exports, "__esModule", { value: true });
 const discord_js_1 = require("discord.js");
@@ -23,7 +23,7 @@ exports.default = new structures_1.NativeFunction({
         },
         {
             name: "status",
-            description: "The new custom status, leave empty to clear",
+            description: "The new custom status, omit to clear",
             rest: false,
             type: structures_1.ArgType.String,
         },

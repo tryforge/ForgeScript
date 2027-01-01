@@ -1,7 +1,7 @@
 "use strict";
 /*
 * SPDX-License-Identifier: LGPL-3.0-or-later
-* Copyright © 2026 BotForge
+* Copyright © 2027 BotForge
 */
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.MyExtension = exports.RndManager = void 0;
@@ -14,8 +14,9 @@ class RndManager extends managers_1.BaseCommandManager {
 exports.RndManager = RndManager;
 // Just a ext test
 class MyExtension extends ForgeExtension_1.ForgeExtension {
-    description = "Some description";
     name = "UwU";
+    displayName = "UwU";
+    description = "Some description";
     version = "1.0.0";
     random;
     init(client) {

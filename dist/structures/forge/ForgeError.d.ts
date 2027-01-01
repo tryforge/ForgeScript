@@ -1,4 +1,4 @@
-import { CompiledFunction } from "../@internal/CompiledFunction";
+import type { CompiledFunction } from "../@internal/CompiledFunction";
 export type GetErrorArgs<T extends string> = T extends `${infer L}$${infer R}` ? [unknown, ...GetErrorArgs<R>] : [];
 export declare enum ErrorType {
     InvalidArgType = "Given value $1 for argument $2 is not of type $3",
@@ -8,11 +8,11 @@ export declare enum ErrorType {
     UnknownXName = "Unknown $1 with name $2",
     Custom = "$1",
     MissingApplicationCommandData = "An application command is missing data property ($1)",
-    ExtensionNotFound = "Extension $1 does not seem to be loaded but is being used.",
+    ExtensionNotFound = "Extension $1 does not seem to be loaded but is being used",
     MissingCommandType = "A command is missing its type ($1)",
     MissingCommandCode = "A command is missing its code ($1)",
-    UnsupportedExtensionVersion = "Extension $1 does not work for your ForgeScript version: $2",
-    RequiredExtension = "Extension $1 requires the next extension: $2 loaded to work",
+    UnsupportedExtensionVersion = "Extension $1 does not work for ForgeScript version $2",
+    RequiredExtension = "Extension $1 requires the extension $2 loaded to work",
     CompilerError = "$1 at $2:$3 ($4)"
 }
 export declare class ForgeError<T extends ErrorType = ErrorType> extends Error {

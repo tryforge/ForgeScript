@@ -1,6 +1,6 @@
 /*
 * SPDX-License-Identifier: LGPL-3.0-or-later
-* Copyright © 2026 BotForge
+* Copyright © 2027 BotForge
 */
 
 import { type BaseChannel, ChannelType, VoiceChannel } from "discord.js"
@@ -23,7 +23,7 @@ export default new NativeFunction({
         },
         {
             name: "status",
-            description: "The new custom status, leave empty to clear",
+            description: "The new custom status, omit to clear",
             rest: false,
             type: ArgType.String,
         },

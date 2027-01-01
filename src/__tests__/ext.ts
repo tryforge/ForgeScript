@@ -1,6 +1,6 @@
 /*
 * SPDX-License-Identifier: LGPL-3.0-or-later
-* Copyright © 2026 BotForge
+* Copyright © 2027 BotForge
 */
 
 import { join } from "node:path"
@@ -14,8 +14,9 @@ export class RndManager extends BaseCommandManager<{}> {
 
 // Just a ext test
 export class MyExtension extends ForgeExtension {
-    public description: string = "Some description"
     public name: string = "UwU"
+    public displayName: string = "UwU"
+    public description: string = "Some description"
     public version: string = "1.0.0"
 
     public random!: RndManager
