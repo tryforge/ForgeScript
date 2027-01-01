@@ -185,7 +185,7 @@ export declare class Context {
     private error;
     get getExtension(): {
         <B extends boolean>(name: string, required?: B): B extends true ? import("..").ForgeExtension : import("..").ForgeExtension | null;
-        <T extends ClassType, B extends boolean>(type: T | string, required?: B): B extends true ? ClassInstance<T> : ClassInstance<T> | null;
+        <T extends ClassType, B extends boolean>(type: T, required?: B): B extends true ? ClassInstance<T> : ClassInstance<T> | null;
     };
     cloneEmpty(): Context;
     /**

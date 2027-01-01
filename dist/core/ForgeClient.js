@@ -1,7 +1,7 @@
 "use strict";
 /*
 * SPDX-License-Identifier: LGPL-3.0-or-later
-* Copyright © 2026 BotForge
+* Copyright © 2027 BotForge
 */
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.ForgeClient = void 0;
@@ -11,6 +11,7 @@ const structures_1 = require("../structures");
 const _1 = require(".");
 const VoiceTracker_1 = require("../structures/trackers/VoiceTracker");
 const Interpreter_1 = require("./Interpreter");
+const package_json_1 = require("../../package.json");
 (0, discord_js_1.disableValidators)();
 class ForgeClient extends discord_js_1.Client {
     commands = new managers_1.NativeCommandManager(this);
@@ -23,16 +24,18 @@ class ForgeClient extends discord_js_1.Client {
     timeouts = new Map();
     intervals = new Map();
     globalVariables = {};
+    version = package_json_1.version;
     constructor(options) {
         super({
             partials: [
+                discord_js_1.Partials.User,
                 discord_js_1.Partials.Channel,
                 discord_js_1.Partials.GuildMember,
                 discord_js_1.Partials.GuildScheduledEvent,
                 discord_js_1.Partials.Message,
                 discord_js_1.Partials.Reaction,
                 discord_js_1.Partials.ThreadMember,
-                discord_js_1.Partials.User,
+                discord_js_1.Partials.SoundboardSound,
             ],
             ...options,
         });
@@ -50,9 +53,8 @@ class ForgeClient extends discord_js_1.Client {
             structures_1.Logger.deprecated("ForgeClient#useInviteSystem is deprecated and will be removed in future versions, please use ForgeClient#trackers#invites instead.");
         }
         if (this.options.extensions?.length) {
-            for (let i = 0, len = this.options.extensions.length; i < len; i++) {
-                this.options.extensions[i]["validateAndInit"](this);
-            }
+            for (const ext of this.options.extensions)
+                ext["validateAndInit"](this);
         }
         managers_1.FunctionManager.loadNative();
         managers_1.EventManager.loadNative();
@@ -75,21 +77,19 @@ class ForgeClient extends discord_js_1.Client {
         this.options.prefixes = raw.prefixes?.map((x) => _1.Compiler.compile(x)) ?? [];
     }
     getExtension(type, required) {
-        const finder = this.options.extensions?.find((x) => typeof type === "string" ? x.name === type : x instanceof type);
+        const finder = this.options.extensions?.find((x) => typeof type === "string"
+            ? (x.name === type || x.constructor.name === type)
+            : x instanceof type);
         if (!finder && required) {
-            throw new structures_1.ForgeError(null, structures_1.ErrorType.ExtensionNotFound, type.constructor.name);
+            throw new structures_1.ForgeError(null, structures_1.ErrorType.ExtensionNotFound, typeof type === "string" ? type : type.constructor.name);
         }
         return (finder ?? null);
     }
     get(key) {
         return this[key];
     }
-    get version() {
-        return require("../../package.json").version;
-    }
     async getPrefix(msg) {
-        for (let i = 0, len = this.options.prefixes.length; i < len; i++) {
-            const raw = this.options.prefixes[i];
+        for (const raw of this.options.prefixes) {
             const resolved = await Interpreter_1.Interpreter.run({
                 client: this,
                 command: null,
@@ -98,7 +98,9 @@ class ForgeClient extends discord_js_1.Client {
                 redirectErrorsToConsole: true,
                 doNotSend: true,
             });
-            if (resolved !== null && (this.options.prefixCaseInsensitive ? msg.content.toLowerCase().startsWith(resolved.toLowerCase()) : msg.content.startsWith(resolved))) {
+            if (resolved !== null && (this.options.prefixCaseInsensitive
+                ? msg.content.toLowerCase().startsWith(resolved.toLowerCase())
+                : msg.content.startsWith(resolved))) {
                 return resolved;
             }
         }
@@ -108,13 +110,12 @@ class ForgeClient extends discord_js_1.Client {
         return !!cmd.data.allowBots || (!!this.options.allowBots && cmd.data.allowBots === undefined);
     }
     /**
-     * Returns all available command managers
+     * Returns all available command managers.
      */
     get commandManagers() {
         const arr = new Array(this.commands);
         if (this.options.extensions?.length) {
-            for (let i = 0, len = this.options.extensions.length; i < len; i++) {
-                const ext = this.options.extensions[i];
+            for (const ext of this.options.extensions) {
                 const manager = ext.getCommandManager();
                 if (!manager)
                     continue;
@@ -123,11 +124,17 @@ class ForgeClient extends discord_js_1.Client {
         }
         return arr;
     }
-    login(token) {
-        return super.login(token ?? this.options.token).then(async (str) => {
-            await this.applicationCommands.registerGlobal();
-            return str;
-        });
+    async login(token) {
+        for (const ext of this.options.extensions ?? [])
+            await ext["runLogin"](this);
+        const str = await super.login(token ?? this.options.token);
+        await this.applicationCommands.registerGlobal();
+        return str;
+    }
+    async destroy() {
+        for (const ext of [...(this.options.extensions ?? [])].reverse())
+            await ext["runDestroy"](this);
+        await super.destroy();
     }
 }
 exports.ForgeClient = ForgeClient;

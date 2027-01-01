@@ -1,6 +1,6 @@
 /*
 * SPDX-License-Identifier: LGPL-3.0-or-later
-* Copyright © 2026 BotForge
+* Copyright © 2027 BotForge
 */
 
 import {
@@ -35,10 +35,11 @@ import {
     ErrorType,
     BaseCommand,
 } from "../structures"
+import type { WebSocket } from "ws"
 import { type IExtendedCompilationResult, Compiler } from "."
 import { VoiceTracker } from "../structures/trackers/VoiceTracker"
 import { Interpreter } from "./Interpreter"
-import type { WebSocket } from "ws"
+import { version } from "../../package.json"
 
 disableValidators()
 
@@ -143,20 +144,23 @@ export class ForgeClient extends Client<true> {
     public readonly websockets = new Map<number, WebSocket>()
     public readonly timeouts = new Map<string, globalThis.NodeJS.Timeout>()
     public readonly intervals = new Map<string, globalThis.NodeJS.Timeout>()
-    public readonly globalVariables: Record<string, string> = {};
+    public readonly globalVariables: Record<string, string> = {}
+
+    public readonly version = version;
 
     [x: PropertyKey]: unknown
 
     public constructor(options: IRawForgeClientOptions) {
         super({
             partials: [
+                Partials.User,
                 Partials.Channel,
                 Partials.GuildMember,
                 Partials.GuildScheduledEvent,
                 Partials.Message,
                 Partials.Reaction,
                 Partials.ThreadMember,
-                Partials.User,
+                Partials.SoundboardSound,
             ],
             ...options,
         })
@@ -180,9 +184,8 @@ export class ForgeClient extends Client<true> {
         }
 
         if (this.options.extensions?.length) {
-            for (let i = 0, len = this.options.extensions.length; i < len; i++) {
-                this.options.extensions[i]["validateAndInit"](this)
-            }
+            for (const ext of this.options.extensions)
+                ext["validateAndInit"](this)
         }
 
         FunctionManager.loadNative()
@@ -214,7 +217,7 @@ export class ForgeClient extends Client<true> {
         required?: B
     ): B extends true ? ForgeExtension : ForgeExtension | null
     public getExtension<T extends ClassType, B extends boolean>(
-        type: T | string,
+        type: T,
         required?: B
     ): B extends true ? ClassInstance<T> : ClassInstance<T> | null
     public getExtension<T extends ClassType, B extends boolean>(
@@ -222,26 +225,27 @@ export class ForgeClient extends Client<true> {
         required?: B
     ): B extends true ? ClassInstance<T> : ClassInstance<T> | null {
         const finder = this.options.extensions?.find((x) =>
-            typeof type === "string" ? x.name === type : x instanceof type
+            typeof type === "string"
+                ? (x.name === type || x.constructor.name === type)
+                : x instanceof type
         )
         if (!finder && required) {
-            throw new ForgeError(null, ErrorType.ExtensionNotFound, type.constructor.name)
+            throw new ForgeError(
+                null,
+                ErrorType.ExtensionNotFound,
+                typeof type === "string" ? type : type.constructor.name
+            )
         }
 
         return (finder ?? null) as ClassInstance<T>
     }
 
-    get<T>(key: string) {
+    public get<T>(key: string) {
         return this[key] as T
     }
 
-    public get version() {
-        return require("../../package.json").version as string
-    }
-
     public async getPrefix(msg: Message): Promise<string | null> {
-        for (let i = 0, len = this.options.prefixes.length; i < len; i++) {
-            const raw = this.options.prefixes[i]
+        for (const raw of this.options.prefixes) {
             const resolved = await Interpreter.run({
                 client: this,
                 command: null,
@@ -251,7 +255,11 @@ export class ForgeClient extends Client<true> {
                 doNotSend: true,
             })
 
-            if (resolved !== null && (this.options.prefixCaseInsensitive ? msg.content.toLowerCase().startsWith(resolved.toLowerCase()) : msg.content.startsWith(resolved))) {
+            if (resolved !== null && (
+                this.options.prefixCaseInsensitive
+                    ? msg.content.toLowerCase().startsWith(resolved.toLowerCase())
+                    : msg.content.startsWith(resolved)
+            )) {
                 return resolved
             }
         }
@@ -264,14 +272,13 @@ export class ForgeClient extends Client<true> {
     }
 
     /**
-     * Returns all available command managers
+     * Returns all available command managers.
      */
     public get commandManagers() {
         const arr = new Array<BaseCommandManager<unknown>>(this.commands)
 
         if (this.options.extensions?.length) {
-            for (let i = 0, len = this.options.extensions.length; i < len; i++) {
-                const ext = this.options.extensions[i]
+            for (const ext of this.options.extensions) {
                 const manager = ext.getCommandManager()
                 if (!manager) continue
                 arr.push(manager)
@@ -281,10 +288,18 @@ export class ForgeClient extends Client<true> {
         return arr
     }
 
-    override login(token?: string | undefined): Promise<string> {
-        return super.login(token ?? this.options.token).then(async (str) => {
-            await this.applicationCommands.registerGlobal()
-            return str
-        })
+    override async login(token?: string | undefined): Promise<string> {
+        for (const ext of this.options.extensions ?? [])
+            await ext["runLogin"](this)
+
+        const str = await super.login(token ?? this.options.token)
+        await this.applicationCommands.registerGlobal()
+        return str
+    }
+
+    override async destroy() {
+        for (const ext of [...(this.options.extensions ?? [])].reverse())
+            await ext["runDestroy"](this)
+        await super.destroy()
     }
 }
