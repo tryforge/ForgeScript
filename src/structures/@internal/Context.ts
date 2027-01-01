@@ -386,57 +386,52 @@ export class Context {
     /**
      * Fetches all emojis of the application.
      * @param once Whether to fetch only when the collection is empty.
-     * @returns 
      */
     public async fetchApplicationEmojis(once?: boolean) {
         const { emojis } = this.client.application
 
-        if (once && emojis.cache.size) {
+        if (once && emojis.cache.size)
             return emojis.cache
-        }
         return await emojis.fetch().catch(this.noop)
-    }
-
-    public setEnvironmentKey(name: string, value: unknown) {
-        return (this.#environment[name] = value)
     }
 
     public traverseDeleteEnvironmentKey(...keys: string[]) {
         let data = this.#environment
-        for (let i = 0, len = keys.length - 1; i < len; i++) {
-            const key = keys[i]
-            if (!(key in data))
+        for (const key of keys.slice(0, -1)) {
+            if (!Object.hasOwn(data, key))
                 return false
             data = data[key] as Record<string, unknown>
             if (typeof data !== "object" || data === null)
                 return false
         }
 
-        const key = keys[keys.length - 1]
+        const key = keys.at(-1)
+        if (key === undefined)
+            return false
+
         if (Array.isArray(data)) {
             const index = key.trim() ? Number(key) : NaN
-            return index >= -data.length && data.splice(index, 1).length > 0
+            return Number.isInteger(index) && (index >= -data.length) && (data.splice(index, 1).length > 0)
         }
         return Object.hasOwn(data, key) && delete data[key]
     }
 
     public traverseAddEnvironmentKey(value: unknown, ...keys: string[]) {
         let data = this.#environment
-        for (let i = 0, len = keys.length - 1; i < len; i++) {
-            const key = keys[i]
-            if (!(key in data))
+        for (const key of keys.slice(0, -1)) {
+            if (!Object.hasOwn(data, key))
                 return false
             data = data[key] as Record<string, unknown>
+            if (typeof data !== "object" || data === null)
+                return false
         }
 
-        const lastKey = keys[keys.length - 1]
+        const lastKey = keys.at(-1)
+        if (lastKey === undefined || lastKey === "__proto__")
+            return false
+
         data[lastKey] = value
-
         return true
-    }
-
-    public deleteEnvironmentKey(name: string) {
-        return delete this.#environment[name]
     }
 
     public static traverseGetValue(previous: object, ...args: string[]) {
@@ -451,6 +446,14 @@ export class Context {
         }
 
         return previous
+    }
+
+    public setEnvironmentKey(name: string, value: unknown) {
+        return (this.#environment[name] = value)
+    }
+
+    public deleteEnvironmentKey(name: string) {
+        return delete this.#environment[name]
     }
 
     public getEnvironmentKey(...args: string[]) {

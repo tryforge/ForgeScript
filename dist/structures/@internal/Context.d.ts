@@ -144,14 +144,13 @@ export declare class Context {
     /**
      * Fetches all emojis of the application.
      * @param once Whether to fetch only when the collection is empty.
-     * @returns
      */
     fetchApplicationEmojis(once?: boolean): Promise<void | import("discord.js").Collection<string, import("discord.js").ApplicationEmoji>>;
-    setEnvironmentKey(name: string, value: unknown): unknown;
     traverseDeleteEnvironmentKey(...keys: string[]): boolean;
     traverseAddEnvironmentKey(value: unknown, ...keys: string[]): boolean;
-    deleteEnvironmentKey(name: string): boolean;
     static traverseGetValue(previous: object, ...args: string[]): object | undefined;
+    setEnvironmentKey(name: string, value: unknown): unknown;
+    deleteEnvironmentKey(name: string): boolean;
     getEnvironmentKey(...args: string[]): object | undefined;
     getKeyword(name: string): unknown;
     deleteKeyword(name: string): boolean;
