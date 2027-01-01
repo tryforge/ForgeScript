@@ -15,25 +15,28 @@ exports.default = new structures_1.NativeFunction({
         {
             name: "number",
             description: "The target number for conversion",
-            type: structures_1.ArgType.String,
             rest: false,
             required: true,
+            type: structures_1.ArgType.String,
         },
         {
             name: "to",
             description: "The target base",
-            type: structures_1.ArgType.Number,
             rest: false,
             required: true,
+            type: structures_1.ArgType.Number,
         },
         {
             name: "from",
             description: "The source base",
-            type: structures_1.ArgType.Number,
             rest: false,
+            type: structures_1.ArgType.Number,
         },
     ],
-    output: structures_1.ArgType.Number,
+    output: [
+        structures_1.ArgType.Number,
+        structures_1.ArgType.String
+    ],
     execute(ctx, [n, to, from]) {
         return this.success(parseInt(n, from ?? 10).toString(to));
     },

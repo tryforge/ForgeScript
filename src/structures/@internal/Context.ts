@@ -408,12 +408,16 @@ export class Context {
             if (!(key in data))
                 return false
             data = data[key] as Record<string, unknown>
+            if (typeof data !== "object" || data === null)
+                return false
         }
 
         const key = keys[keys.length - 1]
-        if (Array.isArray(data))
-            return data.splice(Number(key), 1)
-        return delete data[key]
+        if (Array.isArray(data)) {
+            const index = key.trim() ? Number(key) : NaN
+            return index >= -data.length && data.splice(index, 1).length > 0
+        }
+        return Object.hasOwn(data, key) && delete data[key]
     }
 
     public traverseAddEnvironmentKey(value: unknown, ...keys: string[]) {

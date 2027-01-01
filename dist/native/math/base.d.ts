@@ -2,20 +2,20 @@ import { ArgType, NativeFunction } from "../../structures";
 declare const _default: NativeFunction<[{
     name: string;
     description: string;
+    rest: false;
+    required: true;
     type: ArgType.String;
-    rest: false;
-    required: true;
 }, {
     name: string;
     description: string;
-    type: ArgType.Number;
     rest: false;
     required: true;
+    type: ArgType.Number;
 }, {
     name: string;
     description: string;
-    type: ArgType.Number;
     rest: false;
+    type: ArgType.Number;
 }], true, true>;
 export default _default;
 //# sourceMappingURL=base.d.ts.map

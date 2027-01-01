@@ -5,7 +5,7 @@
 
 import { ArgType, NativeFunction } from "../../structures"
 
-const MathRegex = /[^0-9%\-+./*\t\n\s()<>]/
+const MathRegex = /[^0-9%\-+./*\t\n\s()]/
 
 export default new NativeFunction({
     name: "$math",
@@ -18,8 +18,8 @@ export default new NativeFunction({
             name: "expr",
             description: "The math expression to run",
             rest: false,
-            type: ArgType.String,
             required: true,
+            type: ArgType.String,
         },
     ],
     output: ArgType.Number,
