@@ -15,7 +15,6 @@ exports.RndManager = RndManager;
 // Just a ext test
 class MyExtension extends ForgeExtension_1.ForgeExtension {
     name = "UwU";
-    displayName = "UwU";
     description = "Some description";
     version = "1.0.0";
     random;

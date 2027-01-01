@@ -50,7 +50,7 @@ class ForgeExtension {
      * The custom {@link Logger} for this extension.
      */
     get logger() {
-        const tag = `[${this.displayName}]`;
+        const tag = `[${this.constructor.name}]`;
         return {
             info: (...args) => Logger_1.Logger.info(tag, ...args),
             warn: (...args) => Logger_1.Logger.warn(tag, ...args),

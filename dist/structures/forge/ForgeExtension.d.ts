@@ -9,10 +9,6 @@ export declare abstract class ForgeExtension {
      */
     abstract name: string;
     /**
-     * The display name of this extension, e.g. `ForgeDB`.
-     */
-    abstract displayName: string;
-    /**
      * The short description of this extension.
      */
     abstract description: string;

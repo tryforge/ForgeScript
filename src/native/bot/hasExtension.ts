@@ -23,7 +23,7 @@ export default new NativeFunction({
     output: ArgType.Boolean,
     execute(ctx, [ext]) {
         return this.success(
-            !!ctx.client.options.extensions?.some((x) => x.name === ext || x.displayName === ext)
+            !!ctx.client.options.extensions?.some((x) => x.name === ext || x.constructor.name === ext)
         )
     },
 })

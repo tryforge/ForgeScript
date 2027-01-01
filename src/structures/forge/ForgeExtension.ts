@@ -19,10 +19,6 @@ export abstract class ForgeExtension {
      */
     public abstract name: string
     /**
-     * The display name of this extension, e.g. `ForgeDB`.
-     */
-    public abstract displayName: string
-    /**
      * The short description of this extension.
      */
     public abstract description: string
@@ -81,7 +77,7 @@ export abstract class ForgeExtension {
      * The custom {@link Logger} for this extension.
      */
     protected get logger() {
-        const tag = `[${this.displayName}]`
+        const tag = `[${this.constructor.name}]`
         return {
             info: (...args: unknown[]) => Logger.info(tag, ...args),
             warn: (...args: unknown[]) => Logger.warn(tag, ...args),

@@ -217,7 +217,7 @@ export class ForgeClient extends Client<true> {
         required?: B
     ): B extends true ? ForgeExtension : ForgeExtension | null
     public getExtension<T extends ClassType, B extends boolean>(
-        type: T | string,
+        type: T,
         required?: B
     ): B extends true ? ClassInstance<T> : ClassInstance<T> | null
     public getExtension<T extends ClassType, B extends boolean>(
@@ -225,13 +225,15 @@ export class ForgeClient extends Client<true> {
         required?: B
     ): B extends true ? ClassInstance<T> : ClassInstance<T> | null {
         const finder = this.options.extensions?.find((x) =>
-            typeof type === "string" ? x.name === type : x instanceof type
+            typeof type === "string"
+                ? (x.name === type || x.constructor.name === type)
+                : x instanceof type
         )
         if (!finder && required) {
             throw new ForgeError(
                 null,
                 ErrorType.ExtensionNotFound,
-                typeof type === "string" ? type : type.name
+                typeof type === "string" ? type : type.constructor.name
             )
         }
 

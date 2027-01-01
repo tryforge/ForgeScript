@@ -15,7 +15,6 @@ export class RndManager extends BaseCommandManager<{}> {
 // Just a ext test
 export class MyExtension extends ForgeExtension {
     public name: string = "UwU"
-    public displayName: string = "UwU"
     public description: string = "Some description"
     public version: string = "1.0.0"
 
