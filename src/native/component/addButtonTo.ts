@@ -1,6 +1,6 @@
 /*
 * SPDX-License-Identifier: LGPL-3.0-or-later
-* Copyright © 2026 BotForge
+* Copyright © 2027 BotForge
 */
 
 import { ActionRowBuilder, ButtonBuilder, ButtonStyle, createComponentBuilder } from "discord.js"
@@ -31,7 +31,7 @@ export default new NativeFunction({
         },
         {
             name: "custom ID",
-            description: "The custom id for this component",
+            description: "The custom id or URL for this component",
             rest: false,
             type: ArgType.String,
             required: true,
@@ -81,12 +81,12 @@ export default new NativeFunction({
             if (emoji) btn.setEmoji(emoji)
         }
 
-        const components = m.components.map(x => createComponentBuilder(x.toJSON()))
+        const components = m.components.map((x) => createComponentBuilder(x.toJSON()))
         const comp = components.at(-1)
         if (comp instanceof ActionRowBuilder) comp.addComponents(btn)
 
         return this.success(
-            !!(await m.edit({ components: components.map(x => x.toJSON()) }).catch(ctx.noop))
+            !!(await m.edit({ components: components.map((x) => x.toJSON()) }).catch(ctx.noop))
         )
     },
 })

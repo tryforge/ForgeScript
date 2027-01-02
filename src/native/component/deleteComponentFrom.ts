@@ -1,6 +1,6 @@
 /*
 * SPDX-License-Identifier: LGPL-3.0-or-later
-* Copyright © 2026 BotForge
+* Copyright © 2027 BotForge
 */
 
 import { ActionRow, ActionRowBuilder, ButtonBuilder, MessageActionRowComponent } from "discord.js"
@@ -11,6 +11,7 @@ export default new NativeFunction({
     version: "1.5.0",
     description: "Deletes a message component with given custom id from a message",
     brackets: true,
+    unwrap: true,
     args: [
         {
             name: "channel ID",
@@ -36,9 +37,8 @@ export default new NativeFunction({
         },
     ],
     output: ArgType.Boolean,
-    unwrap: true,
     async execute(ctx, [, m, id]) {
-        const components = m.components.map(x => ActionRowBuilder.from(x as ActionRow<MessageActionRowComponent>))
+        const components = m.components.map((x) => ActionRowBuilder.from(x as ActionRow<MessageActionRowComponent>))
 
         for (let i = 0, len = components.length; i < len; i++) {
             const comp = components[i]

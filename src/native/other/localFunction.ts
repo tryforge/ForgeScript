@@ -1,6 +1,6 @@
 /*
 * SPDX-License-Identifier: LGPL-3.0-or-later
-* Copyright © 2026 BotForge
+* Copyright © 2027 BotForge
 */
 
 import { IExtendedCompiledFunctionField } from "../../structures"
@@ -38,8 +38,8 @@ export default new NativeFunction({
     async execute(ctx) {
         const code = this.data.fields[1] as IExtendedCompiledFunctionField
 
-        const { args, return: rt } = await this["resolveMultipleArgs"](ctx, 0, 2)
-        if (!this["isValidReturnType"](rt)) return rt
+        const { args, return: rt } = await this.resolveMultipleArgs(ctx, 0, 2)
+        if (!this.isValidReturnType(rt)) return rt
         const [name, params] = args
 
         ctx.setLocalFunction(name, {

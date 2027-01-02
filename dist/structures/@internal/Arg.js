@@ -1,7 +1,7 @@
 "use strict";
 /*
 * SPDX-License-Identifier: LGPL-3.0-or-later
-* Copyright © 2026 BotForge
+* Copyright © 2027 BotForge
 */
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.Arg = void 0;
@@ -589,7 +589,8 @@ class Arg {
             description: desc,
             rest: true,
             required,
-            type: NativeFunction_1.ArgType.Attachment
+            type: NativeFunction_1.ArgType.Attachment,
+            pointer: 1
         });
     }
     static optionalAttachment(name = "attachment", desc = "The attachment to use") {
@@ -597,7 +598,8 @@ class Arg {
             name,
             description: desc,
             rest: false,
-            type: NativeFunction_1.ArgType.Attachment
+            type: NativeFunction_1.ArgType.Attachment,
+            pointer: 1
         });
     }
     static requiredAttachment(name = "attachment", desc = "The attachment to use") {
@@ -606,7 +608,8 @@ class Arg {
             description: desc,
             rest: false,
             required: true,
-            type: NativeFunction_1.ArgType.Attachment
+            type: NativeFunction_1.ArgType.Attachment,
+            pointer: 1
         });
     }
     static optionalBigInt(name = "bigint", desc = "The bigint to use") {
@@ -928,6 +931,58 @@ class Arg {
             pointerProperty: "guild",
             rest: false,
             type: NativeFunction_1.ArgType.RoleOrUser
+        });
+    }
+    static requiredApplicationCommand(name = "command ID", desc = "The application command to use") {
+        return Arg.create({
+            name,
+            description: desc,
+            rest: false,
+            required: true,
+            type: NativeFunction_1.ArgType.ApplicationCommand
+        });
+    }
+    static restApplicationCommand(name = "command IDs", desc = "The application commands to use", required = false) {
+        return Arg.create({
+            name,
+            description: desc,
+            rest: true,
+            required,
+            type: NativeFunction_1.ArgType.ApplicationCommand
+        });
+    }
+    static optionalApplicationCommand(name = "command ID", desc = "The application command to use") {
+        return Arg.create({
+            name,
+            description: desc,
+            rest: false,
+            type: NativeFunction_1.ArgType.ApplicationCommand
+        });
+    }
+    static requiredFile(name = "file", desc = "The file to use") {
+        return Arg.create({
+            name,
+            description: desc,
+            rest: false,
+            required: true,
+            type: NativeFunction_1.ArgType.File
+        });
+    }
+    static restFile(name = "files", desc = "The files to use", required = false) {
+        return Arg.create({
+            name,
+            description: desc,
+            rest: true,
+            required,
+            type: NativeFunction_1.ArgType.File
+        });
+    }
+    static optionalFile(name = "file", desc = "The file to use") {
+        return Arg.create({
+            name,
+            description: desc,
+            rest: false,
+            type: NativeFunction_1.ArgType.File
         });
     }
     static create(opts) {

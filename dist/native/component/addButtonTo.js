@@ -1,7 +1,7 @@
 "use strict";
 /*
 * SPDX-License-Identifier: LGPL-3.0-or-later
-* Copyright © 2026 BotForge
+* Copyright © 2027 BotForge
 */
 Object.defineProperty(exports, "__esModule", { value: true });
 const discord_js_1 = require("discord.js");
@@ -31,7 +31,7 @@ exports.default = new structures_1.NativeFunction({
         },
         {
             name: "custom ID",
-            description: "The custom id for this component",
+            description: "The custom id or URL for this component",
             rest: false,
             type: structures_1.ArgType.String,
             required: true,
@@ -81,11 +81,11 @@ exports.default = new structures_1.NativeFunction({
             if (emoji)
                 btn.setEmoji(emoji);
         }
-        const components = m.components.map(x => (0, discord_js_1.createComponentBuilder)(x.toJSON()));
+        const components = m.components.map((x) => (0, discord_js_1.createComponentBuilder)(x.toJSON()));
         const comp = components.at(-1);
         if (comp instanceof discord_js_1.ActionRowBuilder)
             comp.addComponents(btn);
-        return this.success(!!(await m.edit({ components: components.map(x => x.toJSON()) }).catch(ctx.noop)));
+        return this.success(!!(await m.edit({ components: components.map((x) => x.toJSON()) }).catch(ctx.noop)));
     },
 });
 //# sourceMappingURL=addButtonTo.js.map

@@ -1,7 +1,7 @@
 "use strict";
 /*
 * SPDX-License-Identifier: LGPL-3.0-or-later
-* Copyright © 2026 BotForge
+* Copyright © 2027 BotForge
 */
 Object.defineProperty(exports, "__esModule", { value: true });
 const discord_js_1 = require("discord.js");
@@ -30,14 +30,19 @@ exports.default = new structures_1.NativeFunction({
         },
     ],
     execute(ctx, [spacing, divider]) {
+        if ((0, components_1.isInsideExclusiveComponent)(ctx))
+            return this.success();
         (0, components_1.addActionRow)(ctx);
         const comp = ctx.container.components.at(-1);
+        const item = ctx.component.collapsible?.item;
         const sep = new discord_js_1.SeparatorBuilder();
         if (spacing)
             sep.setSpacing(spacing);
         if (divider === false)
             sep.setDivider(false);
-        if (comp instanceof discord_js_1.ContainerBuilder && ctx.container.isInside(discord_js_1.ComponentType.Container))
+        if (item)
+            item.addSeparatorComponents(sep);
+        else if (comp instanceof discord_js_1.ContainerBuilder && ctx.container.isInside(discord_js_1.ComponentType.Container))
             comp.addSeparatorComponents(sep);
         else
             ctx.container.components.push(sep);

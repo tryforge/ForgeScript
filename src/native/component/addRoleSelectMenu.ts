@@ -1,6 +1,6 @@
 /*
 * SPDX-License-Identifier: LGPL-3.0-or-later
-* Copyright © 2026 BotForge
+* Copyright © 2027 BotForge
 */
 
 import { ComponentType, RoleSelectMenuBuilder } from "discord.js"
@@ -52,7 +52,7 @@ export default new NativeFunction({
             type: ArgType.Boolean,
         },
     ],
-    execute(ctx, [ id, placeholder, min, max, disabled, required ]) {
+    execute(ctx, [id, placeholder, min, max, disabled, required]) {
         const menu = new RoleSelectMenuBuilder()
             .setDisabled(disabled || false)
             .setRequired(required || false)

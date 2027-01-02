@@ -1,9 +1,9 @@
 /*
 * SPDX-License-Identifier: LGPL-3.0-or-later
-* Copyright © 2026 BotForge
+* Copyright © 2027 BotForge
 */
 
-import {
+import type {
     AutoModerationRule,
     Channel,
     Entitlement,
@@ -20,19 +20,29 @@ import {
     PartialSoundboardSound,
     PollAnswer,
     Presence,
+    ReadonlyCollection,
     Role,
     SoundboardSound,
     StageInstance,
     Sticker,
     Subscription,
     User,
+    VoiceChannel,
     VoiceChannelEffect,
     VoiceServerUpdateData,
     VoiceState
 } from "discord.js"
-import { IExtendedCompilationResult } from "."
-import { Sendable, BaseCommand, Context, Logger, Container, Return, ILocalFunctionData } from "../structures"
-import { ForgeClient } from "./ForgeClient"
+import {
+    Context,
+    Logger,
+    Return,
+    type BaseCommand,
+    type Container,
+    type ILocalFunctionData,
+    type Sendable
+} from "../structures"
+import type { IExtendedCompilationResult } from "."
+import type { ForgeClient } from "./ForgeClient"
 
 export interface IStates {
     message: Message
@@ -58,6 +68,7 @@ export interface IStates {
     automodRule: AutoModerationRule
     soundboardSound: SoundboardSound | PartialSoundboardSound
     subscription: Subscription
+    voiceChannels: ReadonlyCollection<string, VoiceChannel>
 }
 
 export type States = {
@@ -84,12 +95,12 @@ export interface IRunnable {
      * The context this code will run in
      */
     obj: Sendable
-    
+
     /**
      * The command used for this execution
      */
     command: BaseCommand<unknown> | null
-    
+
     /**
      * Whether to suppress sending the response to discord.
      */
@@ -109,6 +120,11 @@ export interface IRunnable {
      * Whether to suppress errors from being sent to discord, and be sent to console instead
      */
     redirectErrorsToConsole?: boolean
+
+    /**
+     * The code to run when an error is redirected to console, set by $suppressErrors
+     */
+    errorCode?: (ctx: Context, error: string) => Promise<Return>
 
     /**
      * The old and new states of an event
@@ -156,7 +172,7 @@ export class Interpreter {
                 const { guildIDs, userIDs } = runtime.client.options.restrictions
                 const guildID = ctx.guild?.id
                 const authorID = ctx.user?.id
-    
+
                 if (userIDs?.length && authorID && !userIDs.includes(authorID)) return null
                 else if (guildIDs?.length && guildID && !guildIDs.includes(guildID)) return null
             }
@@ -185,8 +201,8 @@ export class Interpreter {
                 }
 
                 return null
-            }            
-            
+            }
+
             content = runtime.data.resolve(args)
         }
 

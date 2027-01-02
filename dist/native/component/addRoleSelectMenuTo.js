@@ -1,7 +1,7 @@
 "use strict";
 /*
 * SPDX-License-Identifier: LGPL-3.0-or-later
-* Copyright © 2026 BotForge
+* Copyright © 2027 BotForge
 */
 Object.defineProperty(exports, "__esModule", { value: true });
 const discord_js_1 = require("discord.js");
@@ -79,9 +79,9 @@ exports.default = new structures_1.NativeFunction({
             menu.setMinValues(min);
         if (max)
             menu.setMaxValues(max);
-        const components = m.components.map(x => (0, discord_js_1.createComponentBuilder)(x.toJSON()));
+        const components = m.components.map((x) => (0, discord_js_1.createComponentBuilder)(x.toJSON()));
         components.push(new discord_js_1.ActionRowBuilder().addComponents(menu));
-        return this.success(!!(await m.edit({ components: components.map(x => x.toJSON()) }).catch(ctx.noop)));
+        return this.success(!!(await m.edit({ components: components.map((x) => x.toJSON()) }).catch(ctx.noop)));
     }
 });
 //# sourceMappingURL=addRoleSelectMenuTo.js.map

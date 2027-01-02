@@ -1,7 +1,7 @@
 "use strict";
 /*
 * SPDX-License-Identifier: LGPL-3.0-or-later
-* Copyright © 2026 BotForge
+* Copyright © 2027 BotForge
 */
 var __importDefault = (this && this.__importDefault) || function (mod) {
     return (mod && mod.__esModule) ? mod : { "default": mod };
@@ -48,6 +48,7 @@ class Context {
     invite = {};
     scheduledEvent = {};
     component = {};
+    messageSearch = {};
     timezone = "UTC";
     calendar;
     permissionOverwrites;
@@ -185,10 +186,19 @@ class Context {
         // Call the callback.
         return cb(unwrap.value);
     }
-    alert(content) {
+    async alert(content) {
         if (this.runtime.redirectErrorsToConsole) {
-            Logger_1.Logger.error(content);
-            return Promise.resolve();
+            this.noop(content);
+            if (!this.runtime.errorCode)
+                return;
+            this.container.reset();
+            const rt = await this.runtime.errorCode(this, content);
+            if (rt.error)
+                this.noop(rt.value);
+            if (!rt.success)
+                return;
+            this.container.content = rt.value;
+            return this.container.send(this.obj);
         }
         this.container.reset();
         return this.container.send(this.obj, content);
@@ -221,55 +231,58 @@ class Context {
     clearInviteOptions() {
         this.invite = {};
     }
+    clearMessageSearchOptions() {
+        this.messageSearch = {};
+    }
     /**
      * Fetches all emojis of the application.
      * @param once Whether to fetch only when the collection is empty.
-     * @returns
      */
     async fetchApplicationEmojis(once) {
         const { emojis } = this.client.application;
-        if (once && emojis.cache.size) {
+        if (once && emojis.cache.size)
             return emojis.cache;
-        }
         return await emojis.fetch().catch(this.noop);
-    }
-    setEnvironmentKey(name, value) {
-        return (this.#environment[name] = value);
     }
     traverseDeleteEnvironmentKey(...keys) {
         let data = this.#environment;
-        for (let i = 0, len = keys.length - 1; i < len; i++) {
-            const key = keys[i];
-            if (!(key in data))
+        for (const key of keys.slice(0, -1)) {
+            if (!Object.hasOwn(data, key))
                 return false;
             data = data[key];
+            if (typeof data !== "object" || data === null)
+                return false;
         }
-        const key = keys[keys.length - 1];
-        if (Array.isArray(data))
-            return data.splice(Number(key), 1);
-        return delete data[key];
+        const key = keys.at(-1);
+        if (key === undefined)
+            return false;
+        if (Array.isArray(data)) {
+            const index = key.trim() ? Number(key) : NaN;
+            return Number.isInteger(index) && (index >= -data.length) && (data.splice(index, 1).length > 0);
+        }
+        return Object.hasOwn(data, key) && delete data[key];
     }
     traverseAddEnvironmentKey(value, ...keys) {
         let data = this.#environment;
-        for (let i = 0, len = keys.length - 1; i < len; i++) {
-            const key = keys[i];
-            if (!(key in data))
+        for (const key of keys.slice(0, -1)) {
+            if (!Object.hasOwn(data, key))
                 return false;
             data = data[key];
+            if (typeof data !== "object" || data === null)
+                return false;
         }
-        const lastKey = keys[keys.length - 1];
+        const lastKey = keys.at(-1);
+        if (lastKey === undefined || lastKey === "__proto__")
+            return false;
         data[lastKey] = value;
         return true;
-    }
-    deleteEnvironmentKey(name) {
-        return delete this.#environment[name];
     }
     static traverseGetValue(previous, ...args) {
         if (!previous)
             return previous;
         for (let i = 0, len = args.length; i < len; i++) {
             const key = args[i];
-            if (!(key in previous))
+            if (key in Object.prototype && !Object.hasOwn(previous, key))
                 return;
             previous = previous[key];
             if (typeof previous !== "object" || previous === null)
@@ -277,11 +290,17 @@ class Context {
         }
         return previous;
     }
+    setEnvironmentKey(name, value) {
+        return (this.#environment[name] = value);
+    }
+    deleteEnvironmentKey(name) {
+        return delete this.#environment[name];
+    }
     getEnvironmentKey(...args) {
         return Context.traverseGetValue(this.#environment, ...args);
     }
     getKeyword(name) {
-        return this.#keywords[name];
+        return Object.hasOwn(this.#keywords, name) ? this.#keywords[name] : undefined;
     }
     deleteKeyword(name) {
         return delete this.#keywords[name];
@@ -290,10 +309,10 @@ class Context {
         return (this.#keywords[name] = value);
     }
     hasKeyword(name) {
-        return name in this.#keywords;
+        return Object.hasOwn(this.#keywords, name);
     }
     getLocalFunction(name) {
-        return this.#localFunctions[name];
+        return Object.hasOwn(this.#localFunctions, name) ? this.#localFunctions[name] : undefined;
     }
     deleteLocalFunction(name) {
         return delete this.#localFunctions[name];

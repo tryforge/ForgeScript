@@ -1,7 +1,7 @@
 "use strict";
 /*
 * SPDX-License-Identifier: LGPL-3.0-or-later
-* Copyright © 2026 BotForge
+* Copyright © 2027 BotForge
 */
 Object.defineProperty(exports, "__esModule", { value: true });
 const structures_1 = require("../../structures");
@@ -34,15 +34,15 @@ exports.default = new structures_1.NativeFunction({
     ],
     async execute(ctx) {
         const code = this.data.fields[0];
-        const { args, return: rt } = await this["resolveMultipleArgs"](ctx, 1, 2);
-        if (!this["isValidReturnType"](rt))
+        const { args, return: rt } = await this.resolveMultipleArgs(ctx, 1, 2);
+        if (!this.isValidReturnType(rt))
             return rt;
         const [time, name] = args;
         const c = ctx.clone(ctx.cloneRuntime());
         const data = setTimeout(async () => {
             if (name && ctx.client.timeouts.get(name) === data)
                 ctx.client.timeouts.delete(name);
-            const result = await this["resolveCode"](c, code).catch(ctx.noop);
+            const result = await this.resolveCode(c, code).catch(ctx.noop);
             if (result?.error)
                 ctx.noop(result.value);
         }, time || undefined);

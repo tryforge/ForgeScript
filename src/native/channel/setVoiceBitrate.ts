@@ -1,9 +1,9 @@
 /*
 * SPDX-License-Identifier: LGPL-3.0-or-later
-* Copyright © 2026 BotForge
+* Copyright © 2027 BotForge
 */
 
-import type { BaseChannel, VoiceChannel } from "discord.js"
+import type { BaseChannel, VoiceBasedChannel } from "discord.js"
 import { ArgType, NativeFunction } from "../../structures"
 
 export default new NativeFunction({
@@ -39,7 +39,7 @@ export default new NativeFunction({
     output: ArgType.Boolean,
     async execute(ctx, [channel, bitrate, reason]) {
         return this.success(
-            !!(await (channel as VoiceChannel).setBitrate(bitrate, reason || ctx.reason).catch(ctx.noop))
+            !!(await (channel as VoiceBasedChannel).setBitrate(bitrate, reason || ctx.reason).catch(ctx.noop))
         )
     },
 })

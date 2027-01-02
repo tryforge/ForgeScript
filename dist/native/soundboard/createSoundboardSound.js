@@ -1,7 +1,7 @@
 "use strict";
 /*
 * SPDX-License-Identifier: LGPL-3.0-or-later
-* Copyright © 2026 BotForge
+* Copyright © 2027 BotForge
 */
 Object.defineProperty(exports, "__esModule", { value: true });
 const structures_1 = require("../../structures");
@@ -69,7 +69,7 @@ exports.default = new structures_1.NativeFunction({
             file: soundFile,
             emojiId: parsed?.id || undefined,
             emojiName: parsed?.id ? undefined : parsed?.name || undefined,
-            volume: typeof (volume) === "number" ? volume : undefined,
+            volume: typeof volume === "number" ? volume : undefined,
             reason: reason || ctx.reason
         }).catch(ctx.noop);
         return this.success(sound?.soundId);

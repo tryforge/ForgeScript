@@ -1,6 +1,6 @@
 /*
 * SPDX-License-Identifier: LGPL-3.0-or-later
-* Copyright © 2026 BotForge
+* Copyright © 2027 BotForge
 */
 
 import { ArgType, IExtendedCompiledFunctionField, NativeFunction } from "../../structures"
@@ -9,8 +9,9 @@ export default new NativeFunction({
     name: "$arrayReduce",
     version: "1.0.0",
     description: "Reduces an array of elements and returns the result",
+    brackets: true,
     unwrap: false,
-    output: ArgType.Number,
+    experimental: true,
     args: [
         {
             name: "name",
@@ -44,16 +45,15 @@ export default new NativeFunction({
             name: "default value",
             description: "The initial accumulated value",
             rest: false,
-            type: ArgType.Number,
+            type: ArgType.String,
         },
     ],
-    experimental: true,
-    brackets: true,
+    output: ArgType.Unknown,
     async execute(ctx) {
         const code = this.data.fields[3] as IExtendedCompiledFunctionField
 
-        const { args, return: rt } = await this["resolveMultipleArgs"](ctx, 0, 1, 2, 4)
-        if (!this["isValidReturnType"](rt)) return rt
+        const { args, return: rt } = await this.resolveMultipleArgs(ctx, 0, 1, 2, 4)
+        if (!this.isValidReturnType(rt)) return rt
         const [name, variable, otherVariable, defaultValue] = args
 
         const arr = ctx.getEnvironmentKey(name)
@@ -64,11 +64,11 @@ export default new NativeFunction({
             for (let i = 0, len = arr.length; i < len; i++) {
                 const el = arr[i]
                 ctx.setEnvironmentKey(otherVariable, el)
-                const rt = await this["resolveCode"](ctx, code)
+                const rt = await this.resolveCode(ctx, code)
 
                 if (rt.return) {
                     ctx.setEnvironmentKey(variable, rt.value)
-                } else if (!this["isValidReturnType"](rt)) return rt
+                } else if (!this.isValidReturnType(rt)) return rt
             }
         }
 

@@ -1,6 +1,6 @@
 /*
 * SPDX-License-Identifier: LGPL-3.0-or-later
-* Copyright © 2026 BotForge
+* Copyright © 2027 BotForge
 */
 
 import { ClientEvents, Interaction } from "discord.js"
@@ -25,7 +25,8 @@ export const COMMAND_INTERACTION_TYPES = [
     "channelSelectMenu",
     "mentionableSelectMenu",
     "activityCommand",
-    "messageComponent"
+    "messageComponent",
+    "overflowMenu"
 ] as const
 
 export type CommandInteractionTypes = (typeof COMMAND_INTERACTION_TYPES)[number]
@@ -230,7 +231,8 @@ export class BaseCommand<T> {
                             (type === "userContextMenu" && i.isUserContextMenuCommand()) ||
                             (type === "messageContextMenu" && i.isMessageContextMenuCommand()) ||
                             (type === "activityCommand" && i.isPrimaryEntryPointCommand()) ||
-                            (type === "messageComponent" && i.isMessageComponent())
+                            (type === "messageComponent" && i.isMessageComponent()) ||
+                            (type === "overflowMenu" && i.isMenuActionItem())
                     )
                 )
             )

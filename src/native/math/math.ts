@@ -1,11 +1,11 @@
 /*
 * SPDX-License-Identifier: LGPL-3.0-or-later
-* Copyright © 2026 BotForge
+* Copyright © 2027 BotForge
 */
 
 import { ArgType, NativeFunction } from "../../structures"
 
-const MathRegex = /[^0-9%\-+./*\t\n\s()<>]/
+const MathRegex = /[^0-9%\-+./*\t\n\s()]/
 
 export default new NativeFunction({
     name: "$math",
@@ -18,8 +18,8 @@ export default new NativeFunction({
             name: "expr",
             description: "The math expression to run",
             rest: false,
-            type: ArgType.String,
             required: true,
+            type: ArgType.String,
         },
     ],
     output: ArgType.Number,

@@ -1,6 +1,6 @@
 /*
 * SPDX-License-Identifier: LGPL-3.0-or-later
-* Copyright © 2026 BotForge
+* Copyright © 2027 BotForge
 */
 
 import { ArgType, NativeFunction } from "../../structures"
@@ -15,25 +15,28 @@ export default new NativeFunction({
         {
             name: "number",
             description: "The target number for conversion",
-            type: ArgType.String,
             rest: false,
             required: true,
+            type: ArgType.String,
         },
         {
             name: "to",
             description: "The target base",
-            type: ArgType.Number,
             rest: false,
             required: true,
+            type: ArgType.Number,
         },
         {
             name: "from",
             description: "The source base",
-            type: ArgType.Number,
             rest: false,
+            type: ArgType.Number,
         },
     ],
-    output: ArgType.Number,
+    output: [
+        ArgType.Number,
+        ArgType.String
+    ],
     execute(ctx, [n, to, from]) {
         return this.success(parseInt(n, from ?? 10).toString(to))
     },

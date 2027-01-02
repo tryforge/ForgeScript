@@ -1,6 +1,6 @@
 /*
 * SPDX-License-Identifier: LGPL-3.0-or-later
-* Copyright © 2026 BotForge
+* Copyright © 2027 BotForge
 */
 
 import {
@@ -39,11 +39,11 @@ export default new NativeFunction({
         const code = this.data.fields[1] as IExtendedCompiledFunctionField
 
         for (;;) {
-            const cond = await this["resolveCondition"](ctx, condition)
-            if (!this["isValidReturnType"](cond)) return cond
+            const cond = await this.resolveCondition(ctx, condition)
+            if (!this.isValidReturnType(cond)) return cond
             else if (!cond.value) break
 
-            const exec = await this["resolveCode"](ctx, code)
+            const exec = await this.resolveCode(ctx, code)
             if (exec.success || exec.continue) continue
             else if (exec.break) break
             else return exec

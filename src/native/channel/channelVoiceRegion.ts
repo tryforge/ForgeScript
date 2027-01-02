@@ -1,9 +1,9 @@
 /*
 * SPDX-License-Identifier: LGPL-3.0-or-later
-* Copyright © 2026 BotForge
+* Copyright © 2027 BotForge
 */
 
-import { BaseChannel, VoiceChannel } from "discord.js"
+import type { BaseChannel } from "discord.js"
 import { ArgType, NativeFunction } from "../../structures"
 import { VoiceRegionType } from "./setVoiceRegion"
 
@@ -24,8 +24,8 @@ export default new NativeFunction({
         },
     ],
     output: VoiceRegionType,
-    execute(ctx, [ch]) {
-        const chan = (ch ?? ctx.channel) as VoiceChannel
-        return this.success("rtcRegion" in chan ? chan.rtcRegion : undefined)
+    execute(ctx, [chan]) {
+        chan ??= ctx.channel
+        return this.success(chan?.isVoiceBased() ? chan.rtcRegion : undefined)
     },
 })

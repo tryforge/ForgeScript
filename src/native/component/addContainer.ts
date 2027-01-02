@@ -1,11 +1,11 @@
 /*
 * SPDX-License-Identifier: LGPL-3.0-or-later
-* Copyright © 2026 BotForge
+* Copyright © 2027 BotForge
 */
 
 import { ComponentType, ContainerBuilder } from "discord.js"
 import { ArgType, IExtendedCompiledFunctionField, NativeFunction } from "../../structures"
-import { addActionRow } from "../../functions/components"
+import { addActionRow, isInsideExclusiveComponent } from "../../functions/components"
 
 export default new NativeFunction({
     name: "$addContainer",
@@ -35,17 +35,19 @@ export default new NativeFunction({
         },
     ],
     async execute(ctx) {
+        if (isInsideExclusiveComponent(ctx)) return this.success()
+
         addActionRow(ctx)
         ctx.container.components.push(new ContainerBuilder())
         ctx.container.inside.push(ComponentType.Container)
         const comp = ctx.container.components.at(-1) as ContainerBuilder
 
         const code = this.data.fields[0] as IExtendedCompiledFunctionField
-        const resolved = await this["resolveCode"](ctx, code)
-        if (!this["isValidReturnType"](resolved)) return resolved
+        const resolved = await this.resolveCode(ctx, code)
+        if (!this.isValidReturnType(resolved)) return resolved
 
-        const { args, return: rt } = await this["resolveMultipleArgs"](ctx, 1, 2)
-        if (!this["isValidReturnType"](rt)) return rt
+        const { args, return: rt } = await this.resolveMultipleArgs(ctx, 1, 2)
+        if (!this.isValidReturnType(rt)) return rt
         const [color, spoiler] = args
 
         if (color) comp.setAccentColor(color)

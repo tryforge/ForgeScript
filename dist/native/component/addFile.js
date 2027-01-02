@@ -1,7 +1,7 @@
 "use strict";
 /*
 * SPDX-License-Identifier: LGPL-3.0-or-later
-* Copyright © 2026 BotForge
+* Copyright © 2027 BotForge
 */
 Object.defineProperty(exports, "__esModule", { value: true });
 const discord_js_1 = require("discord.js");
@@ -29,10 +29,15 @@ exports.default = new structures_1.NativeFunction({
         },
     ],
     execute(ctx, [url, spoiler]) {
+        if ((0, components_1.isInsideExclusiveComponent)(ctx))
+            return this.success();
         (0, components_1.addActionRow)(ctx);
         const comp = ctx.container.components.at(-1);
+        const item = ctx.component.collapsible?.item;
         const file = new discord_js_1.FileBuilder().setURL(url).setSpoiler(!!spoiler);
-        if (comp instanceof discord_js_1.ContainerBuilder && ctx.container.isInside(discord_js_1.ComponentType.Container))
+        if (item)
+            item.addFileComponents(file);
+        else if (comp instanceof discord_js_1.ContainerBuilder && ctx.container.isInside(discord_js_1.ComponentType.Container))
             comp.addFileComponents(file);
         else
             ctx.container.components.push(file);

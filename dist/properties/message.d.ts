@@ -5,6 +5,7 @@ export declare enum MessageProperty {
     type = "type",
     flags = "flags",
     username = "username",
+    actorID = "actorID",
     authorID = "authorID",
     channelID = "channelID",
     threadID = "threadID",

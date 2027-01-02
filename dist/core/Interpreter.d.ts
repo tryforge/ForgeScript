@@ -1,7 +1,7 @@
-import { AutoModerationRule, Channel, Entitlement, Guild, GuildAuditLogsEntry, GuildBan, GuildEmoji, GuildMember, GuildScheduledEvent, Invite, Message, PartialMessage, PartialPollAnswer, PartialSoundboardSound, PollAnswer, Presence, Role, SoundboardSound, StageInstance, Sticker, Subscription, User, VoiceChannelEffect, VoiceServerUpdateData, VoiceState } from "discord.js";
-import { IExtendedCompilationResult } from ".";
-import { Sendable, BaseCommand, Context, Container, ILocalFunctionData } from "../structures";
-import { ForgeClient } from "./ForgeClient";
+import type { AutoModerationRule, Channel, Entitlement, Guild, GuildAuditLogsEntry, GuildBan, GuildEmoji, GuildMember, GuildScheduledEvent, Invite, Message, PartialMessage, PartialPollAnswer, PartialSoundboardSound, PollAnswer, Presence, ReadonlyCollection, Role, SoundboardSound, StageInstance, Sticker, Subscription, User, VoiceChannel, VoiceChannelEffect, VoiceServerUpdateData, VoiceState } from "discord.js";
+import { Context, Return, type BaseCommand, type Container, type ILocalFunctionData, type Sendable } from "../structures";
+import type { IExtendedCompilationResult } from ".";
+import type { ForgeClient } from "./ForgeClient";
 export interface IStates {
     message: Message;
     voiceState: VoiceState;
@@ -26,6 +26,7 @@ export interface IStates {
     automodRule: AutoModerationRule;
     soundboardSound: SoundboardSound | PartialSoundboardSound;
     subscription: Subscription;
+    voiceChannels: ReadonlyCollection<string, VoiceChannel>;
 }
 export type States = {
     [K in keyof IStates]?: {
@@ -67,6 +68,10 @@ export interface IRunnable {
      * Whether to suppress errors from being sent to discord, and be sent to console instead
      */
     redirectErrorsToConsole?: boolean;
+    /**
+     * The code to run when an error is redirected to console, set by $suppressErrors
+     */
+    errorCode?: (ctx: Context, error: string) => Promise<Return>;
     /**
      * The old and new states of an event
      */

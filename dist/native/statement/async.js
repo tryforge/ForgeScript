@@ -1,7 +1,7 @@
 "use strict";
 /*
 * SPDX-License-Identifier: LGPL-3.0-or-later
-* Copyright © 2026 BotForge
+* Copyright © 2027 BotForge
 */
 Object.defineProperty(exports, "__esModule", { value: true });
 const structures_1 = require("../../structures");
@@ -22,7 +22,7 @@ exports.default = new structures_1.NativeFunction({
     ],
     experimental: true,
     execute(ctx) {
-        void this["resolveArgs"](ctx).then((rt) => {
+        void this.resolveArgs(ctx).then((rt) => {
             if (rt.error)
                 ctx.noop(rt.value);
         }).catch(ctx.noop);

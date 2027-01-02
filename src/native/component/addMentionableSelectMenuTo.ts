@@ -1,6 +1,6 @@
 /*
 * SPDX-License-Identifier: LGPL-3.0-or-later
-* Copyright © 2026 BotForge
+* Copyright © 2027 BotForge
 */
 
 import { ActionRowBuilder, createComponentBuilder, MentionableSelectMenuBuilder, SelectMenuDefaultValueType, User } from "discord.js"
@@ -74,10 +74,10 @@ export default new NativeFunction({
         const menu = new MentionableSelectMenuBuilder()
             .setDisabled(disabled || false)
             .setCustomId(id)
-            .setDefaultValues(defaults.filter(Boolean).map(x => {
+            .setDefaultValues(defaults.filter(Boolean).map((x) => {
                 return {
                     id: x.id,
-                    type: x instanceof User ? SelectMenuDefaultValueType.User : SelectMenuDefaultValueType.Role
+                    type: (x instanceof User ? SelectMenuDefaultValueType.User : SelectMenuDefaultValueType.Role)
                 }
             }))
 
@@ -85,11 +85,11 @@ export default new NativeFunction({
         if (min) menu.setMinValues(min)
         if (max) menu.setMaxValues(max)
 
-        const components = m.components.map(x => createComponentBuilder(x.toJSON()))
+        const components = m.components.map((x) => createComponentBuilder(x.toJSON()))
         components.push(new ActionRowBuilder().addComponents(menu))
 
         return this.success(
-            !!(await m.edit({ components: components.map(x => x.toJSON()) }).catch(ctx.noop))
+            !!(await m.edit({ components: components.map((x) => x.toJSON()) }).catch(ctx.noop))
         )
     }
 })

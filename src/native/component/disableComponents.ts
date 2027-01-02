@@ -1,6 +1,6 @@
 /*
 * SPDX-License-Identifier: LGPL-3.0-or-later
-* Copyright © 2026 BotForge
+* Copyright © 2027 BotForge
 */
 
 import { ActionRowBuilder } from "discord.js"
@@ -14,7 +14,9 @@ export default new NativeFunction({
     unwrap: false,
     execute(ctx) {
         const components = ctx.container.components
-        ctx.container.actionRow?.components.forEach((x) => x.setDisabled(true))
+        ctx.container.actionRow?.components.forEach((x) => {
+            if ("setDisabled" in x) x.setDisabled(true)
+        })
 
         for (let comp of components) {
             if (!(comp instanceof ActionRowBuilder)) continue

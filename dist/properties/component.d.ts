@@ -3,6 +3,7 @@ export declare enum ComponentProperty {
     id = "id",
     type = "type",
     customID = "customID",
+    skuID = "skuID",
     label = "label",
     style = "style",
     url = "url",
@@ -21,11 +22,14 @@ export declare enum ComponentProperty {
     divider = "divider",
     spacing = "spacing",
     items = "items",
-    itemUrls = "itemUrls",
+    mediaUrls = "mediaUrls",
     fileUrl = "fileUrl",
+    fileName = "fileName",
+    fileSize = "fileSize",
     accessory = "accessory",
     components = "components",
-    thumbnailUrl = "thumbnailUrl"
+    thumbnailUrl = "thumbnailUrl",
+    thumbnailSize = "thumbnailSize"
 }
 export declare const ComponentProperties: import("..").Properties<typeof ComponentProperty, ContainerComponent | MessageActionRowComponent | ThumbnailComponent | ComponentInContainer>;
 //# sourceMappingURL=component.d.ts.map

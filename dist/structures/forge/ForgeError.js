@@ -1,7 +1,7 @@
 "use strict";
 /*
 * SPDX-License-Identifier: LGPL-3.0-or-later
-* Copyright © 2026 BotForge
+* Copyright © 2027 BotForge
 */
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.ForgeError = exports.ErrorType = void 0;
@@ -14,11 +14,11 @@ var ErrorType;
     ErrorType["UnknownXName"] = "Unknown $1 with name $2";
     ErrorType["Custom"] = "$1";
     ErrorType["MissingApplicationCommandData"] = "An application command is missing data property ($1)";
-    ErrorType["ExtensionNotFound"] = "Extension $1 does not seem to be loaded but is being used.";
+    ErrorType["ExtensionNotFound"] = "Extension $1 does not seem to be loaded but is being used";
     ErrorType["MissingCommandType"] = "A command is missing its type ($1)";
     ErrorType["MissingCommandCode"] = "A command is missing its code ($1)";
-    ErrorType["UnsupportedExtensionVersion"] = "Extension $1 does not work for your ForgeScript version: $2";
-    ErrorType["RequiredExtension"] = "Extension $1 requires the next extension: $2 loaded to work";
+    ErrorType["UnsupportedExtensionVersion"] = "Extension $1 does not work for ForgeScript version $2";
+    ErrorType["RequiredExtension"] = "Extension $1 requires the extension $2 loaded to work";
     ErrorType["CompilerError"] = "$1 at $2:$3 ($4)";
 })(ErrorType || (exports.ErrorType = ErrorType = {}));
 class ForgeError extends Error {

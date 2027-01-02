@@ -1,6 +1,6 @@
 /*
 * SPDX-License-Identifier: LGPL-3.0-or-later
-* Copyright © 2026 BotForge
+* Copyright © 2027 BotForge
 */
 
 import { existsSync } from "fs"
@@ -84,7 +84,7 @@ export class CompiledFunction<
 
     public static readonly IdRegex = /^(\d{16,23})$/
     public static readonly URLRegex = /^http?s:\/\//
-    public static readonly CDNIdRegex = /https?:\/\/cdn.discordapp.com\/(emojis|stickers)\/(\d+)/
+    public static readonly CDNIdRegex = /https?:\/\/(?:cdn|media)\.discordapp\.(?:com|net)\/(emojis|stickers)\/(\d+)/
 
     public readonly data: IExtendedCompiledFunction<Brackets>
     public readonly fn: NativeFunction<T, Unwrap, Brackets>
@@ -387,7 +387,12 @@ export class CompiledFunction<
         return ctx.client.fetchSticker(str).catch(ctx.noop)
     }
 
-    private async resolveAttachment(ctx: Context, arg: IArg, str: string, ref: Array<unknown>) {
+    private resolveAttachment(ctx: Context, arg: IArg, str: string, ref: Array<unknown>) {
+        if (!CompiledFunction.IdRegex.test(str)) return
+        return this.resolvePointer(arg, ref, ctx.message)?.attachments.get(str)
+    }
+
+    private async resolveFile(ctx: Context, arg: IArg, str: string, ref: Array<unknown>) {
         const splits = str.split(/(\\\\|\/)/)
 
         if (CompiledFunction.URLRegex.test(str)) {
@@ -417,9 +422,14 @@ export class CompiledFunction<
         return this.resolvePointer(arg, ref, ctx.guild)?.scheduledEvents.fetch(str).catch(ctx.noop)
     }
 
-    private resolveSoundboardSound(ctx: Context, arg: IArg, str: string, ref: Array<unknown>) {
-        if (!CompiledFunction.IdRegex.test(str)) return
-        return this.resolvePointer(arg, ref, ctx.guild)?.soundboardSounds.fetch(str).catch(ctx.noop)
+    private async resolveSoundboardSound(ctx: Context, arg: IArg, str: string, ref: Array<unknown>) {
+        const guild = this.resolvePointer<Guild>(arg, ref)
+        if (guild) {
+            if (!CompiledFunction.IdRegex.test(str)) return
+            return guild.soundboardSounds.fetch(str).catch(ctx.noop)
+        }
+        const sounds = await ctx.client.fetchDefaultSoundboardSounds().catch(ctx.noop)
+        return sounds?.get(str)
     }
 
     private resolveStageInstance(ctx: Context, arg: IArg, str: string, ref: Array<unknown>) {

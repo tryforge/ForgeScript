@@ -1,20 +1,25 @@
-import { EmbedBuilder } from "@discordjs/builders";
+import type { Embed } from "discord.js";
 export declare enum EmbedProperty {
     title = "title",
     titleURL = "titleURL",
     authorName = "authorName",
     authorIcon = "authorIcon",
+    authorURL = "authorURL",
     footerText = "footerText",
-    image = "image",
-    thumbnail = "thumbnail",
     footerIcon = "footerIcon",
     description = "description",
-    timestamp = "timestamp",
-    authorURL = "authorURL",
     color = "color",
+    image = "image",
+    video = "video",
+    audio = "audio",
+    thumbnail = "thumbnail",
+    timestamp = "timestamp",
     fieldName = "fieldName",
     fieldInline = "fieldInline",
-    fieldValue = "fieldValue"
+    fieldValue = "fieldValue",
+    providerName = "providerName",
+    providerURL = "providerURL",
+    length = "length"
 }
-export declare const EmbedProperties: import("..").Properties<typeof EmbedProperty, EmbedBuilder>;
+export declare const EmbedProperties: import("..").Properties<typeof EmbedProperty, Embed>;
 //# sourceMappingURL=embed.d.ts.map

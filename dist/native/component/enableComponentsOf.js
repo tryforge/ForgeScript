@@ -1,7 +1,7 @@
 "use strict";
 /*
 * SPDX-License-Identifier: LGPL-3.0-or-later
-* Copyright © 2026 BotForge
+* Copyright © 2027 BotForge
 */
 Object.defineProperty(exports, "__esModule", { value: true });
 const discord_js_1 = require("discord.js");
@@ -32,10 +32,13 @@ exports.default = new structures_1.NativeFunction({
     brackets: true,
     output: structures_1.ArgType.Boolean,
     async execute(ctx, [, msg]) {
-        const components = msg.components.map(x => discord_js_1.ActionRowBuilder.from(x));
-        components.forEach(row => {
+        const components = msg.components.map((x) => discord_js_1.ActionRowBuilder.from(x));
+        components.forEach((row) => {
             const actionRow = new discord_js_1.ActionRowBuilder();
-            row?.components.forEach(comp => actionRow.addComponents(comp.setDisabled(false)));
+            row?.components.forEach((comp) => {
+                if ("setDisabled" in comp)
+                    actionRow.addComponents(comp.setDisabled(false));
+            });
         });
         return this.success(!!(await msg.edit({ components: components }).catch(ctx.noop)));
     },

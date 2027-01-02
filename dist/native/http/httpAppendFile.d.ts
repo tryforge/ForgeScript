@@ -7,10 +7,10 @@ declare const _default: NativeFunction<[{
     type: ArgType.String;
 }, {
     name: string;
-    type: ArgType.Attachment;
+    description: string;
+    type: ArgType.File;
     rest: false;
     required: true;
-    description: string;
 }], true, true>;
 export default _default;
 //# sourceMappingURL=httpAppendFile.d.ts.map

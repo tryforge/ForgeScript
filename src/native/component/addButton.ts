@@ -1,11 +1,12 @@
 /*
 * SPDX-License-Identifier: LGPL-3.0-or-later
-* Copyright © 2026 BotForge
+* Copyright © 2027 BotForge
 */
 
 import { ButtonBuilder, ButtonStyle, ComponentType } from "discord.js"
 import { ArgType, NativeFunction } from "../../structures"
 import { resolveNumericEnum } from "../../functions/enum"
+import { isInsideExclusiveComponent } from "../../functions/components"
 
 export default new NativeFunction({
     name: "$addButton",
@@ -16,7 +17,7 @@ export default new NativeFunction({
     args: [
         {
             name: "custom ID",
-            description: "The custom id for this component",
+            description: "The custom id or URL for this component",
             rest: false,
             type: ArgType.String,
             required: true,
@@ -50,6 +51,8 @@ export default new NativeFunction({
         },
     ],
     execute(ctx, [id, label, style, emoji, disabled]) {
+        if (isInsideExclusiveComponent(ctx)) return this.success()
+
         style = resolveNumericEnum(ButtonStyle, style)
 
         const btn = new ButtonBuilder()

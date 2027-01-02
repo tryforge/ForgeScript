@@ -1,6 +1,6 @@
 /*
 * SPDX-License-Identifier: LGPL-3.0-or-later
-* Copyright © 2026 BotForge
+* Copyright © 2027 BotForge
 */
 
 import type { BaseChannel } from "discord.js"
@@ -62,14 +62,14 @@ export default new NativeFunction({
     async execute(ctx) {
         const filter = this.data.fields[2] as IExtendedCompiledFunctionConditionField
 
-        const { args, return: rt } = await this["resolveMultipleArgs"](ctx, 0, 1, 4)
-        if (!this["isValidReturnType"](rt)) return rt
+        const { args, return: rt } = await this.resolveMultipleArgs(ctx, 0, 1, 4)
+        if (!this.isValidReturnType(rt)) return rt
         const [, msg, time] = args
 
         const int = await msg.awaitMessageComponent({
             time,
             filter: async (m) => {
-                const res = await this["resolveCondition"](ctx.clone({ obj: m }), filter).catch(ctx.noop)
+                const res = await this.resolveCondition(ctx.clone({ obj: m }), filter).catch(ctx.noop)
                 if (res?.error) ctx.noop(res.value)
                 if (res?.return || res?.success) {
                     return isTrue(res)
@@ -78,11 +78,11 @@ export default new NativeFunction({
         }).catch(ctx.noop)
 
         if (int) {
-            const rt = await this["resolveCode"](
+            const rt = await this.resolveCode(
                 ctx.clone({ obj: int }),
                 this.data.fields[3] as IExtendedCompiledFunctionField
             )
-            if (!this["isValidReturnType"](rt))
+            if (!this.isValidReturnType(rt))
                 return rt
         }
 

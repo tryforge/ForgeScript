@@ -5,8 +5,8 @@ export declare class RndManager extends BaseCommandManager<{}> {
     handlerName: string;
 }
 export declare class MyExtension extends ForgeExtension {
-    description: string;
     name: string;
+    description: string;
     version: string;
     random: RndManager;
     init(client: ForgeClient): void;
