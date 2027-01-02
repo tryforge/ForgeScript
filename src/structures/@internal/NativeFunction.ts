@@ -1,11 +1,12 @@
 /*
 * SPDX-License-Identifier: LGPL-3.0-or-later
-* Copyright © 2026 BotForge
+* Copyright © 2027 BotForge
 */
 
 import {
     ApplicationCommand,
     ApplicationEmoji,
+    Attachment,
     AttachmentBuilder,
     AutoModerationRule,
     BaseChannel,
@@ -28,9 +29,9 @@ import {
     User,
     Webhook
 } from "discord.js"
-import { CompiledFunction } from "./CompiledFunction"
-import { Context } from "./Context"
-import { Return } from "./Return"
+import type { CompiledFunction } from "./CompiledFunction"
+import type { Context } from "./Context"
+import type { Return } from "./Return"
 
 export type EnumLike<T = any> = {
     [id: string]: T | string
@@ -75,7 +76,8 @@ export enum ArgType {
     StageInstance,
     SoundboardSound,
     Template,
-    ApplicationCommand
+    ApplicationCommand,
+    File
 }
 
 export interface IArg<
@@ -198,7 +200,7 @@ export type GetArgType<T extends ArgType, Enum extends EnumLike> = T extends Arg
     : T extends ArgType.TextChannel
     ? TextBasedChannel
     : T extends ArgType.Attachment
-    ? AttachmentBuilder
+    ? Attachment
     : T extends ArgType.BigInt
     ? bigint
     : T extends ArgType.Unknown
@@ -249,6 +251,8 @@ export type GetArgType<T extends ArgType, Enum extends EnumLike> = T extends Arg
     ? GuildTemplate
     : T extends ArgType.ApplicationCommand
     ? ApplicationCommand
+    : T extends ArgType.File
+    ? AttachmentBuilder
     : null
 
 export type MarkNullable<

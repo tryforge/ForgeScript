@@ -1,6 +1,6 @@
 /*
 * SPDX-License-Identifier: LGPL-3.0-or-later
-* Copyright © 2026 BotForge
+* Copyright © 2027 BotForge
 */
 
 import { ChannelSelectMenuBuilder } from "discord.js"
@@ -10,11 +10,11 @@ import { getLastComponent } from "../../functions/components"
 export default new NativeFunction({
     name: "$addDefaultChannelOption",
     version: "1.4.0",
+    description: "Adds default channel options to the last select menu",
     aliases: [
         "$addDefaultChannels",
         "$addDefaultChannelOptions"
     ],
-    description: "Adds default channel options to the last select menu",
     unwrap: true,
     brackets: true,
     args: [
@@ -26,7 +26,7 @@ export default new NativeFunction({
             type: ArgType.String
         }
     ],
-    execute(ctx, [ ids ]) {
+    execute(ctx, [ids]) {
         const menu = getLastComponent(ctx)
         if (menu instanceof ChannelSelectMenuBuilder) {
             menu.addDefaultChannels(ids)

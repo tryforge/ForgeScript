@@ -1,13 +1,13 @@
 "use strict";
 /*
 * SPDX-License-Identifier: LGPL-3.0-or-later
-* Copyright © 2026 BotForge
+* Copyright © 2027 BotForge
 */
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.default = default_1;
 const fs_1 = require("fs");
-const managers_1 = require("../managers");
 const structures_1 = require("../structures");
+const managers_1 = require("../managers");
 const enum_1 = require("./enum");
 const path_1 = require("path");
 const process_1 = require("process");
@@ -115,7 +115,8 @@ translate = []) {
                 modified = true;
             }
             if (!fn.data.version) {
-                fn.data.version = v;
+                const { name, ...rest } = fn.data;
+                Reflect.set(fn, "data", { name, version: v, ...rest });
                 txt = txt.replace(FunctionNameRegex, `$1,\n    version: "${v}",`);
                 modified = true;
             }
@@ -151,7 +152,8 @@ translate = []) {
             const nativePath = `${eventsAbsolutePath.replace("dist", "src")}/${event.name}.ts`;
             const txt = (0, fs_1.readFileSync)(nativePath, "utf-8");
             if (!event.data.version) {
-                event.data.version = v;
+                const { name, ...rest } = event.data;
+                Reflect.set(event, "data", { name, version: v, ...rest });
                 (0, fs_1.writeFileSync)(nativePath, txt.replace(FunctionNameRegex, `$1,\n    version: "${v}",`));
             }
             const ev = {};

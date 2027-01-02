@@ -1,6 +1,6 @@
 /*
 * SPDX-License-Identifier: LGPL-3.0-or-later
-* Copyright © 2026 BotForge
+* Copyright © 2027 BotForge
 */
 
 import { ArgType, NativeFunction } from "../../structures"
@@ -62,7 +62,7 @@ export default new NativeFunction({
             name: name || undefined,
             emojiId: parsed?.id || value,
             emojiName: parsed?.id ? null : parsed?.name || value,
-            volume: typeof(volume) === "number" ? volume : undefined,
+            volume: typeof volume === "number" ? volume : undefined,
             reason: reason || ctx.reason
         }).catch(ctx.noop)))
     },

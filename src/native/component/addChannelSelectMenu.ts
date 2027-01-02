@@ -1,6 +1,6 @@
 /*
 * SPDX-License-Identifier: LGPL-3.0-or-later
-* Copyright © 2026 BotForge
+* Copyright © 2027 BotForge
 */
 
 import { ChannelSelectMenuBuilder, ComponentType } from "discord.js"
@@ -51,7 +51,7 @@ export default new NativeFunction({
             type: ArgType.Boolean,
         },
     ],
-    execute(ctx, [ id, placeholder, min, max, disabled, required ]) {
+    execute(ctx, [id, placeholder, min, max, disabled, required]) {
         const menu = new ChannelSelectMenuBuilder()
             .setDisabled(disabled || false)
             .setRequired(required || false)

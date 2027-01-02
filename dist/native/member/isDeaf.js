@@ -1,7 +1,7 @@
 "use strict";
 /*
 * SPDX-License-Identifier: LGPL-3.0-or-later
-* Copyright © 2026 BotForge
+* Copyright © 2027 BotForge
 */
 Object.defineProperty(exports, "__esModule", { value: true });
 const discord_js_1 = require("discord.js");
@@ -9,13 +9,10 @@ const structures_1 = require("../../structures");
 exports.default = new structures_1.NativeFunction({
     name: "$isDeaf",
     version: "1.0.0",
-    description: "Returns whether a member is deafened",
+    description: "Returns whether a member is voice deafened",
+    aliases: ["$memberIsDeaf"],
     brackets: false,
     unwrap: true,
-    aliases: [
-        "$memberIsDeaf"
-    ],
-    output: structures_1.ArgType.Boolean,
     args: [
         {
             name: "guild ID",
@@ -33,9 +30,10 @@ exports.default = new structures_1.NativeFunction({
             required: true,
         },
     ],
+    output: structures_1.ArgType.Boolean,
     execute(ctx, [, user]) {
         const member = user ?? ctx.member ?? ctx.interaction?.member;
-        return this.success((member instanceof discord_js_1.GuildMember ? member?.voice.deaf : ctx.interaction?.member?.deaf) ?? false);
+        return this.success(Boolean(member instanceof discord_js_1.GuildMember ? member.voice.deaf : member?.deaf));
     },
 });
 //# sourceMappingURL=isDeaf.js.map

@@ -1,7 +1,7 @@
 "use strict";
 /*
 * SPDX-License-Identifier: LGPL-3.0-or-later
-* Copyright © 2026 BotForge
+* Copyright © 2027 BotForge
 */
 var __importDefault = (this && this.__importDefault) || function (mod) {
     return (mod && mod.__esModule) ? mod : { "default": mod };
@@ -43,8 +43,8 @@ exports.default = new structures_1.NativeFunction({
     output: structures_1.ArgType.Unknown,
     async execute(ctx) {
         const code = this.data.fields[2];
-        const { args, return: rt } = await this["resolveMultipleArgs"](ctx, 0, 1);
-        if (!this["isValidReturnType"](rt))
+        const { args, return: rt } = await this.resolveMultipleArgs(ctx, 0, 1);
+        if (!this.isValidReturnType(rt))
             return rt;
         const [name, varName] = args;
         const arr = ctx.getEnvironmentKey(name);
@@ -52,13 +52,13 @@ exports.default = new structures_1.NativeFunction({
             for (let i = 0, len = arr.length; i < len; i++) {
                 const el = arr[i];
                 ctx.setEnvironmentKey(varName, el);
-                const rt = await this["resolveCondition"](ctx, code);
+                const rt = await this.resolveCondition(ctx, code);
                 if (rt.return || rt.success) {
                     if (!(0, isTrue_1.default)(rt))
                         continue;
                     return this.successJSON(el);
                 }
-                else if (!this["isValidReturnType"](rt))
+                else if (!this.isValidReturnType(rt))
                     return rt;
             }
         }

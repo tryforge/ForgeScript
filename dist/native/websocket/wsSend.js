@@ -1,7 +1,7 @@
 "use strict";
 /*
 * SPDX-License-Identifier: LGPL-3.0-or-later
-* Copyright © 2026 BotForge
+* Copyright © 2027 BotForge
 */
 Object.defineProperty(exports, "__esModule", { value: true });
 const structures_1 = require("../../structures");
@@ -42,8 +42,8 @@ exports.default = new structures_1.NativeFunction({
         }
     ],
     async execute(ctx) {
-        const { args, return: rt } = await this["resolveMultipleArgs"](ctx, 0, 1, 3);
-        if (!this["isValidReturnType"](rt))
+        const { args, return: rt } = await this.resolveMultipleArgs(ctx, 0, 1, 3);
+        if (!this.isValidReturnType(rt))
             return rt;
         const [id, value, param] = args;
         const cb = this.data.fields[2];
@@ -52,7 +52,7 @@ exports.default = new structures_1.NativeFunction({
             ws.send(JSON.stringify(value), cb ? async (err) => {
                 if (param)
                     ctx.setEnvironmentKey(param, err);
-                const result = await this["resolveCode"](ctx, cb).catch(ctx.noop);
+                const result = await this.resolveCode(ctx, cb).catch(ctx.noop);
                 if (result?.error)
                     ctx.noop(result.value);
             } : undefined);

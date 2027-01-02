@@ -1,7 +1,7 @@
 "use strict";
 /*
 * SPDX-License-Identifier: LGPL-3.0-or-later
-* Copyright © 2026 BotForge
+* Copyright © 2027 BotForge
 */
 Object.defineProperty(exports, "__esModule", { value: true });
 const structures_1 = require("../../structures");
@@ -28,10 +28,10 @@ exports.default = new structures_1.NativeFunction({
     unwrap: false,
     output: structures_1.ArgType.Unknown,
     async execute(ctx) {
-        const data = await this["resolveMultipleArgs"](ctx, 1);
-        if (!this["isValidReturnType"](data.return))
+        const data = await this.resolveMultipleArgs(ctx, 1);
+        if (!this.isValidReturnType(data.return))
             return data.return;
-        return this["resolveCode"](ctx.clone(undefined, data.args[0] ?? false), this.data.fields[0]);
+        return this.resolveCode(ctx.clone(undefined, data.args[0] ?? false), this.data.fields[0]);
     },
 });
 //# sourceMappingURL=scope.js.map

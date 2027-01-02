@@ -1,8 +1,8 @@
 import { ClientOptions, Client, IntentsBitField, Message } from "discord.js";
-import { IExtendedCompilationResult } from ".";
 import { NativeCommandManager, EventManager, CooldownManager, ForgeFunctionManager, ApplicationCommandManager, ThreadManager, BaseCommandManager } from "../managers";
 import { CommandType, LogPriority, ForgeExtension, ClassType, ClassInstance, BaseCommand } from "../structures";
-import { WebSocket } from "ws";
+import type { WebSocket } from "ws";
+import { type IExtendedCompilationResult } from ".";
 export interface ITrackers {
     invites?: boolean;
     voice?: boolean;
@@ -92,18 +92,19 @@ export declare class ForgeClient extends Client<true> {
     readonly timeouts: Map<string, NodeJS.Timeout>;
     readonly intervals: Map<string, NodeJS.Timeout>;
     readonly globalVariables: Record<string, string>;
+    readonly version: string;
     [x: PropertyKey]: unknown;
     constructor(options: IRawForgeClientOptions);
     getExtension<B extends boolean>(name: string, required?: B): B extends true ? ForgeExtension : ForgeExtension | null;
-    getExtension<T extends ClassType, B extends boolean>(type: T | string, required?: B): B extends true ? ClassInstance<T> : ClassInstance<T> | null;
+    getExtension<T extends ClassType, B extends boolean>(type: T, required?: B): B extends true ? ClassInstance<T> : ClassInstance<T> | null;
     get<T>(key: string): T;
-    get version(): string;
     getPrefix(msg: Message): Promise<string | null>;
     canRespondToBots(cmd: BaseCommand<any>): boolean;
     /**
-     * Returns all available command managers
+     * Returns all available command managers.
      */
     get commandManagers(): BaseCommandManager<unknown>[];
     login(token?: string | undefined): Promise<string>;
+    destroy(): Promise<void>;
 }
 //# sourceMappingURL=ForgeClient.d.ts.map

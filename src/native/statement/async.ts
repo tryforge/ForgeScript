@@ -1,6 +1,6 @@
 /*
 * SPDX-License-Identifier: LGPL-3.0-or-later
-* Copyright © 2026 BotForge
+* Copyright © 2027 BotForge
 */
 
 import { ArgType, NativeFunction } from "../../structures"
@@ -22,7 +22,7 @@ export default new NativeFunction({
     ],
     experimental: true,
     execute(ctx) {
-        void this["resolveArgs"](ctx).then((rt) => {
+        void this.resolveArgs(ctx).then((rt) => {
             if (rt.error) ctx.noop(rt.value)
         }).catch(ctx.noop)
 

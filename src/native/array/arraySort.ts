@@ -1,13 +1,13 @@
 /*
 * SPDX-License-Identifier: LGPL-3.0-or-later
-* Copyright © 2026 BotForge
+* Copyright © 2027 BotForge
 */
 
 import { ArgType, NativeFunction } from "../../structures"
 
 export enum SortType {
-    asc,
-    desc
+    asc = "asc",
+    desc = "desc"
 }
 
 export default new NativeFunction({
@@ -43,14 +43,16 @@ export default new NativeFunction({
     execute(ctx, [variable, other, order]) {
         const arr = ctx.getEnvironmentInstance(Array, variable)
         if (arr !== null) {
-            const sorted = arr.sort(order !== null ? (a, b) => (order ? Number(a) - Number(b) : Number(b) - Number(a)) : undefined)
+            const sorted = arr.sort(
+                order
+                    ? (a, b) => (order === SortType.asc ? Number(a) - Number(b) : Number(b) - Number(a))
+                    : undefined
+            )
 
-            if (other)
-                ctx.setEnvironmentKey(other, sorted)
-            else
-                return this.successJSON(sorted)
+            if (other) ctx.setEnvironmentKey(other, sorted)
+            else return this.successJSON(sorted)
         }
-        
+
         return this.success()
     },
 })

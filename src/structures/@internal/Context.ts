@@ -1,6 +1,6 @@
 /*
 * SPDX-License-Identifier: LGPL-3.0-or-later
-* Copyright © 2026 BotForge
+* Copyright © 2027 BotForge
 */
 
 import {
@@ -12,17 +12,22 @@ import {
     BaseChannel,
     BaseInteraction,
     ChatInputCommandInteraction,
+    CollapsibleBuilder,
+    CollapsibleItemBuilder,
     ContextMenuCommandInteraction,
     Emoji,
     Entitlement,
     Guild,
     GuildMember,
     GuildScheduledEventEntityMetadataOptions,
+    GuildSearchMessagesOptions,
     Interaction,
     LabelBuilder,
     MediaGalleryBuilder,
     Message,
     MessageReaction,
+    OverflowMenuBuilder,
+    OverflowMenuGroupBuilder,
     OverwriteResolvable,
     Role,
     SectionBuilder,
@@ -85,6 +90,14 @@ export interface IComponentOptions {
     section: SectionBuilder
     gallery: MediaGalleryBuilder
     label: LabelBuilder
+    collapsible: {
+        parent: CollapsibleBuilder
+        item?: CollapsibleItemBuilder
+    }
+    overflow: {
+        parent: OverflowMenuBuilder
+        group?: OverflowMenuGroupBuilder
+    }
 }
 
 export interface IInviteOptions {
@@ -147,6 +160,7 @@ export class Context {
     invite: Partial<IInviteOptions> = {}
     scheduledEvent: Partial<IScheduledEventOptions> = {}
     component: Partial<IComponentOptions> = {}
+    messageSearch: GuildSearchMessagesOptions = {}
     timezone: string = "UTC"
     calendar?: CalendarType
 
@@ -315,10 +329,18 @@ export class Context {
         return cb(unwrap.value as UnwrapArgs<Args>)
     }
 
-    public alert(content: string) {
+    public async alert(content: string) {
         if (this.runtime.redirectErrorsToConsole) {
-            Logger.error(content)
-            return Promise.resolve()
+            this.noop(content)
+            if (!this.runtime.errorCode) return
+
+            this.container.reset()
+            const rt = await this.runtime.errorCode(this, content)
+            if (rt.error) this.noop(rt.value)
+            if (!rt.success) return
+
+            this.container.content = rt.value as string
+            return this.container.send(this.obj)
         }
 
         this.container.reset()
@@ -357,56 +379,59 @@ export class Context {
         this.invite = {}
     }
 
+    public clearMessageSearchOptions() {
+        this.messageSearch = {}
+    }
+
     /**
      * Fetches all emojis of the application.
      * @param once Whether to fetch only when the collection is empty.
-     * @returns 
      */
     public async fetchApplicationEmojis(once?: boolean) {
         const { emojis } = this.client.application
 
-        if (once && emojis.cache.size) {
+        if (once && emojis.cache.size)
             return emojis.cache
-        }
         return await emojis.fetch().catch(this.noop)
-    }
-
-    public setEnvironmentKey(name: string, value: unknown) {
-        return (this.#environment[name] = value)
     }
 
     public traverseDeleteEnvironmentKey(...keys: string[]) {
         let data = this.#environment
-        for (let i = 0, len = keys.length - 1; i < len; i++) {
-            const key = keys[i]
-            if (!(key in data))
+        for (const key of keys.slice(0, -1)) {
+            if (!Object.hasOwn(data, key))
                 return false
             data = data[key] as Record<string, unknown>
+            if (typeof data !== "object" || data === null)
+                return false
         }
 
-        const key = keys[keys.length - 1]
-        if (Array.isArray(data))
-            return data.splice(Number(key), 1)
-        return delete data[key]
+        const key = keys.at(-1)
+        if (key === undefined)
+            return false
+
+        if (Array.isArray(data)) {
+            const index = key.trim() ? Number(key) : NaN
+            return Number.isInteger(index) && (index >= -data.length) && (data.splice(index, 1).length > 0)
+        }
+        return Object.hasOwn(data, key) && delete data[key]
     }
 
     public traverseAddEnvironmentKey(value: unknown, ...keys: string[]) {
         let data = this.#environment
-        for (let i = 0, len = keys.length - 1; i < len; i++) {
-            const key = keys[i]
-            if (!(key in data))
+        for (const key of keys.slice(0, -1)) {
+            if (!Object.hasOwn(data, key))
                 return false
             data = data[key] as Record<string, unknown>
+            if (typeof data !== "object" || data === null)
+                return false
         }
 
-        const lastKey = keys[keys.length - 1]
+        const lastKey = keys.at(-1)
+        if (lastKey === undefined || lastKey === "__proto__")
+            return false
+
         data[lastKey] = value
-
         return true
-    }
-
-    public deleteEnvironmentKey(name: string) {
-        return delete this.#environment[name]
     }
 
     public static traverseGetValue(previous: object, ...args: string[]) {
@@ -415,7 +440,7 @@ export class Context {
 
         for (let i = 0, len = args.length; i < len; i++) {
             const key = args[i]
-            if (!(key in previous)) return
+            if (key in Object.prototype && !Object.hasOwn(previous, key)) return
             previous = previous[key as keyof typeof previous]
             if (typeof previous !== "object" || previous === null) break
         }
@@ -423,12 +448,20 @@ export class Context {
         return previous
     }
 
+    public setEnvironmentKey(name: string, value: unknown) {
+        return (this.#environment[name] = value)
+    }
+
+    public deleteEnvironmentKey(name: string) {
+        return delete this.#environment[name]
+    }
+
     public getEnvironmentKey(...args: string[]) {
         return Context.traverseGetValue(this.#environment, ...args)
     }
 
     public getKeyword(name: string) {
-        return this.#keywords[name]
+        return Object.hasOwn(this.#keywords, name) ? this.#keywords[name] : undefined
     }
 
     public deleteKeyword(name: string) {
@@ -440,11 +473,11 @@ export class Context {
     }
 
     public hasKeyword(name: string) {
-        return name in this.#keywords
+        return Object.hasOwn(this.#keywords, name)
     }
 
     public getLocalFunction(name: string) {
-        return this.#localFunctions[name]
+        return Object.hasOwn(this.#localFunctions, name) ? this.#localFunctions[name] : undefined
     }
 
     public deleteLocalFunction(name: string) {

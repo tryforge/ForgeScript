@@ -1,6 +1,6 @@
 /*
 * SPDX-License-Identifier: LGPL-3.0-or-later
-* Copyright © 2026 BotForge
+* Copyright © 2027 BotForge
 */
 
 import { ArgType, CompiledFunction, Context, IArg, IExtendedCompiledFunctionConditionField, NativeFunction } from ".."
@@ -58,11 +58,11 @@ export class ForgeFunction {
                     if (!this.data.fields || this.data.fields.length === 0) {
                         return outer.call(ctx, this, args ?? [])
                     }
-                    const condition = await this["resolveCondition"](ctx, this.data.fields[0] as IExtendedCompiledFunctionConditionField)
-                    if (!this["isValidReturnType"](condition))
+                    const condition = await this.resolveCondition(ctx, this.data.fields[0] as IExtendedCompiledFunctionConditionField)
+                    if (!this.isValidReturnType(condition))
                         return condition
-                    const params = await this["resolveMultipleArgs"](ctx, ...this.data.fields.slice(1).map((_, i) => i + 1))
-                    if (!this["isValidReturnType"](params.return))
+                    const params = await this.resolveMultipleArgs(ctx, ...this.data.fields.slice(1).map((_, i) => i + 1))
+                    if (!this.isValidReturnType(params.return))
                         return params.return
                     return outer.call(ctx, this, [condition.value as string, ...params.args])
                 } else {

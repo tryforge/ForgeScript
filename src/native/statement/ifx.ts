@@ -1,6 +1,6 @@
 /*
 * SPDX-License-Identifier: LGPL-3.0-or-later
-* Copyright © 2026 BotForge
+* Copyright © 2027 BotForge
 */
 
 import { ArgType, NativeFunction } from "../../structures"
@@ -30,12 +30,12 @@ export default new NativeFunction({
         const elseStatement = this.getFunction(0, _else)
 
         const ifRun = await ifStatement.execute(ctx)
-        if (!this["isValidReturnType"](ifRun) || ifRun.value !== null) return ifRun
+        if (!this.isValidReturnType(ifRun) || ifRun.value !== null) return ifRun
 
         for (let i = 0, len = elseIfStatements.length; i < len; i++) {
             const statement = elseIfStatements[i]
             const statementRun = await statement.execute(ctx)
-            if (!this["isValidReturnType"](statementRun) || statementRun.value !== null)
+            if (!this.isValidReturnType(statementRun) || statementRun.value !== null)
                 return statementRun
         }
 

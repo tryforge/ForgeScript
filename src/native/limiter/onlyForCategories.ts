@@ -1,6 +1,6 @@
 /*
 * SPDX-License-Identifier: LGPL-3.0-or-later
-* Copyright © 2026 BotForge
+* Copyright © 2027 BotForge
 */
 
 import { BaseChannel, CategoryChannel, ChannelType } from "discord.js"
@@ -34,13 +34,13 @@ export default new NativeFunction({
         let ok = false
 
         if (ctx.guild) {
-            const { args, return: rt } = await this["resolveMultipleArgs"](ctx, 1)
-            if (!this["isValidReturnType"](rt)) return rt
+            const { args, return: rt } = await this.resolveMultipleArgs(ctx, 1)
+            if (!this.isValidReturnType(rt)) return rt
             ok = args[0].some((x) => x.id === (ctx.channel as CategoryChannel || null)?.parentId) ?? false
         }
 
         if (!ok)
-            return this["fail"](ctx, code)
+            return this.fail(ctx, code)
 
         return this.success()
     },

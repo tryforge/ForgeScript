@@ -1,4 +1,4 @@
-import { AnySelectMenuInteraction, ApplicationCommand, AutoModerationActionExecution, AutoModerationActionOptions, AutoModerationTriggerMetadataOptions, BaseChannel, ChatInputCommandInteraction, ContextMenuCommandInteraction, Emoji, Entitlement, Guild, GuildMember, GuildScheduledEventEntityMetadataOptions, Interaction, LabelBuilder, MediaGalleryBuilder, Message, MessageReaction, OverwriteResolvable, Role, SectionBuilder, SoundboardSound, Sticker, Subscription, User, UserResolvable, VoiceBasedChannel } from "discord.js";
+import { AnySelectMenuInteraction, ApplicationCommand, AutoModerationActionExecution, AutoModerationActionOptions, AutoModerationTriggerMetadataOptions, BaseChannel, ChatInputCommandInteraction, CollapsibleBuilder, CollapsibleItemBuilder, ContextMenuCommandInteraction, Emoji, Entitlement, Guild, GuildMember, GuildScheduledEventEntityMetadataOptions, GuildSearchMessagesOptions, Interaction, LabelBuilder, MediaGalleryBuilder, Message, MessageReaction, OverflowMenuBuilder, OverflowMenuGroupBuilder, OverwriteResolvable, Role, SectionBuilder, SoundboardSound, Sticker, Subscription, User, UserResolvable, VoiceBasedChannel } from "discord.js";
 import { CompiledFunction, IExtendedCompiledFunctionField } from "./CompiledFunction";
 import { Container, Sendable } from "./Container";
 import { IArg, UnwrapArgs } from "./NativeFunction";
@@ -39,6 +39,14 @@ export interface IComponentOptions {
     section: SectionBuilder;
     gallery: MediaGalleryBuilder;
     label: LabelBuilder;
+    collapsible: {
+        parent: CollapsibleBuilder;
+        item?: CollapsibleItemBuilder;
+    };
+    overflow: {
+        parent: OverflowMenuBuilder;
+        group?: OverflowMenuGroupBuilder;
+    };
 }
 export interface IInviteOptions {
     targetUsers: UserResolvable[];
@@ -95,6 +103,7 @@ export declare class Context {
     invite: Partial<IInviteOptions>;
     scheduledEvent: Partial<IScheduledEventOptions>;
     component: Partial<IComponentOptions>;
+    messageSearch: GuildSearchMessagesOptions;
     timezone: string;
     calendar?: CalendarType;
     permissionOverwrites?: OverwriteResolvable[];
@@ -131,23 +140,23 @@ export declare class Context {
     clearAutomodRuleOptions(): void;
     clearScheduledEventOptions(): void;
     clearInviteOptions(): void;
+    clearMessageSearchOptions(): void;
     /**
      * Fetches all emojis of the application.
      * @param once Whether to fetch only when the collection is empty.
-     * @returns
      */
     fetchApplicationEmojis(once?: boolean): Promise<void | import("discord.js").Collection<string, import("discord.js").ApplicationEmoji>>;
-    setEnvironmentKey(name: string, value: unknown): unknown;
-    traverseDeleteEnvironmentKey(...keys: string[]): boolean | any[];
+    traverseDeleteEnvironmentKey(...keys: string[]): boolean;
     traverseAddEnvironmentKey(value: unknown, ...keys: string[]): boolean;
-    deleteEnvironmentKey(name: string): boolean;
     static traverseGetValue(previous: object, ...args: string[]): object | undefined;
+    setEnvironmentKey(name: string, value: unknown): unknown;
+    deleteEnvironmentKey(name: string): boolean;
     getEnvironmentKey(...args: string[]): object | undefined;
     getKeyword(name: string): unknown;
     deleteKeyword(name: string): boolean;
     setKeyword(name: string, value: unknown): unknown;
     hasKeyword(name: string): boolean;
-    getLocalFunction(name: string): ILocalFunctionData;
+    getLocalFunction(name: string): ILocalFunctionData | undefined;
     deleteLocalFunction(name: string): boolean;
     setLocalFunction(name: string, data: ILocalFunctionData): ILocalFunctionData;
     clearKeywords(): void;
@@ -175,7 +184,7 @@ export declare class Context {
     private error;
     get getExtension(): {
         <B extends boolean>(name: string, required?: B): B extends true ? import("..").ForgeExtension : import("..").ForgeExtension | null;
-        <T extends ClassType, B extends boolean>(type: T | string, required?: B): B extends true ? ClassInstance<T> : ClassInstance<T> | null;
+        <T extends ClassType, B extends boolean>(type: T, required?: B): B extends true ? ClassInstance<T> : ClassInstance<T> | null;
     };
     cloneEmpty(): Context;
     /**

@@ -1,11 +1,11 @@
 "use strict";
 /*
 * SPDX-License-Identifier: LGPL-3.0-or-later
-* Copyright © 2026 BotForge
+* Copyright © 2027 BotForge
 */
 Object.defineProperty(exports, "__esModule", { value: true });
 const structures_1 = require("../../structures");
-const MathRegex = /[^0-9%\-+./*\t\n\s()<>]/;
+const MathRegex = /[^0-9%\-+./*\t\n\s()]/;
 exports.default = new structures_1.NativeFunction({
     name: "$math",
     version: "1.0.0",
@@ -17,8 +17,8 @@ exports.default = new structures_1.NativeFunction({
             name: "expr",
             description: "The math expression to run",
             rest: false,
-            type: structures_1.ArgType.String,
             required: true,
+            type: structures_1.ArgType.String,
         },
     ],
     output: structures_1.ArgType.Number,

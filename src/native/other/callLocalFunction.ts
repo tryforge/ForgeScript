@@ -1,6 +1,6 @@
 /*
 * SPDX-License-Identifier: LGPL-3.0-or-later
-* Copyright © 2026 BotForge
+* Copyright © 2027 BotForge
 */
 
 import { ErrorType } from "../../structures"
@@ -43,7 +43,7 @@ export default new NativeFunction({
             ctx.setEnvironmentKey(func.args[i], args[i])
         }
 
-        const rt = await this["resolveCode"](ctx, func.code)
+        const rt = await this.resolveCode(ctx, func.code)
         return this.success(rt.value)
     },
 })

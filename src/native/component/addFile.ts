@@ -1,11 +1,11 @@
 /*
 * SPDX-License-Identifier: LGPL-3.0-or-later
-* Copyright © 2026 BotForge
+* Copyright © 2027 BotForge
 */
 
 import { ComponentType, ContainerBuilder, FileBuilder } from "discord.js"
 import { ArgType, NativeFunction } from "../../structures"
-import { addActionRow } from "../../functions/components"
+import { addActionRow, isInsideExclusiveComponent } from "../../functions/components"
 
 export default new NativeFunction({
     name: "$addFile",
@@ -29,11 +29,15 @@ export default new NativeFunction({
         },
     ],
     execute(ctx, [url, spoiler]) {
+        if (isInsideExclusiveComponent(ctx)) return this.success()
+
         addActionRow(ctx)
         const comp = ctx.container.components.at(-1)
+        const item = ctx.component.collapsible?.item
         const file = new FileBuilder().setURL(url).setSpoiler(!!spoiler)
 
-        if (comp instanceof ContainerBuilder && ctx.container.isInside(ComponentType.Container))
+        if (item) item.addFileComponents(file)
+        else if (comp instanceof ContainerBuilder && ctx.container.isInside(ComponentType.Container))
             comp.addFileComponents(file)
         else ctx.container.components.push(file)
 

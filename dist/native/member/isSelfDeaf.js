@@ -1,14 +1,14 @@
 "use strict";
 /*
 * SPDX-License-Identifier: LGPL-3.0-or-later
-* Copyright © 2026 BotForge
+* Copyright © 2027 BotForge
 */
 Object.defineProperty(exports, "__esModule", { value: true });
 const structures_1 = require("../../structures");
 exports.default = new structures_1.NativeFunction({
     name: "$isSelfDeaf",
     version: "1.0.0",
-    description: "Returns whether a member is self deafened",
+    description: "Returns whether a member is voice self deafened",
     aliases: ["$memberIsSelfDeaf"],
     brackets: false,
     unwrap: true,

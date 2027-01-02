@@ -1,6 +1,6 @@
 /*
 * SPDX-License-Identifier: LGPL-3.0-or-later
-* Copyright © 2026 BotForge
+* Copyright © 2027 BotForge
 */
 
 import { ArgType, NativeFunction } from "../../structures"
@@ -21,15 +21,15 @@ export default new NativeFunction({
         },
         {
             name: "url / path",
-            type: ArgType.Attachment,
+            description: "The path or url to use",
+            type: ArgType.File,
             rest: false,
             required: true,
-            description: "The path or url to use"
         }
     ],
-    execute(ctx, [ key, file ]) {
-        // @ts-ignore
-        ctx.http.form?.append(key, new Blob([file.attachment as Buffer]), file.name!)
-        return this.success()        
+    execute(ctx, [key, file]) {
+        const buffer = file.attachment as Buffer
+        ctx.http.form?.append(key, new Blob([new Uint8Array(buffer)]), file.name!)
+        return this.success()
     },
 })

@@ -1,7 +1,7 @@
 "use strict";
 /*
 * SPDX-License-Identifier: LGPL-3.0-or-later
-* Copyright © 2026 BotForge
+* Copyright © 2027 BotForge
 */
 Object.defineProperty(exports, "__esModule", { value: true });
 const discord_js_1 = require("discord.js");
@@ -35,16 +35,18 @@ exports.default = new structures_1.NativeFunction({
         },
     ],
     async execute(ctx) {
+        if ((0, components_1.isInsideExclusiveComponent)(ctx))
+            return this.success();
         (0, components_1.addActionRow)(ctx);
         ctx.container.components.push(new discord_js_1.ContainerBuilder());
         ctx.container.inside.push(discord_js_1.ComponentType.Container);
         const comp = ctx.container.components.at(-1);
         const code = this.data.fields[0];
-        const resolved = await this["resolveCode"](ctx, code);
-        if (!this["isValidReturnType"](resolved))
+        const resolved = await this.resolveCode(ctx, code);
+        if (!this.isValidReturnType(resolved))
             return resolved;
-        const { args, return: rt } = await this["resolveMultipleArgs"](ctx, 1, 2);
-        if (!this["isValidReturnType"](rt))
+        const { args, return: rt } = await this.resolveMultipleArgs(ctx, 1, 2);
+        if (!this.isValidReturnType(rt))
             return rt;
         const [color, spoiler] = args;
         if (color)

@@ -1,9 +1,9 @@
 /*
 * SPDX-License-Identifier: LGPL-3.0-or-later
-* Copyright © 2026 BotForge
+* Copyright © 2027 BotForge
 */
 
-import { ArgType, EnumLike, IArg } from "./NativeFunction"
+import { ArgType, type EnumLike, type IArg } from "./NativeFunction"
 
 export class Arg {
     private constructor() { }
@@ -652,7 +652,8 @@ export class Arg {
             description: desc,
             rest: true,
             required,
-            type: ArgType.Attachment
+            type: ArgType.Attachment,
+            pointer: 1
         })
     }
 
@@ -661,7 +662,8 @@ export class Arg {
             name,
             description: desc,
             rest: false,
-            type: ArgType.Attachment
+            type: ArgType.Attachment,
+            pointer: 1
         })
     }
 
@@ -671,7 +673,8 @@ export class Arg {
             description: desc,
             rest: false,
             required: true,
-            type: ArgType.Attachment
+            type: ArgType.Attachment,
+            pointer: 1
         })
     }
 
@@ -1029,6 +1032,64 @@ export class Arg {
             pointerProperty: "guild",
             rest: false,
             type: ArgType.RoleOrUser
+        })
+    }
+
+    public static requiredApplicationCommand(name: string = "command ID", desc: string = "The application command to use") {
+        return Arg.create({
+            name,
+            description: desc,
+            rest: false,
+            required: true,
+            type: ArgType.ApplicationCommand
+        })
+    }
+
+    public static restApplicationCommand(name: string = "command IDs", desc: string = "The application commands to use", required: boolean = false) {
+        return Arg.create({
+            name,
+            description: desc,
+            rest: true,
+            required,
+            type: ArgType.ApplicationCommand
+        })
+    }
+
+    public static optionalApplicationCommand(name: string = "command ID", desc: string = "The application command to use") {
+        return Arg.create({
+            name,
+            description: desc,
+            rest: false,
+            type: ArgType.ApplicationCommand
+        })
+    }
+
+    public static requiredFile(name: string = "file", desc: string = "The file to use") {
+        return Arg.create({
+            name,
+            description: desc,
+            rest: false,
+            required: true,
+            type: ArgType.File
+        })
+    }
+
+    public static restFile(name: string = "files", desc: string = "The files to use", required: boolean = false) {
+        return Arg.create({
+            name,
+            description: desc,
+            rest: true,
+            required,
+            type: ArgType.File
+        })
+    }
+
+    public static optionalFile(name: string = "file", desc: string = "The file to use") {
+        return Arg.create({
+            name,
+            description: desc,
+            rest: false,
+            type: ArgType.File
         })
     }
 

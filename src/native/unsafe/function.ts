@@ -1,6 +1,6 @@
 /*
 * SPDX-License-Identifier: LGPL-3.0-or-later
-* Copyright © 2026 BotForge
+* Copyright © 2027 BotForge
 */
 
 import { ArgType, NativeFunction } from "../../structures/@internal/NativeFunction"
@@ -23,7 +23,7 @@ export default new NativeFunction({
     ],
     brackets: true,
     execute: async function (ctx) {
-        const rt = await this["resolveArgs"](ctx)
+        const rt = await this.resolveArgs(ctx)
         if (rt.return) return this.success(rt.value)
         else if (rt.success) return this.success()
         return rt

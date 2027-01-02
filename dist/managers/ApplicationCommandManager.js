@@ -1,7 +1,7 @@
 "use strict";
 /*
 * SPDX-License-Identifier: LGPL-3.0-or-later
-* Copyright © 2026 BotForge
+* Copyright © 2027 BotForge
 */
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.ApplicationCommandManager = exports.RegistrationType = void 0;
@@ -169,7 +169,7 @@ class ApplicationCommandManager {
     }
     validate(app, path) {
         const json = app.toJSON();
-        if (json.options?.some((x) => x.type === discord_js_1.ApplicationCommandOptionType.Subcommand ||
+        if ("options" in json && json.options?.some((x) => x.type === discord_js_1.ApplicationCommandOptionType.Subcommand ||
             x.type === discord_js_1.ApplicationCommandOptionType.SubcommandGroup)) {
             throw new Error(`Attempted to define subcommand / subcommand group without using path tree definition. (${path ?? "index file"})`);
         }

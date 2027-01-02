@@ -1,7 +1,7 @@
 "use strict";
 /*
 * SPDX-License-Identifier: LGPL-3.0-or-later
-* Copyright © 2026 BotForge
+* Copyright © 2027 BotForge
 */
 Object.defineProperty(exports, "__esModule", { value: true });
 const structures_1 = require("../../structures");
@@ -25,8 +25,8 @@ exports.default = new structures_1.NativeFunction({
     async execute(ctx) {
         for (let i = 0, len = this.data.fields.length; i < len; i++) {
             const field = this.data.fields[i];
-            const resolved = await this["resolveCondition"](ctx, field);
-            if (!this["isValidReturnType"](resolved))
+            const resolved = await this.resolveCondition(ctx, field);
+            if (!this.isValidReturnType(resolved))
                 return resolved;
             else if (!resolved.value)
                 return this.success(false);

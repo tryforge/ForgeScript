@@ -1,6 +1,6 @@
 /*
 * SPDX-License-Identifier: LGPL-3.0-or-later
-* Copyright © 2026 BotForge
+* Copyright © 2027 BotForge
 */
 
 import { ArgType, IExtendedCompiledFunctionConditionField, NativeFunction } from "../../structures"
@@ -23,11 +23,11 @@ export default new NativeFunction({
         },
     ],
     async execute(ctx) {
-        const cond = await this["resolveCondition"](
+        const cond = await this.resolveCondition(
             ctx,
             this.data.fields[0] as IExtendedCompiledFunctionConditionField
         )
-        if (!this["isValidReturnType"](cond)) return cond
+        if (!this.isValidReturnType(cond)) return cond
         return this.success(cond.value)
     },
 })

@@ -1,11 +1,11 @@
 /*
 * SPDX-License-Identifier: LGPL-3.0-or-later
-* Copyright © 2026 BotForge
+* Copyright © 2027 BotForge
 */
 
-import { ArgType, IExtendedCompiledFunctionField, NativeFunction } from "../../structures"
-import { addActionRow } from "../../functions/components"
 import { ComponentType, ContainerBuilder, MediaGalleryBuilder } from "discord.js"
+import { ArgType, type IExtendedCompiledFunctionField, NativeFunction } from "../../structures"
+import { addActionRow, isInsideExclusiveComponent } from "../../functions/components"
 
 export default new NativeFunction({
     name: "$addMediaGallery",
@@ -23,19 +23,25 @@ export default new NativeFunction({
         },
     ],
     async execute(ctx) {
+        if (isInsideExclusiveComponent(ctx)) return this.success()
+
         addActionRow(ctx)
         const comp = ctx.container.components.at(-1)
-        ctx.component.gallery = new MediaGalleryBuilder()
+        const item = ctx.component.collapsible?.item
+        const gallery = new MediaGalleryBuilder()
+        ctx.component.gallery = gallery
 
         const code = this.data.fields[0] as IExtendedCompiledFunctionField
-        const resolved = await this["resolveCode"](ctx, code)
-        if (!this["isValidReturnType"](resolved)) return resolved
-
-        if (comp instanceof ContainerBuilder && ctx.container.isInside(ComponentType.Container))
-            comp.addMediaGalleryComponents(ctx.component.gallery)
-        else ctx.container.components.push(ctx.component.gallery)
+        const resolved = await this.resolveCode(ctx, code)
 
         delete ctx.component.gallery
+        if (!this.isValidReturnType(resolved)) return resolved
+
+        if (item) item.addMediaGalleryComponents(gallery)
+        else if (comp instanceof ContainerBuilder && ctx.container.isInside(ComponentType.Container))
+            comp.addMediaGalleryComponents(gallery)
+        else ctx.container.components.push(gallery)
+
         return this.success()
     },
 })

@@ -1,12 +1,13 @@
 "use strict";
 /*
 * SPDX-License-Identifier: LGPL-3.0-or-later
-* Copyright © 2026 BotForge
+* Copyright © 2027 BotForge
 */
 Object.defineProperty(exports, "__esModule", { value: true });
 const discord_js_1 = require("discord.js");
 const structures_1 = require("../../structures");
 const enum_1 = require("../../functions/enum");
+const components_1 = require("../../functions/components");
 exports.default = new structures_1.NativeFunction({
     name: "$addButton",
     version: "1.0.0",
@@ -16,7 +17,7 @@ exports.default = new structures_1.NativeFunction({
     args: [
         {
             name: "custom ID",
-            description: "The custom id for this component",
+            description: "The custom id or URL for this component",
             rest: false,
             type: structures_1.ArgType.String,
             required: true,
@@ -50,6 +51,8 @@ exports.default = new structures_1.NativeFunction({
         },
     ],
     execute(ctx, [id, label, style, emoji, disabled]) {
+        if ((0, components_1.isInsideExclusiveComponent)(ctx))
+            return this.success();
         style = (0, enum_1.resolveNumericEnum)(discord_js_1.ButtonStyle, style);
         const btn = new discord_js_1.ButtonBuilder()
             .setDisabled(disabled || false)

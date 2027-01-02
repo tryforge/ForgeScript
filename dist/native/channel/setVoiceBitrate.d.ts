@@ -1,4 +1,4 @@
-import type { BaseChannel } from "discord.js";
+import type { BaseChannel, VoiceBasedChannel } from "discord.js";
 import { ArgType, NativeFunction } from "../../structures";
 declare const _default: NativeFunction<[{
     name: string;
@@ -6,7 +6,7 @@ declare const _default: NativeFunction<[{
     rest: false;
     required: true;
     type: ArgType.Channel;
-    check: (i: BaseChannel) => i is import("discord.js").VoiceBasedChannel;
+    check: (i: BaseChannel) => i is VoiceBasedChannel;
 }, {
     name: string;
     description: string;

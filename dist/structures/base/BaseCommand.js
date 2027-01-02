@@ -1,7 +1,7 @@
 "use strict";
 /*
 * SPDX-License-Identifier: LGPL-3.0-or-later
-* Copyright © 2026 BotForge
+* Copyright © 2027 BotForge
 */
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.BaseCommand = exports.PrefixMode = exports.COMMAND_INTERACTION_TYPES = void 0;
@@ -21,7 +21,8 @@ exports.COMMAND_INTERACTION_TYPES = [
     "channelSelectMenu",
     "mentionableSelectMenu",
     "activityCommand",
-    "messageComponent"
+    "messageComponent",
+    "overflowMenu"
 ];
 var PrefixMode;
 (function (PrefixMode) {
@@ -113,7 +114,8 @@ class BaseCommand {
             (type === "userContextMenu" && i.isUserContextMenuCommand()) ||
             (type === "messageContextMenu" && i.isMessageContextMenuCommand()) ||
             (type === "activityCommand" && i.isPrimaryEntryPointCommand()) ||
-            (type === "messageComponent" && i.isMessageComponent()))));
+            (type === "messageComponent" && i.isMessageComponent()) ||
+            (type === "overflowMenu" && i.isMenuActionItem()))));
     }
     _validateType(key, value, expected) {
         if (value !== undefined && typeof value !== expected)

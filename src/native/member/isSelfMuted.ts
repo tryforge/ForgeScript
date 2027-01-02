@@ -1,6 +1,6 @@
 /*
 * SPDX-License-Identifier: LGPL-3.0-or-later
-* Copyright © 2026 BotForge
+* Copyright © 2027 BotForge
 */
 
 import { ArgType, NativeFunction } from "../../structures"
@@ -8,7 +8,7 @@ import { ArgType, NativeFunction } from "../../structures"
 export default new NativeFunction({
     name: "$isSelfMuted",
     version: "1.0.0",
-    description: "Returns whether a member is self muted",
+    description: "Returns whether a member is voice self muted",
     aliases: ["$memberIsSelfMuted"],
     brackets: false,
     unwrap: true,

@@ -1,11 +1,11 @@
 /*
 * SPDX-License-Identifier: LGPL-3.0-or-later
-* Copyright © 2026 BotForge
+* Copyright © 2027 BotForge
 */
 
-import { ArgType, IExtendedCompiledFunctionField, NativeFunction } from "../../structures"
 import { ComponentType, ContainerBuilder, SectionBuilder } from "discord.js"
-import { addActionRow } from "../../functions/components"
+import { ArgType, type IExtendedCompiledFunctionField, NativeFunction } from "../../structures"
+import { addActionRow, isInsideExclusiveComponent } from "../../functions/components"
 
 export default new NativeFunction({
     name: "$addSection",
@@ -23,21 +23,28 @@ export default new NativeFunction({
         },
     ],
     async execute(ctx) {
+        if (isInsideExclusiveComponent(ctx)) return this.success()
+
         addActionRow(ctx)
         const comp = ctx.container.components.at(-1)
-        ctx.component.section = new SectionBuilder()
+        const item = ctx.component.collapsible?.item
+        const section = new SectionBuilder()
+
+        ctx.component.section = section
         ctx.container.inside.push(ComponentType.Section)
 
         const code = this.data.fields[0] as IExtendedCompiledFunctionField
-        const resolved = await this["resolveCode"](ctx, code)
-        if (!this["isValidReturnType"](resolved)) return resolved
-
-        if (comp instanceof ContainerBuilder && ctx.container.isInside(ComponentType.Container))
-            comp.addSectionComponents(ctx.component.section)
-        else ctx.container.components.push(ctx.component.section)
+        const resolved = await this.resolveCode(ctx, code)
 
         delete ctx.component.section
         ctx.container.inside.pop()
+        if (!this.isValidReturnType(resolved)) return resolved
+
+        if (item) item.addSectionComponents(section)
+        else if (comp instanceof ContainerBuilder && ctx.container.isInside(ComponentType.Container))
+            comp.addSectionComponents(section)
+        else ctx.container.components.push(section)
+
         return this.success()
     },
 })

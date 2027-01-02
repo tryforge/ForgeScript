@@ -1,7 +1,7 @@
 "use strict";
 /*
 * SPDX-License-Identifier: LGPL-3.0-or-later
-* Copyright © 2026 BotForge
+* Copyright © 2027 BotForge
 */
 Object.defineProperty(exports, "__esModule", { value: true });
 const structures_1 = require("../../structures");
@@ -36,15 +36,15 @@ exports.default = new structures_1.NativeFunction({
     experimental: true,
     async execute(ctx) {
         const code = this.data.fields[2];
-        const { args, return: rt } = await this["resolveMultipleArgs"](ctx, 0, 1);
-        if (!this["isValidReturnType"](rt))
+        const { args, return: rt } = await this.resolveMultipleArgs(ctx, 0, 1);
+        if (!this.isValidReturnType(rt))
             return rt;
         const [user, duration] = args;
         const id = ctx.client.cooldowns.identifier(ctx.cmd.id, "user", user.id);
         const cooldown = ctx.client.cooldowns.getTimeLeft(id);
         if (cooldown !== 0) {
-            const content = await this["resolveCode"](ctx, code);
-            if (!this["isValidReturnType"](content))
+            const content = await this.resolveCode(ctx, code);
+            if (!this.isValidReturnType(content))
                 return content;
             ctx.container.content = content.value;
             await ctx.container.send(ctx.obj);

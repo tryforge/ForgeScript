@@ -1,6 +1,6 @@
 /*
 * SPDX-License-Identifier: LGPL-3.0-or-later
-* Copyright © 2026 BotForge
+* Copyright © 2027 BotForge
 */
 
 import { ArgType, IExtendedCompiledFunctionField, NativeFunction } from "../../structures"
@@ -31,8 +31,8 @@ export default new NativeFunction({
     ],
     brackets: true,
     async execute(ctx) {
-        const match = await this["resolveCode"](ctx, this.data.fields[0] as IExtendedCompiledFunctionField)
-        if (!this["isValidReturnType"](match)) return match
+        const match = await this.resolveCode(ctx, this.data.fields[0] as IExtendedCompiledFunctionField)
+        if (!this.isValidReturnType(match)) return match
 
         const value = match.value as string
         const switchCases = (
@@ -49,7 +49,7 @@ export default new NativeFunction({
                 ctx,
                 cas.data.fields![0] as IExtendedCompiledFunctionField
             )
-            if (!this["isValidReturnType"](caseValue)) return caseValue
+            if (!this.isValidReturnType(caseValue)) return caseValue
 
             if (caseValue.value === value) {
                 return cas.execute(ctx)

@@ -1,7 +1,7 @@
 "use strict";
 /*
 * SPDX-License-Identifier: LGPL-3.0-or-later
-* Copyright © 2026 BotForge
+* Copyright © 2027 BotForge
 */
 Object.defineProperty(exports, "__esModule", { value: true });
 const structures_1 = require("../../structures");
@@ -21,15 +21,15 @@ exports.default = new structures_1.NativeFunction({
         },
         {
             name: "url / path",
-            type: structures_1.ArgType.Attachment,
+            description: "The path or url to use",
+            type: structures_1.ArgType.File,
             rest: false,
             required: true,
-            description: "The path or url to use"
         }
     ],
     execute(ctx, [key, file]) {
-        // @ts-ignore
-        ctx.http.form?.append(key, new Blob([file.attachment]), file.name);
+        const buffer = file.attachment;
+        ctx.http.form?.append(key, new Blob([new Uint8Array(buffer)]), file.name);
         return this.success();
     },
 });

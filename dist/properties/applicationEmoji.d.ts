@@ -1,14 +1,14 @@
 import { ApplicationEmoji } from "discord.js";
 export declare enum ApplicationEmojiProperty {
-    authorID = "authorID",
-    name = "name",
     id = "id",
+    url = "url",
+    name = "name",
+    authorID = "authorID",
     identifier = "identifier",
     requiresColons = "requiresColons",
     managed = "managed",
     timestamp = "timestamp",
     animated = "animated",
-    url = "url",
     format = "format"
 }
 export declare const ApplicationEmojiProperties: import("..").Properties<typeof ApplicationEmojiProperty, ApplicationEmoji>;
