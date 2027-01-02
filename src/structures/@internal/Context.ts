@@ -440,7 +440,7 @@ export class Context {
 
         for (let i = 0, len = args.length; i < len; i++) {
             const key = args[i]
-            if (!(key in previous)) return
+            if (key in Object.prototype && !Object.hasOwn(previous, key)) return
             previous = previous[key as keyof typeof previous]
             if (typeof previous !== "object" || previous === null) break
         }
@@ -461,7 +461,7 @@ export class Context {
     }
 
     public getKeyword(name: string) {
-        return this.#keywords[name]
+        return Object.hasOwn(this.#keywords, name) ? this.#keywords[name] : undefined
     }
 
     public deleteKeyword(name: string) {
@@ -473,11 +473,11 @@ export class Context {
     }
 
     public hasKeyword(name: string) {
-        return name in this.#keywords
+        return Object.hasOwn(this.#keywords, name)
     }
 
     public getLocalFunction(name: string) {
-        return this.#localFunctions[name]
+        return Object.hasOwn(this.#localFunctions, name) ? this.#localFunctions[name] : undefined
     }
 
     public deleteLocalFunction(name: string) {

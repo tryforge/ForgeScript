@@ -93,7 +93,7 @@ export abstract class ForgeExtension {
         try {
             const result = this.init(client)
             if (result instanceof Promise)
-                this._initializing = result.then(this._loaded, this._failed)
+                this._initializing = result.then(() => this._loaded(), (error) => this._failed(error))
             else this._loaded()
         } catch (error) {
             this._failed(error)

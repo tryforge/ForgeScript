@@ -282,7 +282,7 @@ class Context {
             return previous;
         for (let i = 0, len = args.length; i < len; i++) {
             const key = args[i];
-            if (!(key in previous))
+            if (key in Object.prototype && !Object.hasOwn(previous, key))
                 return;
             previous = previous[key];
             if (typeof previous !== "object" || previous === null)
@@ -300,7 +300,7 @@ class Context {
         return Context.traverseGetValue(this.#environment, ...args);
     }
     getKeyword(name) {
-        return this.#keywords[name];
+        return Object.hasOwn(this.#keywords, name) ? this.#keywords[name] : undefined;
     }
     deleteKeyword(name) {
         return delete this.#keywords[name];
@@ -309,10 +309,10 @@ class Context {
         return (this.#keywords[name] = value);
     }
     hasKeyword(name) {
-        return name in this.#keywords;
+        return Object.hasOwn(this.#keywords, name);
     }
     getLocalFunction(name) {
-        return this.#localFunctions[name];
+        return Object.hasOwn(this.#localFunctions, name) ? this.#localFunctions[name] : undefined;
     }
     deleteLocalFunction(name) {
         return delete this.#localFunctions[name];
