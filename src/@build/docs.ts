@@ -9,11 +9,12 @@ import prompt from "./prompt"
 async function main() {
     const input = (await prompt("Write the branch name to use for docs (defaults to dev): ")).trim()
     const branch = input === "main" ? "main" : "dev"
+    const win = process.platform === "win32"
 
     execFileSync(
-        process.platform === "win32" ? "npx.cmd" : "npx",
+        win ? "npx.cmd" : "npx",
         ["typedoc", "--gitRevision", branch],
-        { stdio: "inherit", shell: process.platform === "win32" }
+        { stdio: "inherit", shell: win }
     )
 }
 

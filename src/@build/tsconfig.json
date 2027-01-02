@@ -1,10 +1,9 @@
 {
     "compilerOptions": {
-        "jsx": "react",
         "target": "es2022",
         "module": "commonjs",
-        "rootDir": "./src/@build",
-        "outDir": "./dist/@build",
+        "rootDir": ".",
+        "outDir": "../../dist/@build",
         "declaration": true,
         "declarationMap": true,
         "sourceMap": true,
@@ -15,5 +14,5 @@
         "skipLibCheck": true,
         "types": ["node"]
     },
-    "include": ["./src/@build"]
+    "include": ["./**/*.ts"]
 }

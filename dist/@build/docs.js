@@ -12,7 +12,8 @@ const prompt_1 = __importDefault(require("./prompt"));
 async function main() {
     const input = (await (0, prompt_1.default)("Write the branch name to use for docs (defaults to dev): ")).trim();
     const branch = input === "main" ? "main" : "dev";
-    (0, child_process_1.execFileSync)(process.platform === "win32" ? "npx.cmd" : "npx", ["typedoc", "--gitRevision", branch], { stdio: "inherit", shell: process.platform === "win32" });
+    const win = process.platform === "win32";
+    (0, child_process_1.execFileSync)(win ? "npx.cmd" : "npx", ["typedoc", "--gitRevision", branch], { stdio: "inherit", shell: win });
 }
 // Nothing
 main().catch((err) => {

@@ -5,10 +5,10 @@
   "types": "dist/index.d.ts",
   "main": "dist/index.js",
   "scripts": {
-    "prepublishOnly": "tsc",
-    "check": "tsc --noEmit",
+    "prepublishOnly": "npm run compile",
+    "check": "tsc --noEmit && tsc -p src/@build --noEmit",
     "compile": "tsc -p tsconfig.json",
-    "build": "tsc -p tsconfig.build.json && node dist/@build/license && npm run compile",
+    "build": "tsc -p src/@build && node dist/@build/license && npm run compile",
     "docgen": "npm run build && node dist/@build/docs && node dist/docgen && npm run compile",
     "eslint": "eslint ./src/**/*.ts --fix",
     "commit": "npm run docgen && node dist/@build/commit",
